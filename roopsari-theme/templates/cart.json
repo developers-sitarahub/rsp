@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {}
+    },
+    "recommended": {
+      "type": "product-grid",
+      "settings": {
+        "heading": "YOU MAY ALSO LIKE",
+        "limit": 8,
+        "layout": "carousel",
+        "columns": 4,
+        "show_button": true,
+        "show_meta": false,
+        "view_all_label": "View all",
+        "view_all_link": "/collections/all",
+        "padding_top": 40,
+        "padding_bottom": 56
+      }
+    },
+    "trust": {
+      "type": "trust-bar",
+      "blocks": {
+        "q1": {
+          "type": "item",
+          "settings": {
+            "icon": "check-circle",
+            "text": "QUALITY ASSURED"
+          }
+        },
+        "q2": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "EASY RETURNS"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2"
+      ],
+      "settings": {
+        "style": "split"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recommended",
+    "trust"
+  ]
+}

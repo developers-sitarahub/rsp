@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "ship": {
+          "type": "collapsible",
+          "settings": {
+            "title": "Shipping & returns",
+            "content": "<p>Free shipping across India on orders above ₹4,999. Easy 7-day returns on unworn items with tags.</p>"
+          }
+        },
+        "care": {
+          "type": "collapsible",
+          "settings": {
+            "title": "Care instructions",
+            "content": "<p>Dry clean only. Store in a muslin cloth away from direct sunlight.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "ship",
+        "care"
+      ],
+      "settings": {}
+    },
+    "related": {
+      "type": "product-grid",
+      "settings": {
+        "heading": "YOU MAY ALSO LIKE",
+        "layout": "carousel",
+        "columns": 4,
+        "show_button": true,
+        "view_all_label": "",
+        "padding_top": 40,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

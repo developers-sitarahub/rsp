@@ -1,0 +1,41 @@
+<div class="trust trust--{{ section.settings.style }}">
+  <div class="page-width trust__inner">
+    {%- for block in section.blocks -%}
+      {%- if section.settings.style == 'band' and forloop.index > 1 -%}<span class="trust__bullet" aria-hidden="true">&bull;</span>{%- endif -%}
+      <div class="trust__item" {{ block.shopify_attributes }}>
+        {%- if block.settings.icon != 'none' -%}{% render 'icon', name: block.settings.icon %}{%- endif -%}
+        <span>{{ block.settings.text }}</span>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Trust bar",
+  "class": "section-trust",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Style", "default": "split", "options": [
+      { "value": "split", "label": "Lines with dividers" }, { "value": "band", "label": "Colored band with bullets" }
+    ]}
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "check-circle", "options": [
+          { "value": "none", "label": "None" },
+          { "value": "check-circle", "label": "Check" },
+          { "value": "truck", "label": "Truck" },
+          { "value": "returns", "label": "Returns" },
+          { "value": "headset", "label": "Support" },
+          { "value": "scissors", "label": "Tailoring" }
+        ]},
+        { "type": "text", "id": "text", "label": "Text", "default": "QUALITY ASSURED" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Trust bar", "blocks": [ { "type": "item" }, { "type": "item" } ] } ]
+}
+{% endschema %}

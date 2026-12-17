@@ -1,0 +1,81 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "trust_band": {
+      "type": "trust-bar",
+      "blocks": {
+        "t1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "24x7 CUSTOMER SUPPORT"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "text": "CUSTOM FITTING"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "text": "EASY RETURNS"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "style": "band"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "m1": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer-shop"
+          }
+        },
+        "m2": {
+          "type": "menu",
+          "settings": {
+            "heading": "Services",
+            "menu": "footer-services"
+          }
+        },
+        "m3": {
+          "type": "menu",
+          "settings": {
+            "heading": "About Us",
+            "menu": "footer-about"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "settings": {
+        "show_payment": true,
+        "show_newsletter": false,
+        "copyright": "All rights reserved.",
+        "legal_menu": "footer-legal"
+      }
+    }
+  },
+  "order": [
+    "trust_band",
+    "footer"
+  ]
+}

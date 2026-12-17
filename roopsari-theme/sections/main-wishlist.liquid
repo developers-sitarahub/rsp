@@ -1,0 +1,8 @@
+<div class="page-width" style="padding-bottom:70px">
+  {%- if section.settings.show_title -%}<header class="page-header"><h1 class="section-title">{{ page.title | default: section.settings.title }}</h1></header>{%- else -%}<div style="height:40px"></div>{%- endif -%}
+  <div data-wishlist-page></div>
+</div>
+
+{% schema %}
+{ "name": "Wishlist", "settings": [ { "type": "text", "id": "title", "label": "Heading", "default": "Wishlist" }, { "type": "checkbox", "id": "show_title", "label": "Show title", "default": true } ] }
+{% endschema %}

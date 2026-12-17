@@ -1,0 +1,129 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "style": "overlay",
+        "eyebrow": "VISIT US",
+        "title": "STORE LOCATOR",
+        "text": "Step into our world of handcrafted luxury.",
+        "image_asset": "store-flagship.jpg",
+        "image_asset_2": "",
+        "button_label": "",
+        "button_link": "",
+        "show_breadcrumb": true,
+        "bg": "#EFE7DA",
+        "height": 420
+      }
+    },
+    "stores": {
+      "type": "store-locator",
+      "blocks": {
+        "s1": {
+          "type": "store",
+          "settings": {
+            "name": "Mumbai Flagship",
+            "badge": "FLAGSHIP",
+            "address": "12 Linking Road, Bandra West\nMumbai, Maharashtra 400050",
+            "hours": "11 am – 9 pm, all days",
+            "phone": "+91 98765 43210",
+            "image_asset": "store-flagship.jpg"
+          }
+        },
+        "s2": {
+          "type": "store",
+          "settings": {
+            "name": "Delhi – South Extension",
+            "badge": "",
+            "address": "M-24, South Extension Part II\nNew Delhi 110049",
+            "hours": "11 am – 8:30 pm, all days",
+            "phone": "+91 98765 43211",
+            "image_asset": "hero-wedding.jpg"
+          }
+        },
+        "s3": {
+          "type": "store",
+          "settings": {
+            "name": "Video call shopping",
+            "badge": "ONLINE",
+            "address": "Shop live with a stylist from anywhere in the world.\nWhatsApp us to schedule.",
+            "hours": "10 am – 10 pm IST",
+            "phone": "+91 98765 43212",
+            "image_asset": "reel-lehenga-gold.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "heading": "OUR STORES",
+        "appointment_link": "/pages/book-appointment",
+        "show_map": true,
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    },
+    "perks": {
+      "type": "multicolumn",
+      "blocks": {
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "Personal stylist",
+            "text": "<p>One-on-one styling for every occasion.</p>",
+            "icon": "account"
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "Tailor on site",
+            "text": "<p>Measurements and alterations in-store.</p>",
+            "icon": "scissors"
+          }
+        },
+        "c3": {
+          "type": "column",
+          "settings": {
+            "title": "Bridal lounge",
+            "text": "<p>A private lounge for you and your family.</p>",
+            "icon": "heart"
+          }
+        },
+        "c4": {
+          "type": "column",
+          "settings": {
+            "title": "Shop & ship",
+            "text": "<p>We'll ship your purchases anywhere in the world.</p>",
+            "icon": "bag"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "heading": "IN-STORE EXPERIENCES",
+        "subheading": "",
+        "style": "icons",
+        "columns": 4,
+        "button_label": "",
+        "button_link": "",
+        "bg": "#EFE7DA",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "stores",
+    "perks"
+  ]
+}

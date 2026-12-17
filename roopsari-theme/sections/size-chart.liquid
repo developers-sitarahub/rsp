@@ -1,0 +1,43 @@
+{%- liquid
+  assign s = section.settings
+  assign cols = s.columns | split: ','
+-%}
+<section class="section size-chart" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+  <div class="page-width">
+    {%- if s.heading != blank -%}<h2 class="section-title">{{ s.heading }}</h2>{%- endif -%}
+    {%- if s.note != blank -%}<p class="section-sub">{{ s.note }}</p>{%- endif -%}
+    <div class="table-wrap">
+      <table class="spec-table">
+        <thead><tr>{%- for c in cols -%}<th>{{ c | strip }}</th>{%- endfor -%}</tr></thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            {%- assign cells = block.settings.values | split: ',' -%}
+            <tr {{ block.shopify_attributes }}>{%- for cell in cells -%}<td>{{ cell | strip }}</td>{%- endfor -%}</tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Size chart",
+  "class": "section-size-chart",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "WOMEN'S SIZE CHART" },
+    { "type": "text", "id": "note", "label": "Note", "default": "All measurements are body measurements in inches." },
+    { "type": "text", "id": "columns", "label": "Column headings (comma separated)", "default": "Size, Bust, Waist, Hip, Shoulder" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [ { "type": "text", "id": "values", "label": "Values (comma separated)", "default": "S, 34, 28, 38, 14" } ]
+    }
+  ],
+  "presets": [ { "name": "Size chart", "blocks": [ { "type": "row" } ] } ]
+}
+{% endschema %}

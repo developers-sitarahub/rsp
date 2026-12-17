@@ -1,0 +1,41 @@
+<div class="drawer" id="CartDrawer" aria-hidden="true">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}">
+    <div class="drawer__head">
+      <h2 class="drawer__title">{{ 'cart.title' | t }} <span data-cart-count-text>({{ cart.item_count }})</span></h2>
+      <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="drawer__body" data-cart-items>
+      {%- if cart.item_count == 0 -%}
+        <p class="drawer__empty">{{ 'cart.empty' | t }}</p>
+      {%- else -%}
+        {%- for item in cart.items -%}
+          <div class="line" data-line="{{ forloop.index }}">
+            <a href="{{ item.url }}" class="line__img">
+              {%- if item.image -%}{{ item.image | image_url: width: 200 | image_tag: alt: item.title }}{%- endif -%}
+            </a>
+            <div class="line__info">
+              <a href="{{ item.url }}" class="line__title">{{ item.product.title }}</a>
+              {%- unless item.product.has_only_default_variant -%}<div class="line__variant">{{ item.variant.title }}</div>{%- endunless -%}
+              <div class="line__price">{{ item.final_line_price | money }}</div>
+              <div class="qty qty--sm">
+                <button type="button" data-qty-change="{{ forloop.index }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="-">{% render 'icon', name: 'minus' %}</button>
+                <span>{{ item.quantity }}</span>
+                <button type="button" data-qty-change="{{ forloop.index }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="+">{% render 'icon', name: 'plus' %}</button>
+              </div>
+            </div>
+            <button type="button" class="line__remove" data-qty-change="{{ forloop.index }}" data-qty="0">{{ 'cart.remove' | t }}</button>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    <div class="drawer__foot">
+      <div class="drawer__subtotal"><span>{{ 'cart.subtotal' | t }}</span><span data-cart-subtotal>{{ cart.total_price | money }}</span></div>
+      <p class="drawer__note">{{ 'cart.taxes' | t }}</p>
+      <form action="{{ routes.cart_url }}" method="post">
+        <button type="submit" name="checkout" class="btn btn--dark btn--block">{{ 'cart.checkout' | t }}</button>
+      </form>
+      <a href="{{ routes.cart_url }}" class="drawer__view">{{ 'cart.view' | t }}</a>
+    </div>
+  </aside>
+</div>

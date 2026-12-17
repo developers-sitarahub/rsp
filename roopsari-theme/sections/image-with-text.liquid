@@ -1,0 +1,43 @@
+{%- assign s = section.settings -%}
+<section class="section iwt iwt--{{ s.layout }}" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;{% if s.bg != blank %} background: {{ s.bg }};{% endif %}">
+  <div class="page-width iwt__grid">
+    <div class="iwt__media">
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '500, 800, 1100, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: s.heading }}
+      {%- elsif s.image_asset != blank -%}
+        <img src="{{ s.image_asset | asset_url }}" alt="{{ s.heading | escape }}" loading="lazy" width="528" height="768">
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    <div class="iwt__text">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="iwt__title">{{ s.heading | newline_to_br }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="rte iwt__body">{{ s.text }}</div>{%- endif -%}
+      {%- if s.button_label != blank -%}<a class="btn btn--dark" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "class": "section-iwt",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Fallback theme image" },
+    { "type": "select", "id": "layout", "label": "Image position", "default": "left", "options": [
+      { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }
+    ]},
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "OUR STORY" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Woven with heritage" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell your story here.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color", "id": "bg", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "presets": [ { "name": "Image with text" } ]
+}
+{% endschema %}

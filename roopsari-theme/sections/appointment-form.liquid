@@ -1,0 +1,85 @@
+{%- liquid
+  assign s = section.settings
+  assign stores = s.stores | split: ','
+  assign services = s.services | split: ','
+  assign slots = s.time_slots | split: ','
+-%}
+<section class="section appt" id="book" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+  <div class="page-width appt__grid">
+    <div class="appt__info">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="iwt__title">{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+      <ul class="appt__facts">
+        {%- if s.address != blank -%}<li>{% render 'icon', name: 'globe' %}<span>{{ s.address }}</span></li>{%- endif -%}
+        {%- if s.hours != blank -%}<li>{% render 'icon', name: 'check-circle' %}<span>{{ s.hours }}</span></li>{%- endif -%}
+        {%- if s.phone != blank -%}<li>{% render 'icon', name: 'headset' %}<a href="tel:{{ s.phone | remove: ' ' }}">{{ s.phone }}</a></li>{%- endif -%}
+      </ul>
+    </div>
+
+    <div class="appt__card">
+      {%- form 'contact', id: 'AppointmentForm', class: 'form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="form-success">{{ s.success_message }}</p>
+        {%- endif -%}
+        {%- if form.errors -%}<div class="form-errors">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <input type="hidden" name="contact[Form]" value="Appointment request">
+        <div class="form__row">
+          <div><label for="ApptName">{{ 'contact.name' | t }} *</label><input id="ApptName" type="text" name="contact[name]" required autocomplete="name" value="{{ form.name }}"></div>
+          <div><label for="ApptPhone">{{ 'contact.phone' | t }} *</label><input id="ApptPhone" type="tel" name="contact[phone]" required autocomplete="tel" value="{{ form.phone }}"></div>
+        </div>
+        <div><label for="ApptEmail">{{ 'contact.email' | t }} *</label><input id="ApptEmail" type="email" name="contact[email]" required autocomplete="email" value="{{ form.email }}"></div>
+        <div class="form__row">
+          <div>
+            <label for="ApptService">Service</label>
+            <select id="ApptService" name="contact[Service]">
+              {%- for service in services -%}<option>{{ service | strip }}</option>{%- endfor -%}
+            </select>
+          </div>
+          <div>
+            <label for="ApptStore">Store</label>
+            <select id="ApptStore" name="contact[Store]">
+              {%- for store in stores -%}<option>{{ store | strip }}</option>{%- endfor -%}
+            </select>
+          </div>
+        </div>
+        <div class="form__row">
+          <div><label for="ApptDate">Preferred date *</label><input id="ApptDate" type="date" name="contact[Preferred date]" required data-min-today></div>
+          <div>
+            <label for="ApptTime">Preferred time</label>
+            <select id="ApptTime" name="contact[Preferred time]">
+              {%- for slot in slots -%}<option>{{ slot | strip }}</option>{%- endfor -%}
+            </select>
+          </div>
+        </div>
+        <div><label for="ApptNotes">{{ 'contact.message' | t }}</label><textarea id="ApptNotes" name="contact[body]" rows="4" placeholder="Occasion, budget, outfits you liked...">{{ form.body }}</textarea></div>
+        <button type="submit" class="btn btn--dark btn--block">{{ s.button_label }}</button>
+        <p class="form__note">{{ s.note }}</p>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Appointment form",
+  "class": "section-appt",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "PERSONAL STYLING" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Book an appointment" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Spend an unhurried hour with our stylists. Try on bridal and festive couture, get measured, and plan your looks for every function.</p>" },
+    { "type": "text", "id": "address", "label": "Address", "default": "Flagship store, 12 Linking Road, Bandra West, Mumbai 400050" },
+    { "type": "text", "id": "hours", "label": "Hours", "default": "Open daily, 11 am – 9 pm" },
+    { "type": "text", "id": "phone", "label": "Phone", "default": "+91 98765 43210" },
+    { "type": "text", "id": "services", "label": "Services (comma separated)", "default": "Bridal consultation, Groom styling, Festive shopping, Custom fitting, Video call shopping" },
+    { "type": "text", "id": "stores", "label": "Stores (comma separated)", "default": "Mumbai – Bandra, Delhi – South Extension, Video call" },
+    { "type": "text", "id": "time_slots", "label": "Time slots (comma separated)", "default": "11:00 am – 1:00 pm, 1:00 pm – 3:00 pm, 3:00 pm – 5:00 pm, 5:00 pm – 7:00 pm, 7:00 pm – 9:00 pm" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "REQUEST APPOINTMENT" },
+    { "type": "text", "id": "note", "label": "Note under button", "default": "We'll call you within 24 hours to confirm your slot." },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thank you! Your request is in. Our team will call you within 24 hours to confirm." },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "presets": [ { "name": "Appointment form" } ]
+}
+{% endschema %}

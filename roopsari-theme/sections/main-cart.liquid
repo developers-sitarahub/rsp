@@ -1,0 +1,53 @@
+<div class="page-width cart-page">
+  <header class="page-header"><h1 class="section-title">{{ 'cart.title' | t }}</h1></header>
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post" novalidate>
+      <table class="cart-table">
+        <thead><tr><th>{{ 'customer.order.product' | t }}</th><th>{{ 'customer.order.quantity' | t }}</th><th style="text-align:right">{{ 'customer.order.total' | t }}</th></tr></thead>
+        <tbody>
+          {%- for item in cart.items -%}
+            <tr>
+              <td>
+                <div class="cart-item">
+                  <a href="{{ item.url }}" class="line__img">{%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: alt: item.title }}{%- endif -%}</a>
+                  <div>
+                    <a href="{{ item.url }}" class="line__title">{{ item.product.title }}</a>
+                    {%- unless item.product.has_only_default_variant -%}<div class="line__variant">{{ item.variant.title }}</div>{%- endunless -%}
+                    <div class="line__price">{{ item.final_price | money }}</div>
+                    <button type="button" class="line__remove" data-qty-change="{{ forloop.index }}" data-qty="0">{{ 'cart.remove' | t }}</button>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="qty">
+                  <button type="button" data-qty-change="{{ forloop.index }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="-">{% render 'icon', name: 'minus' %}</button>
+                  <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="{{ 'products.product.quantity' | t }}">
+                  <button type="button" data-qty-change="{{ forloop.index }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="+">{% render 'icon', name: 'plus' %}</button>
+                </div>
+              </td>
+              <td style="text-align:right">{{ item.final_line_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      <div class="cart-summary">
+        <label for="CartNote" class="option__label">{{ 'cart.note' | t }}</label>
+        <textarea id="CartNote" name="note">{{ cart.note }}</textarea>
+        <div class="drawer__subtotal"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
+        <p class="drawer__note">{{ 'cart.taxes' | t }}</p>
+        <button type="submit" name="update" class="btn btn--outline btn--block">{{ 'cart.update' | t }}</button>
+        <button type="submit" name="checkout" class="btn btn--dark btn--block">{{ 'cart.checkout' | t }}</button>
+        {%- if additional_checkout_buttons -%}<div>{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+      </div>
+    </form>
+  {%- else -%}
+    <div class="empty-state">
+      <p>{{ 'cart.empty' | t }}</p>
+      <a class="btn btn--dark" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

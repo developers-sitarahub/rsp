@@ -1,0 +1,96 @@
+{%- liquid
+  assign has_filters = false
+  if section.settings.enable_filters and collection.filters.size > 0
+    assign has_filters = true
+  endif
+-%}
+<div class="page-width">
+  {%- if section.settings.show_header -%}
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span>/</span>{{ collection.title }}
+    </nav>
+    <header class="page-header">
+      <h1 class="section-title">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}<div class="rte narrow" style="margin-top:10px">{{ collection.description }}</div>{%- endif -%}
+    </header>
+  {%- else -%}
+    <div style="height:36px"></div>
+  {%- endif -%}
+
+  {%- paginate collection.products by section.settings.per_page -%}
+    <div class="collection-bar">
+      <span>
+        {%- if has_filters -%}<button type="button" class="btn btn--outline" data-filter-toggle style="min-height:30px;padding:4px 12px;margin-right:10px">{{ 'collections.filter' | t }}</button>{%- endif -%}
+        {{ 'collections.products_count' | t: count: collection.products_count }}
+      </span>
+      <label>
+        {{ 'collections.sort_by' | t }}
+        {%- assign current_sort = collection.sort_by | default: collection.default_sort_by -%}
+        <select data-sort>
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}" {% if option.value == current_sort %}selected{% endif %}>{{ option.name }}</option>
+          {%- endfor -%}
+        </select>
+      </label>
+    </div>
+
+    <div class="collection-layout{% unless has_filters %} collection-layout--nofilter{% endunless %}">
+      {%- if has_filters -%}
+        <form class="filters" data-filters>
+          {%- if collection.sort_by -%}<input type="hidden" name="sort_by" value="{{ collection.sort_by }}">{%- endif -%}
+          {%- for filter in collection.filters -%}
+            <details open>
+              <summary>{{ filter.label }}{% render 'icon', name: 'chevron-down' %}</summary>
+              {%- case filter.type -%}
+                {%- when 'price_range' -%}
+                  <div class="price-range">
+                    <input type="number" name="{{ filter.min_value.param_name }}" placeholder="0" value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}" aria-label="Min">
+                    <input type="number" name="{{ filter.max_value.param_name }}" placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}" value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}" aria-label="Max">
+                  </div>
+                {%- else -%}
+                  <ul>
+                    {%- for value in filter.values -%}
+                      <li><label><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}> {{ value.label }} ({{ value.count }})</label></li>
+                    {%- endfor -%}
+                  </ul>
+              {%- endcase -%}
+            </details>
+          {%- endfor -%}
+          <div class="filters__actions">
+            <button type="submit" class="btn btn--dark">{{ 'collections.apply' | t }}</button>
+            <a class="btn btn--outline" href="{{ collection.url }}?sort_by={{ collection.sort_by }}">{{ 'collections.clear' | t }}</a>
+          </div>
+        </form>
+      {%- endif -%}
+
+      <div>
+        {%- if collection.products.size > 0 -%}
+          <div class="grid">
+            {%- for product in collection.products -%}
+              {% render 'product-card', product: product, show_button: section.settings.show_button, lazy: true %}
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <div class="empty-state">
+            <p>{{ 'collections.empty' | t }}</p>
+            <a class="btn btn--dark" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+          </div>
+        {%- endif -%}
+        {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate %}{%- endif -%}
+      </div>
+    </div>
+  {%- endpaginate -%}
+</div>
+<div style="height:56px"></div>
+
+{% schema %}
+{
+  "name": "Collection grid",
+  "settings": [
+    { "type": "checkbox", "id": "show_header", "label": "Show title (turn off when using a page banner)", "default": true },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "checkbox", "id": "enable_filters", "label": "Enable filters", "default": true },
+    { "type": "checkbox", "id": "show_button", "label": "Show 'Shop now' button", "default": true }
+  ]
+}
+{% endschema %}

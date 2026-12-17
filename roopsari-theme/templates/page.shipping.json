@@ -1,0 +1,120 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "style": "plain",
+        "eyebrow": "CUSTOMER CARE",
+        "title": "SHIPPING POLICY",
+        "text": "Free, insured shipping across India on orders above ₹4,999.",
+        "image_asset": "",
+        "image_asset_2": "",
+        "button_label": "",
+        "button_link": "",
+        "show_breadcrumb": true,
+        "bg": "#EFE7DA",
+        "height": 360
+      }
+    },
+    "perks": {
+      "type": "multicolumn",
+      "blocks": {
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "Free shipping",
+            "text": "<p>On all orders above ₹4,999 within India.</p>",
+            "icon": "truck"
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "Fully insured",
+            "text": "<p>Every parcel is insured until it reaches you.</p>",
+            "icon": "check-circle"
+          }
+        },
+        "c3": {
+          "type": "column",
+          "settings": {
+            "title": "Worldwide",
+            "text": "<p>Express delivery to 40+ countries.</p>",
+            "icon": "globe"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "style": "icons",
+        "columns": 3,
+        "button_label": "",
+        "button_link": "",
+        "bg": "",
+        "padding_top": 40,
+        "padding_bottom": 8
+      }
+    },
+    "policy": {
+      "type": "rich-text",
+      "blocks": {
+        "p1": {
+          "type": "paragraph",
+          "settings": {
+            "title": "Dispatch times",
+            "text": "<p>Ready-to-ship products are dispatched within 48 hours of order confirmation. Made-to-order and customised products are dispatched within 3–5 weeks; the exact timeline is shown on each product page.</p>"
+          }
+        },
+        "p2": {
+          "type": "paragraph",
+          "settings": {
+            "title": "Domestic delivery",
+            "text": "<ul><li>Metro cities: 2–4 working days after dispatch</li><li>Rest of India: 4–7 working days after dispatch</li><li>Orders below ₹4,999: flat ₹199 shipping fee</li><li>Cash on delivery available on orders up to ₹20,000</li></ul>"
+          }
+        },
+        "p3": {
+          "type": "paragraph",
+          "settings": {
+            "title": "International delivery",
+            "text": "<p>We ship worldwide with DHL Express in 5–8 working days after dispatch. Shipping is calculated at checkout. Customs duties and taxes are shown and collected at checkout, so nothing extra is due on delivery.</p>"
+          }
+        },
+        "p4": {
+          "type": "paragraph",
+          "settings": {
+            "title": "Tracking your order",
+            "text": "<p>As soon as your order ships you'll receive an email and SMS with a tracking link. You can also track it any time from the <a href=\"/pages/track-order\">Track order</a> page.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "align": "left",
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "show_page_content": true,
+        "button_label": "",
+        "button_link": "",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "perks",
+    "policy"
+  ]
+}

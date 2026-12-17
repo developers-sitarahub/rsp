@@ -1,0 +1,9 @@
+<div class="page-width empty-state" style="padding:100px 0">
+  <h1 class="section-title">{{ 'general.page_not_found' | t }}</h1>
+  <p style="margin-top:12px">{{ 'general.page_not_found_text' | t }}</p>
+  <a class="btn btn--dark" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+</div>
+
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

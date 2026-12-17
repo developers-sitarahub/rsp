@@ -1,0 +1,72 @@
+{%- liquid
+  assign s = section.settings
+-%}
+<section class="section him-her" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+  <div class="page-width"><div class="him-her__wrap" data-rail>
+    <button type="button" class="rail__arrow rail__arrow--prev" data-rail-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'chevron-left' %}</button>
+    <div class="him-her__cols">
+      {%- for side in (1..2) -%}
+        {%- if side == 1 -%}
+          {%- assign side_title = s.left_title -%}{%- assign side_key = 'left' -%}
+        {%- else -%}
+          {%- assign side_title = s.right_title -%}{%- assign side_key = 'right' -%}
+        {%- endif -%}
+        <div class="him-her__col">
+          <h2 class="section-title section-title--left">{{ side_title }}</h2>
+          <div class="him-her__track" data-rail-track>
+            {%- for block in section.blocks -%}
+              {%- if block.settings.side == side_key -%}
+                {%- assign b = block.settings -%}
+                <a class="cat" href="{% if b.collection != blank %}{{ b.collection.url }}{% else %}{{ b.link | default: routes.collections_url }}{% endif %}" {{ block.shopify_attributes }}>
+                  <span class="cat__media">
+                    {%- if b.image != blank -%}
+                      {{ b.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 15vw, 40vw', alt: b.label }}
+                    {%- elsif b.collection.image != blank -%}
+                      {{ b.collection.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 15vw, 40vw', alt: b.label }}
+                    {%- elsif b.image_asset != blank -%}
+                      <img src="{{ b.image_asset | asset_url }}" alt="{{ b.label | escape }}" loading="lazy" width="272" height="408">
+                    {%- else -%}
+                      {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {%- endif -%}
+                  </span>
+                  <span class="cat__label">{{ b.label | default: b.collection.title }}</span>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    <button type="button" class="rail__arrow rail__arrow--next" data-rail-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'chevron-right' %}</button>
+  </div></div>
+</section>
+
+{% schema %}
+{
+  "name": "Him & Her categories",
+  "class": "section-him-her",
+  "settings": [
+    { "type": "text", "id": "left_title", "label": "Left title", "default": "HIM" },
+    { "type": "text", "id": "right_title", "label": "Right title", "default": "HER" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 44 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 44 }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "select", "id": "side", "label": "Column", "default": "left", "options": [
+          { "value": "left", "label": "Left (Him)" }, { "value": "right", "label": "Right (Her)" }
+        ]},
+        { "type": "text", "id": "label", "label": "Label", "default": "KURTA SETS" },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "url", "id": "link", "label": "Link (if no collection)" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_asset", "label": "Fallback theme image" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Him & Her categories", "blocks": [ { "type": "category" }, { "type": "category", "settings": { "side": "right", "label": "SAREES" } } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,38 @@
+<div class="page-width">
+  <header class="page-header">
+    <h1 class="section-title">{{ 'customer.order.title' | t: name: order.name }}</h1>
+    {%- assign order_date = order.created_at | date: format: 'date' -%}
+    <p>{{ 'customer.order.date' | t: date: order_date }}</p>
+  </header>
+</div>
+<div class="page-width account">
+  <div>
+    <table>
+      <thead><tr><th>{{ 'customer.order.product' | t }}</th><th>{{ 'customer.order.quantity' | t }}</th><th>{{ 'customer.order.total' | t }}</th></tr></thead>
+      <tbody>
+        {%- for line_item in order.line_items -%}
+          <tr>
+            <td>{{ line_item.title | link_to: line_item.product.url }}</td>
+            <td>{{ line_item.quantity }}</td>
+            <td>{{ line_item.final_line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+      <tfoot>
+        <tr><td colspan="2">{{ 'cart.subtotal' | t }}</td><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+        {%- for shipping_method in order.shipping_methods -%}<tr><td colspan="2">{{ shipping_method.title }}</td><td>{{ shipping_method.price | money }}</td></tr>{%- endfor -%}
+        {%- for tax_line in order.tax_lines -%}<tr><td colspan="2">{{ tax_line.title }}</td><td>{{ tax_line.price | money }}</td></tr>{%- endfor -%}
+        <tr><td colspan="2"><b>{{ 'customer.order.total' | t }}</b></td><td><b>{{ order.total_price | money }}</b></td></tr>
+      </tfoot>
+    </table>
+  </div>
+  <div>
+    <h2>Shipping address</h2>
+    {{ order.shipping_address | format_address }}
+    <p style="margin-top:20px"><a class="btn btn--outline" href="{{ routes.account_url }}">&larr; {{ 'customer.account.title' | t }}</a></p>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Order", "settings": [] }
+{% endschema %}

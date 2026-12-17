@@ -1,0 +1,338 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Roop Sari",
+    "theme_version": "1.0.0",
+    "theme_author": "Roop Sari",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image",
+        "info": "Leave empty to use the text logo below."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo image width",
+        "min": 80,
+        "max": 300,
+        "step": 10,
+        "unit": "px",
+        "default": 160
+      },
+      {
+        "type": "text",
+        "id": "logo_text_left",
+        "label": "Text logo – left word",
+        "default": "ROOP"
+      },
+      {
+        "type": "text",
+        "id": "logo_text_right",
+        "label": "Text logo – right word",
+        "default": "SARI"
+      },
+      {
+        "type": "text",
+        "id": "logo_tagline",
+        "label": "Text logo – tagline",
+        "default": "ETHNIC SOURCING"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Page background",
+        "default": "#F6F2EB"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Header background",
+        "default": "#FBF9F5"
+      },
+      {
+        "type": "color",
+        "id": "color_band",
+        "label": "Band background",
+        "default": "#EDE5D7"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text",
+        "default": "#2B2622"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Muted text",
+        "default": "#7A716A"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Borders",
+        "default": "#E2D9CB"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent (gold)",
+        "default": "#B38E5D"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_soft",
+        "label": "Accent button",
+        "default": "#DCC59D"
+      },
+      {
+        "type": "color",
+        "id": "color_dark",
+        "label": "Dark button",
+        "default": "#2B2622"
+      },
+      {
+        "type": "color",
+        "id": "color_footer",
+        "label": "Footer background",
+        "default": "#7A7268"
+      },
+      {
+        "type": "color",
+        "id": "color_footer_text",
+        "label": "Footer text",
+        "default": "#F6F2EB"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "label": "Headings",
+        "default": "playfair_display_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Body",
+        "default": "jost_n4"
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Page width",
+        "min": 960,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "default": 1200
+      },
+      {
+        "type": "range",
+        "id": "card_radius",
+        "label": "Image corner radius",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "default": 8
+      }
+    ]
+  },
+  {
+    "name": "Animations",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Motion across the whole store. Visitors who turn on 'reduce motion' on their device get gentle fades only."
+      },
+      {
+        "type": "select",
+        "id": "anim_speed",
+        "label": "Animation speed",
+        "default": "normal",
+        "options": [
+          {
+            "value": "slow",
+            "label": "Slow"
+          },
+          {
+            "value": "normal",
+            "label": "Normal"
+          },
+          {
+            "value": "fast",
+            "label": "Fast"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Scrolling"
+      },
+      {
+        "type": "checkbox",
+        "id": "anim_reveal",
+        "label": "Reveal content while scrolling",
+        "default": true,
+        "info": "Headings, product cards and tiles fade in once as they come into view."
+      },
+      {
+        "type": "select",
+        "id": "anim_reveal_style",
+        "label": "Reveal style",
+        "default": "fade-up",
+        "options": [
+          {
+            "value": "fade-up",
+            "label": "Fade up"
+          },
+          {
+            "value": "fade",
+            "label": "Fade"
+          },
+          {
+            "value": "zoom",
+            "label": "Soft zoom"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "anim_stagger",
+        "label": "Stagger cards one after another",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "anim_image_reveal",
+        "label": "Unveil large images",
+        "default": true,
+        "info": "Banner and tile pictures open like a curtain with a slow settle."
+      },
+      {
+        "type": "checkbox",
+        "id": "anim_header_hide",
+        "label": "Hide header when scrolling down",
+        "default": true,
+        "info": "It slides back as soon as the visitor scrolls up."
+      },
+      {
+        "type": "header",
+        "content": "Interaction"
+      },
+      {
+        "type": "checkbox",
+        "id": "anim_hero_text",
+        "label": "Animate slideshow text",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "anim_hover",
+        "label": "Hover effects on images",
+        "default": true,
+        "info": "Gentle zoom, and a second product photo on product cards. Only on devices with a mouse."
+      },
+      {
+        "type": "checkbox",
+        "id": "anim_feedback",
+        "label": "Feedback on bag and wishlist",
+        "default": true,
+        "info": "The bag count and heart give a small pop when something is added."
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "default": "drawer",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Drawer"
+          },
+          {
+            "value": "page",
+            "label": "Page"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Chat button",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "chat_enabled",
+        "label": "Show floating chat button",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "chat_link",
+        "label": "Chat link",
+        "info": "e.g. https://wa.me/919999999999"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram",
+        "default": "https://instagram.com"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook",
+        "default": "https://facebook.com"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube",
+        "default": "https://youtube.com"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest",
+        "label": "Pinterest",
+        "default": "https://pinterest.com"
+      }
+    ]
+  }
+]

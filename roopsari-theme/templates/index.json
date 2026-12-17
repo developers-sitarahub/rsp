@@ -1,0 +1,438 @@
+{
+  "sections": {
+    "hero": {
+      "type": "slideshow",
+      "blocks": {
+        "s1": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "hero-wedding.jpg",
+            "focal": "right",
+            "heading": "THE WEDDING\nEDIT 2026",
+            "subheading": "Handcrafted Luxury for Celebrations",
+            "button_label": "EXPLORE COLLECTION",
+            "button_link": "/collections/bridal"
+          }
+        },
+        "s2": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "rs-festive-banner.jpg",
+            "focal": "center",
+            "heading": "",
+            "subheading": "",
+            "button_label": "",
+            "button_link": "/collections/women"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2"
+      ],
+      "settings": {
+        "label": "Featured collections",
+        "text_align": "left",
+        "style": "hero",
+        "button_style": "gold",
+        "height": 520,
+        "height_mobile": 440,
+        "overlay": 10,
+        "show_arrows": true,
+        "autoplay": true,
+        "speed": 6,
+        "zoom": true
+      }
+    },
+    "flying": {
+      "type": "product-grid",
+      "blocks": {
+        "p1": {
+          "type": "product",
+          "settings": {
+            "title": "Lehenga",
+            "price": "₹15,990",
+            "image_asset": "product-lehenga-red.jpg",
+            "link": "/collections/lehengas"
+          }
+        },
+        "p2": {
+          "type": "product",
+          "settings": {
+            "title": "Sherwani",
+            "price": "₹13,990",
+            "image_asset": "product-sherwani-ivory.jpg",
+            "link": "/collections/sherwanis"
+          }
+        },
+        "p3": {
+          "type": "product",
+          "settings": {
+            "title": "Anarkali",
+            "price": "₹16,990",
+            "image_asset": "product-anarkali-blush.jpg",
+            "link": "/collections/anarkalis"
+          }
+        },
+        "p4": {
+          "type": "product",
+          "settings": {
+            "title": "Banarasi Saree",
+            "price": "₹15,990",
+            "image_asset": "product-saree-banarasi.jpg",
+            "link": "/collections/sarees"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "heading": "FLYING OFF THE SHELVES",
+        "limit": 4,
+        "layout": "grid",
+        "columns": 4,
+        "show_button": true,
+        "show_meta": false,
+        "view_all_label": "View",
+        "padding_top": 64,
+        "padding_bottom": 36,
+        "view_all_link": "/collections/women",
+        "collection": "women"
+      }
+    },
+    "trust": {
+      "type": "trust-bar",
+      "blocks": {
+        "q1": {
+          "type": "item",
+          "settings": {
+            "icon": "check-circle",
+            "text": "QUALITY ASSURED"
+          }
+        },
+        "q2": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "EASY RETURNS"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2"
+      ],
+      "settings": {
+        "style": "split"
+      }
+    },
+    "him_her": {
+      "type": "him-her",
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "side": "left",
+            "label": "KURTA SETS",
+            "image_asset": "cat-kurta-sets.jpg",
+            "link": "/collections/kurta-sets"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "side": "left",
+            "label": "SHERWANIS",
+            "image_asset": "cat-sherwanis.jpg",
+            "link": "/collections/sherwanis"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "side": "left",
+            "label": "INDO WESTERN",
+            "image_asset": "cat-indo-western.jpg",
+            "link": "/collections/indo-western"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "side": "right",
+            "label": "SAREES",
+            "image_asset": "cat-sarees.jpg",
+            "link": "/collections/sarees"
+          }
+        },
+        "c5": {
+          "type": "category",
+          "settings": {
+            "side": "right",
+            "label": "LEHENGAS",
+            "image_asset": "cat-lehengas.jpg",
+            "link": "/collections/lehengas"
+          }
+        },
+        "c6": {
+          "type": "category",
+          "settings": {
+            "side": "right",
+            "label": "ANARKALIS",
+            "image_asset": "cat-anarkalis.jpg",
+            "link": "/collections/anarkalis"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "settings": {
+        "left_title": "HIM",
+        "right_title": "HER",
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "under_10k": {
+      "type": "product-grid",
+      "blocks": {
+        "u1": {
+          "type": "product",
+          "settings": {
+            "title": "Lehenga",
+            "price": "₹8,980",
+            "image_asset": "product-lehenga-champagne.jpg",
+            "link": "/collections/lehengas"
+          }
+        },
+        "u2": {
+          "type": "product",
+          "settings": {
+            "title": "Sherwani",
+            "price": "₹9,900",
+            "image_asset": "product-sherwani-pearl.jpg",
+            "link": "/collections/sherwanis"
+          }
+        },
+        "u3": {
+          "type": "product",
+          "settings": {
+            "title": "Anarkali",
+            "price": "₹8,900",
+            "image_asset": "product-lehenga-crimson.jpg",
+            "link": "/collections/anarkalis"
+          }
+        },
+        "u4": {
+          "type": "product",
+          "settings": {
+            "title": "Banarasi Saree",
+            "price": "₹9,900",
+            "image_asset": "product-saree-red.jpg",
+            "link": "/collections/sarees"
+          }
+        },
+        "u5": {
+          "type": "product",
+          "settings": {
+            "title": "Bridal Lehenga",
+            "price": "₹9,490",
+            "image_asset": "product-lehenga-red.jpg",
+            "link": "/collections/bridal"
+          }
+        },
+        "u6": {
+          "type": "product",
+          "settings": {
+            "title": "Anarkali Gown",
+            "price": "₹7,990",
+            "image_asset": "product-anarkali-blush.jpg",
+            "link": "/collections/anarkalis"
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6"
+      ],
+      "settings": {
+        "heading": "UNDER 10K",
+        "limit": 12,
+        "layout": "carousel",
+        "columns": 4,
+        "show_button": false,
+        "show_meta": true,
+        "meta_text": "Free shipping · Easy returns",
+        "view_all_label": "",
+        "padding_top": 48,
+        "padding_bottom": 24,
+        "view_all_link": "/collections/under-10k",
+        "collection": "under-10k"
+      }
+    },
+    "under_5k": {
+      "type": "promo-split",
+      "blocks": {
+        "w": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "under5k-women.jpg",
+            "label": "WOMEN",
+            "link": "/collections/women"
+          }
+        },
+        "m": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "under5k-men.jpg",
+            "label": "MEN",
+            "link": "/collections/men"
+          }
+        }
+      },
+      "block_order": [
+        "w",
+        "m"
+      ],
+      "settings": {
+        "heading": "UNDER 5K — EXCLUSIVE PICKS",
+        "title": "UNDER 5K —\nEXCLUSIVE PICKS",
+        "text": "Curated everyday luxury & festive essentials",
+        "button_label": "EXPLORE ALL",
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "button_link": "/collections/under-5k"
+      }
+    },
+    "reels": {
+      "type": "video-reels",
+      "blocks": {
+        "r1": {
+          "type": "reel",
+          "settings": {
+            "image_asset": "product-anarkali-blush.jpg",
+            "title": "Blush anarkali",
+            "button_label": "Shop the Look",
+            "link": "/collections/anarkalis"
+          }
+        },
+        "r2": {
+          "type": "reel",
+          "settings": {
+            "image_asset": "reel-ivory-drape.jpg",
+            "title": "Ivory drape",
+            "button_label": "Shop the Look",
+            "link": "/collections/lehengas"
+          }
+        },
+        "r3": {
+          "type": "reel",
+          "settings": {
+            "image_asset": "reel-lehenga-gold.jpg",
+            "title": "Gold lehenga",
+            "button_label": "Shop the Look",
+            "link": "/collections/bridal"
+          }
+        },
+        "r4": {
+          "type": "reel",
+          "settings": {
+            "image_asset": "reel-groom.jpg",
+            "title": "Groom sherwani",
+            "button_label": "Shop the Look",
+            "link": "/collections/groom"
+          }
+        },
+        "r5": {
+          "type": "reel",
+          "settings": {
+            "image_asset": "product-saree-banarasi.jpg",
+            "title": "Banarasi saree",
+            "button_label": "Shop the Look",
+            "link": "/collections/sarees"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ],
+      "settings": {
+        "heading": "AUTHENTIC WEARS",
+        "padding_top": 40,
+        "padding_bottom": 56
+      }
+    },
+    "store": {
+      "type": "slideshow",
+      "blocks": {
+        "b1": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "store-flagship.jpg",
+            "focal": "center",
+            "heading": "VISIT OUR FLAGSHIP STORE",
+            "subheading": "Experience authentic luxury in-person",
+            "button_label": "BOOK AN APPOINTMENT",
+            "button_link": "/pages/book-appointment"
+          }
+        },
+        "b2": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "hero-wedding.jpg",
+            "focal": "right",
+            "heading": "BRIDAL CONSULTATIONS",
+            "subheading": "One-on-one styling with our couture experts",
+            "button_label": "BOOK AN APPOINTMENT",
+            "button_link": "/pages/book-appointment"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ],
+      "settings": {
+        "label": "Visit our store",
+        "text_align": "center",
+        "style": "banner",
+        "button_style": "light",
+        "height": 520,
+        "height_mobile": 420,
+        "overlay": 25,
+        "show_arrows": false,
+        "autoplay": true,
+        "speed": 6,
+        "zoom": true
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "flying",
+    "trust",
+    "him_her",
+    "under_10k",
+    "under_5k",
+    "reels",
+    "store"
+  ]
+}

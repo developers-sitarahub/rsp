@@ -1,0 +1,117 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "style": "plain",
+        "eyebrow": "CUSTOMER CARE",
+        "title": "RETURNS &\nEXCHANGES",
+        "text": "Easy 7-day returns with free pickup on ready-to-ship styles.",
+        "image_asset": "",
+        "image_asset_2": "",
+        "button_label": "",
+        "button_link": "",
+        "show_breadcrumb": true,
+        "bg": "#EFE7DA",
+        "height": 360
+      }
+    },
+    "steps": {
+      "type": "multicolumn",
+      "blocks": {
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "Request",
+            "text": "<p>WhatsApp or email us your order number within 7 days of delivery.</p>"
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "Pickup",
+            "text": "<p>We schedule a free pickup from your address within 48 hours.</p>"
+          }
+        },
+        "c3": {
+          "type": "column",
+          "settings": {
+            "title": "Quality check",
+            "text": "<p>Our team inspects the item within 2 working days.</p>"
+          }
+        },
+        "c4": {
+          "type": "column",
+          "settings": {
+            "title": "Refund",
+            "text": "<p>Refund to your original payment method in 5–7 working days.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "heading": "HOW TO RETURN",
+        "subheading": "",
+        "style": "steps",
+        "columns": 4,
+        "button_label": "",
+        "button_link": "",
+        "bg": "",
+        "padding_top": 40,
+        "padding_bottom": 24
+      }
+    },
+    "policy": {
+      "type": "rich-text",
+      "blocks": {
+        "p1": {
+          "type": "paragraph",
+          "settings": {
+            "title": "Eligibility",
+            "text": "<ul><li>Items must be unworn, unwashed and have all original tags attached.</li><li>Return requests must be raised within 7 days of delivery.</li><li>Customised, altered, made-to-order and sale items cannot be returned.</li><li>Jewellery can be exchanged only if unused and in original packaging.</li></ul>"
+          }
+        },
+        "p2": {
+          "type": "paragraph",
+          "settings": {
+            "title": "Exchanges",
+            "text": "<p>Prefer a different size or colour? We'll ship the replacement free of cost as soon as the original is picked up.</p>"
+          }
+        },
+        "p3": {
+          "type": "paragraph",
+          "settings": {
+            "title": "Damaged or wrong item",
+            "text": "<p>If something isn't right, share photos with us within 48 hours of delivery and we'll replace it or refund you in full.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "align": "left",
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "show_page_content": true,
+        "button_label": "START A RETURN",
+        "button_link": "/pages/contact",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "steps",
+    "policy"
+  ]
+}

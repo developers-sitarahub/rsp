@@ -1,0 +1,71 @@
+Run 2026-12-16T05:29:26.087Z
+Secret received (38 characters). Connecting...
+Connected to hrum0q-31.myshopify.com
+Setting up hrum0q-31.myshopify.com
+
+Pages
+  ~ page    /pages/about-us  (template page.about)
+  ~ page    /pages/book-appointment  (template page.appointment)
+  ~ page    /pages/custom-fitting  (template page.custom-fitting)
+  ~ page    /pages/faq  (template page.faq)
+  ~ page    /pages/shipping  (template page.shipping)
+  ~ page    /pages/returns  (template page.returns)
+  ~ page    /pages/store-locator  (template page.stores)
+  ~ page    /pages/size-guide  (template page.size-guide)
+  ~ page    /pages/track-order  (template page.track-order)
+  ~ page    /pages/contact  (template page.contact)
+  ~ page    /pages/wishlist  (template page.wishlist)
+
+Collections
+  ~ collection /collections/women
+  ~ collection /collections/men
+  ~ collection /collections/bridal
+  ~ collection /collections/groom
+  ~ collection /collections/sarees
+  ~ collection /collections/jewellery
+  ~ collection /collections/lehengas
+  ~ collection /collections/anarkalis
+  ~ collection /collections/kurta-sets
+  ~ collection /collections/sherwanis
+  ~ collection /collections/indo-western
+  ~ collection /collections/under-10k
+  ~ collection /collections/under-5k
+
+Menus
+  ~ menu    main-menu
+  ~ menu    footer-shop
+  ~ menu    footer-services
+  ~ menu    footer-about
+  ~ menu    footer-legal
+
+Demo products
+  - product crimson-bridal-lehenga set to draft
+  - product ivory-zardozi-sherwani set to draft
+  - product blush-anarkali-gown set to draft
+  - product red-banarasi-silk-saree set to draft
+  - product champagne-organza-lehenga set to draft
+  - product pearl-brocade-sherwani set to draft
+  - product ruby-silk-lehenga-set set to draft
+  - product pistachio-kurta-set set to draft
+  - product midnight-indo-western-jacket set to draft
+  - product kundan-emerald-choker-set set to draft
+  + product sapphire-elegance-lehenga-set
+  + product golden-olive-glam-set
+  + product navy-floral-lehenga-saree
+  + product blush-pink-satin-corset-gown
+  + product floral-print-lehenga-choli
+  + product teal-pre-draped-saree
+  + product pink-embroidered-saree-blouse
+  + product teal-embroidered-sharara-suit
+  + product printed-kaftan-co-ord-set
+  + product girls-floral-lehenga-set
+  + product sky-blue-embroidered-sherwani
+  + product navy-velvet-sherwani
+  + product wine-indo-western-jacket-set
+  + product blush-printed-kurta-set
+  + product pink-stone-bridal-necklace-set
+  + product silver-stone-necklace-set
+  + product crystal-leaf-drop-earrings
+  + product rose-gold-stone-bangles
+
+Done. Open Online Store → Themes → Customize to review each page.

@@ -1,0 +1,91 @@
+<header class="header{% if section.settings.sticky %} header--sticky{% endif %}" data-header>
+  <div class="page-width header__inner">
+    <button type="button" class="icon-btn header__burger" data-menu-open aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
+
+    {% render 'logo' %}
+
+    <nav class="nav" aria-label="Main">
+      <ul class="nav__list">
+        {%- for link in section.settings.menu.links -%}
+          <li class="nav__item{% if link.links != blank %} nav__item--has-children{% endif %}">
+            <a href="{{ link.url }}" class="nav__link{% if link.active or link.child_active %} is-active{% endif %}">
+              {{ link.title }}
+              {%- if link.links != blank %}{% render 'icon', name: 'chevron-down' %}{% endif -%}
+            </a>
+            {%- if link.links != blank -%}
+              <div class="nav__dropdown">
+                <ul>
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="header__tools">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search" data-predictive-search>
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ section.settings.search_placeholder }}" aria-label="{{ 'general.search' | t }}" autocomplete="off" class="search__input">
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="submit" class="search__btn" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</button>
+        <div class="search__results" data-search-results hidden></div>
+      </form>
+      <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="icon-btn header__account" aria-label="{{ 'customer.account.title' | t }}">{% render 'icon', name: 'account' %}</a>
+      <a href="{{ section.settings.wishlist_url | default: '/pages/wishlist' }}" class="icon-btn header__wish" aria-label="{{ 'wishlist.title' | t }}">
+        {% render 'icon', name: 'heart' %}
+        <span class="badge badge--wish" data-wishlist-count hidden>0</span>
+      </a>
+      <a href="{{ routes.cart_url }}" class="icon-btn header__cart" data-cart-open aria-label="{{ 'cart.title' | t }}">
+        {% render 'icon', name: 'bag' %}
+        <span class="badge" data-cart-count>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="mobile-menu" data-mobile-menu aria-hidden="true">
+    <div class="mobile-menu__overlay" data-menu-close></div>
+    <div class="mobile-menu__panel">
+      <div class="mobile-menu__head">
+        {% render 'logo' %}
+        <button type="button" class="icon-btn" data-menu-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+      </div>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search search--mobile">
+        <input type="search" name="q" placeholder="{{ section.settings.search_placeholder }}" aria-label="{{ 'general.search' | t }}" class="search__input">
+        <button type="submit" class="search__btn" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</button>
+      </form>
+      <ul class="mobile-menu__list">
+        {%- for link in section.settings.menu.links -%}
+          <li>
+            {%- if link.links != blank -%}
+              <details>
+                <summary>{{ link.title }}{% render 'icon', name: 'chevron-down' %}</summary>
+                <ul>
+                  <li><a href="{{ link.url }}">{{ 'general.view_all' | t }}</a></li>
+                  {%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}">{{ link.title }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Suggested: Women, Men (with dropdown), Bridal, Groom, Sarees, Jewellery" },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search luxury ethnic..." },
+    { "type": "url", "id": "wishlist_url", "label": "Wishlist page" },
+    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,168 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "style": "split",
+        "eyebrow": "MADE FOR YOU",
+        "title": "CUSTOM\nFITTING",
+        "text": "Complimentary alterations on every full-price outfit — because couture should fit perfectly.",
+        "image_asset": "product-sherwani-pearl.jpg",
+        "image_asset_2": "product-lehenga-champagne.jpg",
+        "button_label": "BOOK A FITTING",
+        "button_link": "/pages/book-appointment",
+        "show_breadcrumb": true,
+        "bg": "#EFE7DA",
+        "height": 360
+      }
+    },
+    "intro": {
+      "type": "image-with-text",
+      "settings": {
+        "image_asset": "under5k-men.jpg",
+        "layout": "left",
+        "eyebrow": "OUR TAILORS",
+        "heading": "Measured, cut and\nfinished in-house",
+        "text": "<p>Our master tailors have dressed grooms and brides for over two decades. Share your measurements online, visit a store, or book a home visit — we'll adjust length, waist, chest and sleeves so it fits like it was made for you.</p>",
+        "button_label": "",
+        "button_link": "",
+        "bg": "",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "steps": {
+      "type": "multicolumn",
+      "blocks": {
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "Share measurements",
+            "text": "<p>Use our size guide or book a session with a stylist.</p>"
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "First trial",
+            "text": "<p>Try your outfit at the store or at home.</p>"
+          }
+        },
+        "c3": {
+          "type": "column",
+          "settings": {
+            "title": "Alterations",
+            "text": "<p>Our tailors adjust it within 5–7 days.</p>"
+          }
+        },
+        "c4": {
+          "type": "column",
+          "settings": {
+            "title": "Final fit",
+            "text": "<p>A last trial and it's ready for your celebration.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "heading": "THE FITTING PROCESS",
+        "subheading": "",
+        "style": "steps",
+        "columns": 4,
+        "button_label": "VIEW SIZE GUIDE",
+        "button_link": "/pages/size-guide",
+        "bg": "#EFE7DA",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Is custom fitting really free?",
+            "answer": "<p>Yes. Basic alterations (length, waist, sleeves, chest) are complimentary on all full-price outfits.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I get measured at home?",
+            "answer": "<p>In Mumbai and Delhi our tailor can visit you for a fee of ₹999, adjusted against your purchase. Elsewhere, we guide you over a video call.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How long do alterations take?",
+            "answer": "<p>Standard alterations take 5–7 days. Bridal customisation takes 3–5 weeks depending on the embroidery.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "What if it still doesn't fit?",
+            "answer": "<p>We'll alter it again at no cost. Your outfit isn't done until it fits perfectly.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "heading": "FITTING FAQS",
+        "open_first": true,
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    },
+    "store": {
+      "type": "slideshow",
+      "blocks": {
+        "b1": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "store-flagship.jpg",
+            "focal": "center",
+            "heading": "BOOK YOUR FITTING",
+            "subheading": "Visit us in Mumbai or Delhi, or schedule a video call",
+            "button_label": "BOOK AN APPOINTMENT",
+            "button_link": "/pages/book-appointment"
+          }
+        }
+      },
+      "block_order": [
+        "b1"
+      ],
+      "settings": {
+        "label": "Visit our store",
+        "text_align": "center",
+        "style": "banner",
+        "button_style": "light",
+        "height": 420,
+        "height_mobile": 380,
+        "overlay": 25,
+        "show_arrows": false,
+        "autoplay": false,
+        "speed": 6
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "intro",
+    "steps",
+    "faq",
+    "store"
+  ]
+}

@@ -1,0 +1,137 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign featured = current_variant.featured_media | default: product.featured_media
+-%}
+<div class="page-width" data-product>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span>/</span>
+    {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title }}</a><span>/</span>{%- endif -%}
+    {{ product.title }}
+  </nav>
+
+  <div class="product">
+    <div class="gallery{% if product.media.size < 2 %} gallery--single{% endif %}">
+      {%- if product.media.size > 1 -%}
+        <div class="gallery__thumbs">
+          {%- for media in product.media -%}
+            <button type="button" class="gallery__thumb{% if media.id == featured.id %} is-active{% endif %}" data-thumb="{{ media.id }}" aria-label="{{ media.alt | default: product.title | escape }}">
+              {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      <div class="gallery__main">
+        {%- for media in product.media -%}
+          <div class="gallery__slide{% if media.id == featured.id %} is-active{% endif %}" data-media-id="{{ media.id }}">
+            {%- case media.media_type -%}
+              {%- when 'video' -%}
+                {{ media | video_tag: controls: true, playsinline: true, muted: true, loop: true, image_size: '1200x' }}
+              {%- when 'external_video' -%}
+                {{ media | external_video_tag }}
+              {%- else -%}
+                {%- assign loading = 'lazy' -%}{%- if media.id == featured.id %}{% assign loading = 'eager' %}{% endif -%}
+                {%- assign media_alt = media.alt | default: product.title -%}
+                {{ media.preview_image | image_url: width: 1400 | image_tag: loading: loading, widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: media_alt }}
+            {%- endcase -%}
+          </div>
+        {%- else -%}
+          <div class="gallery__slide is-active">{{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="product__info">
+      {%- if section.settings.show_vendor -%}<div class="product__vendor">{{ product.vendor }}</div>{%- endif -%}
+      <h1 class="product__title">{{ product.title }}</h1>
+      <div class="product__price">
+        <span data-price>{{ current_variant.price | money }}</span>
+        <s data-compare {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</s>
+        <span class="tag" data-sale {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>{{ 'products.product.sale' | t }}</span>
+      </div>
+      <p class="product__tax">{{ 'products.product.tax_included' | t }}</p>
+
+      {%- form 'product', product, class: 'product__form', data-product-form: '' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <div class="option">
+              <span class="option__label">{{ option.name }}: <b data-option-value>{{ option.selected_value }}</b></span>
+              <fieldset class="swatches" data-option-index="{{ forloop.index0 }}">
+                <legend class="visually-hidden">{{ option.name }}</legend>
+                {%- assign opt_index = forloop.index0 -%}
+                {%- for value in option.values -%}
+                  <input type="radio" id="opt-{{ section.id }}-{{ opt_index }}-{{ forloop.index0 }}" name="option-{{ opt_index }}" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
+                  <label for="opt-{{ section.id }}-{{ opt_index }}-{{ forloop.index0 }}">{{ value }}</label>
+                {%- endfor -%}
+              </fieldset>
+            </div>
+          {%- endfor -%}
+        {%- endunless -%}
+
+        <div class="product__buy">
+          <div class="qty">
+            <button type="button" data-qty-step="-1" aria-label="-">{% render 'icon', name: 'minus' %}</button>
+            <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'products.product.quantity' | t }}">
+            <button type="button" data-qty-step="1" aria-label="+">{% render 'icon', name: 'plus' %}</button>
+          </div>
+          <button type="submit" class="btn btn--dark" data-add-button {% unless current_variant.available %}disabled{% endunless %}>
+            {%- if current_variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+          </button>
+        </div>
+        <p class="form-error" data-form-error role="alert"></p>
+        <div class="product__actions">
+          {%- if section.settings.show_dynamic_checkout -%}
+            <div data-buy-now {% unless current_variant.available %}hidden{% endunless %}>{{ form | payment_button }}</div>
+          {%- endif -%}
+          <button type="button" class="product__wish" data-wishlist-toggle="{{ product.handle }}">{% render 'icon', name: 'heart' %} {{ 'wishlist.add' | t }}</button>
+        </div>
+      {%- endform -%}
+
+      <div class="product__perks">
+        <div>{% render 'icon', name: 'check-circle' %}{{ section.settings.perk_1 }}</div>
+        <div>{% render 'icon', name: 'returns' %}{{ section.settings.perk_2 }}</div>
+        <div>{% render 'icon', name: 'scissors' %}{{ section.settings.perk_3 }}</div>
+      </div>
+
+      <div class="product__desc">
+        {%- if product.description != blank -%}
+          <details open>
+            <summary>Description {% render 'icon', name: 'plus' %}</summary>
+            <div class="rte">{{ product.description }}</div>
+          </details>
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          <details {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.title }} {% render 'icon', name: 'plus' %}</summary>
+            <div class="rte">{{ block.settings.content }}{{ block.settings.page.content }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-product-json>{{ product | json }}</script>
+</div>
+
+{% schema %}
+{
+  "name": "Product information",
+  "settings": [
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show 'Buy it now' button", "default": true },
+    { "type": "text", "id": "perk_1", "label": "Perk 1", "default": "Quality assured" },
+    { "type": "text", "id": "perk_2", "label": "Perk 2", "default": "Easy returns" },
+    { "type": "text", "id": "perk_3", "label": "Perk 3", "default": "Custom fitting" }
+  ],
+  "blocks": [
+    {
+      "type": "collapsible",
+      "name": "Collapsible tab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Shipping & returns" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Free shipping across India on orders above ₹4,999. Easy 7-day returns.</p>" },
+        { "type": "page", "id": "page", "label": "Content from page" }
+      ]
+    }
+  ]
+}
+{% endschema %}

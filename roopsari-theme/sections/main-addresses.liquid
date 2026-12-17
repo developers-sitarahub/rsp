@@ -1,0 +1,37 @@
+<div class="page-width auth" style="max-width:640px">
+  <h1 class="section-title">{{ 'customer.account.addresses' | t }}</h1>
+  <p style="text-align:center;margin-bottom:24px"><a href="{{ routes.account_url }}" style="text-decoration:underline">&larr; {{ 'customer.account.title' | t }}</a></p>
+
+  {%- paginate customer.addresses by 10 -%}
+    {%- for address in customer.addresses -%}
+      <div style="border:1px solid var(--color-border);padding:18px;margin-bottom:14px;background:#fff">
+        {%- if address == customer.default_address -%}<p class="option__label">{{ 'customer.addresses.default' | t }}</p>{%- endif -%}
+        {{ address | format_address }}
+        <details style="margin-top:10px">
+          <summary style="cursor:pointer;text-decoration:underline">{{ 'customer.addresses.edit' | t }}</summary>
+          {%- form 'customer_address', address, class: 'form' -%}
+            {% render 'address-fields', form: form, prefix: address.id %}
+            <button type="submit" class="btn btn--dark">{{ 'customer.addresses.save' | t }}</button>
+          {%- endform -%}
+        </details>
+        <form method="post" action="/account/addresses/{{ address.id }}" style="margin-top:8px">
+          <input type="hidden" name="_method" value="delete">
+          <button type="submit" class="line__remove" onclick="return confirm('Delete this address?')">{{ 'customer.addresses.delete' | t }}</button>
+        </form>
+      </div>
+    {%- endfor -%}
+    {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate %}{%- endif -%}
+  {%- endpaginate -%}
+
+  <details style="margin-top:24px" {% if customer.addresses_count == 0 %}open{% endif %}>
+    <summary class="btn btn--outline">{{ 'customer.addresses.add' | t }}</summary>
+    {%- form 'customer_address', customer.new_address, class: 'form' -%}
+      {% render 'address-fields', form: form, prefix: 'new' %}
+      <button type="submit" class="btn btn--dark">{{ 'customer.addresses.save' | t }}</button>
+    {%- endform -%}
+  </details>
+</div>
+
+{% schema %}
+{ "name": "Addresses", "settings": [] }
+{% endschema %}

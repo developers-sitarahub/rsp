@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "style": "plain",
+        "eyebrow": "CUSTOMER CARE",
+        "title": "CONTACT US",
+        "text": "We're available 24x7 on WhatsApp, phone and email.",
+        "image_asset": "",
+        "image_asset_2": "",
+        "button_label": "",
+        "button_link": "",
+        "show_breadcrumb": true,
+        "bg": "#EFE7DA",
+        "height": 360
+      }
+    },
+    "main": {
+      "type": "main-contact",
+      "settings": {
+        "show_title": false
+      }
+    },
+    "stores": {
+      "type": "store-locator",
+      "blocks": {
+        "s1": {
+          "type": "store",
+          "settings": {
+            "name": "Mumbai Flagship",
+            "badge": "FLAGSHIP",
+            "address": "12 Linking Road, Bandra West\nMumbai, Maharashtra 400050",
+            "hours": "11 am – 9 pm, all days",
+            "phone": "+91 98765 43210",
+            "image_asset": "store-flagship.jpg"
+          }
+        },
+        "s2": {
+          "type": "store",
+          "settings": {
+            "name": "Delhi – South Extension",
+            "badge": "",
+            "address": "M-24, South Extension Part II\nNew Delhi 110049",
+            "hours": "11 am – 8:30 pm, all days",
+            "phone": "+91 98765 43211",
+            "image_asset": "hero-wedding.jpg"
+          }
+        },
+        "s3": {
+          "type": "store",
+          "settings": {
+            "name": "Video call shopping",
+            "badge": "ONLINE",
+            "address": "Shop live with a stylist from anywhere in the world.\nWhatsApp us to schedule.",
+            "hours": "10 am – 10 pm IST",
+            "phone": "+91 98765 43212",
+            "image_asset": "reel-lehenga-gold.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "heading": "OUR STORES",
+        "appointment_link": "/pages/book-appointment",
+        "show_map": true,
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "main",
+    "stores"
+  ]
+}

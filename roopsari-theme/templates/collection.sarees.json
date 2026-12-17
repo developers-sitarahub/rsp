@@ -1,0 +1,98 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "style": "split",
+        "eyebrow": "SIX YARDS OF GRACE",
+        "title": "SAREES",
+        "text": "Banarasi silks, organzas and hand-embroidered sarees, woven by artisan clusters.",
+        "use_description": false,
+        "image_asset": "product-saree-banarasi.jpg",
+        "image_asset_2": "cat-sarees.jpg",
+        "show_breadcrumb": true,
+        "bg": "#EFE7DA"
+      }
+    },
+    "subcats": {
+      "type": "subcategory-links",
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "label": "BANARASI",
+            "link": "/collections/sarees",
+            "image_asset": "product-saree-red.jpg"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "label": "ORGANZA",
+            "link": "/collections/sarees",
+            "image_asset": "cat-sarees.jpg"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "label": "BRIDAL",
+            "link": "/collections/bridal",
+            "image_asset": "product-saree-banarasi.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "heading": "SHOP BY CATEGORY",
+        "padding_top": 48,
+        "padding_bottom": 16
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "per_page": 24,
+        "enable_filters": true,
+        "show_button": true,
+        "show_header": false
+      }
+    },
+    "trust": {
+      "type": "trust-bar",
+      "blocks": {
+        "q1": {
+          "type": "item",
+          "settings": {
+            "icon": "check-circle",
+            "text": "QUALITY ASSURED"
+          }
+        },
+        "q2": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "EASY RETURNS"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2"
+      ],
+      "settings": {
+        "style": "split"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "subcats",
+    "main",
+    "trust"
+  ]
+}

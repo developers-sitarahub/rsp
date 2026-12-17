@@ -1,0 +1,17 @@
+<article class="page-width" style="padding-bottom:70px">
+  <header class="page-header">
+    <h1 class="section-title">{{ article.title }}</h1>
+    <p>{{ article.published_at | date: format: 'date' }}</p>
+  </header>
+  {%- if article.image -%}
+    <div class="narrow" style="margin-bottom:30px;border-radius:var(--radius);overflow:hidden">
+      {{ article.image | image_url: width: 1400 | image_tag: alt: article.title, widths: '700, 1000, 1400' }}
+    </div>
+  {%- endif -%}
+  <div class="rte narrow">{{ article.content }}</div>
+  <p class="narrow" style="margin-top:40px"><a class="btn btn--outline" href="{{ blog.url }}">&larr; {{ blog.title }}</a></p>
+</article>
+
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

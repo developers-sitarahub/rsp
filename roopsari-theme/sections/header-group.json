@@ -1,0 +1,31 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "FREE shipping on all orders above ₹4,999.",
+        "link_label": "Learn more",
+        "link": "/pages/shipping",
+        "wishlist_url": "/pages/wishlist",
+        "contact_url": "/pages/contact",
+        "bg": "#F1E9DC",
+        "fg": "#3A332D"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "search_placeholder": "Search luxury ethnic...",
+        "wishlist_url": "/pages/wishlist",
+        "sticky": true
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

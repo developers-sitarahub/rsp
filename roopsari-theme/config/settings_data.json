@@ -1,0 +1,41 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "logo_width": 160,
+      "logo_text_left": "ROOP",
+      "logo_text_right": "SARI",
+      "logo_tagline": "ETHNIC SOURCING",
+      "color_background": "#F6F2EB",
+      "color_surface": "#FBF9F5",
+      "color_band": "#EDE5D7",
+      "color_text": "#2B2622",
+      "color_muted": "#7A716A",
+      "color_border": "#E2D9CB",
+      "color_accent": "#B38E5D",
+      "color_accent_soft": "#DCC59D",
+      "color_dark": "#2B2622",
+      "color_footer": "#7A7268",
+      "color_footer_text": "#F6F2EB",
+      "type_header_font": "playfair_display_n4",
+      "type_body_font": "jost_n4",
+      "page_width": 1200,
+      "card_radius": 8,
+      "cart_type": "drawer",
+      "chat_enabled": true,
+      "social_instagram": "https://instagram.com",
+      "social_facebook": "https://facebook.com",
+      "social_youtube": "https://youtube.com",
+      "social_pinterest": "https://pinterest.com",
+      "anim_speed": "normal",
+      "anim_hover": true,
+      "anim_reveal": true,
+      "anim_reveal_style": "fade-up",
+      "anim_stagger": true,
+      "anim_image_reveal": true,
+      "anim_header_hide": true,
+      "anim_hero_text": true,
+      "anim_feedback": true
+    }
+  }
+}

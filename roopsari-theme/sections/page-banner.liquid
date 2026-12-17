@@ -1,0 +1,90 @@
+{%- liquid
+  assign s = section.settings
+  assign banner_title = s.title
+  assign banner_text = s.text
+  assign banner_image = s.image
+  if banner_title == blank
+    if collection
+      assign banner_title = collection.title
+    elsif page
+      assign banner_title = page.title
+    elsif blog
+      assign banner_title = blog.title
+    endif
+  endif
+  if banner_text == blank and collection and s.use_description
+    assign banner_text = collection.description | strip_html | truncatewords: 30
+  endif
+  if banner_image == blank and collection.image
+    assign banner_image = collection.image
+  endif
+-%}
+<section class="banner banner--{{ s.style }}" style="--banner-bg: {{ s.bg }}; --banner-h: {{ s.height }}px;">
+  {%- if s.style == 'overlay' -%}
+    <div class="banner__media">
+      {%- if banner_image != blank -%}
+        {{ banner_image | image_url: width: 2400 | image_tag: loading: 'eager', widths: '750, 1200, 1800, 2400', sizes: '100vw', alt: banner_title }}
+      {%- elsif s.image_asset != blank -%}
+        <img src="{{ s.image_asset | asset_url }}" alt="{{ banner_title | escape }}" width="2556" height="760">
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="page-width banner__inner">
+    <div class="banner__text">
+      {%- if s.show_breadcrumb -%}
+        <nav class="breadcrumbs banner__crumbs" aria-label="Breadcrumb">
+          <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span>/</span>{%- capture nl %}
+{% endcapture -%}{{ banner_title | replace: nl, ' ' }}
+        </nav>
+      {%- endif -%}
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h1 class="banner__title">{{ banner_title | newline_to_br }}</h1>
+      {%- if banner_text != blank -%}<p class="banner__sub">{{ banner_text }}</p>{%- endif -%}
+      {%- if s.button_label != blank -%}
+        <a class="btn {% if s.style == 'overlay' %}btn--light{% else %}btn--dark{% endif %}" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a>
+      {%- endif -%}
+    </div>
+    {%- if s.style == 'split' -%}
+      <div class="banner__images">
+        {%- if banner_image != blank -%}
+          <div class="banner__img">{{ banner_image | image_url: width: 1000 | image_tag: loading: 'eager', widths: '400, 700, 1000', sizes: '(min-width: 990px) 25vw, 50vw', alt: banner_title }}</div>
+        {%- elsif s.image_asset != blank -%}
+          <div class="banner__img"><img src="{{ s.image_asset | asset_url }}" alt="{{ banner_title | escape }}" width="528" height="768"></div>
+        {%- endif -%}
+        {%- if s.image_2 != blank -%}
+          <div class="banner__img banner__img--2">{{ s.image_2 | image_url: width: 1000 | image_tag: loading: 'eager', widths: '400, 700, 1000', sizes: '(min-width: 990px) 25vw, 50vw', alt: '' }}</div>
+        {%- elsif s.image_asset_2 != blank -%}
+          <div class="banner__img banner__img--2"><img src="{{ s.image_asset_2 | asset_url }}" alt="" width="528" height="768"></div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page banner",
+  "class": "section-banner",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Style", "default": "split", "options": [
+      { "value": "split", "label": "Text + images" },
+      { "value": "overlay", "label": "Full-width image" },
+      { "value": "plain", "label": "Text only" }
+    ]},
+    { "type": "text", "id": "eyebrow", "label": "Small heading" },
+    { "type": "textarea", "id": "title", "label": "Title", "info": "Leave empty to use the page or collection title." },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "use_description", "label": "Use collection description when text is empty", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "On collections, the collection image is used when empty." },
+    { "type": "text", "id": "image_asset", "label": "Fallback theme image" },
+    { "type": "image_picker", "id": "image_2", "label": "Second image (split style)" },
+    { "type": "text", "id": "image_asset_2", "label": "Second fallback theme image" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
+    { "type": "color", "id": "bg", "label": "Background (split / text styles)", "default": "#EFE7DA" },
+    { "type": "range", "id": "height", "label": "Height (full-width style)", "min": 240, "max": 640, "step": 10, "unit": "px", "default": 380 }
+  ],
+  "presets": [ { "name": "Page banner" } ]
+}
+{% endschema %}

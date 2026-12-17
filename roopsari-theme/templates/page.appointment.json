@@ -1,0 +1,125 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "style": "split",
+        "eyebrow": "PERSONAL STYLING",
+        "title": "BOOK AN\nAPPOINTMENT",
+        "text": "Private styling sessions at our flagship stores or over video call — free, unhurried and personal.",
+        "image_asset": "product-lehenga-red.jpg",
+        "image_asset_2": "product-sherwani-ivory.jpg",
+        "button_label": "",
+        "button_link": "",
+        "show_breadcrumb": true,
+        "bg": "#EFE7DA",
+        "height": 360
+      }
+    },
+    "steps": {
+      "type": "multicolumn",
+      "blocks": {
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "Pick a slot",
+            "text": "<p>Choose a store, service and a time that suits you.</p>"
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "We confirm",
+            "text": "<p>Our stylist calls within 24 hours to understand the occasion.</p>"
+          }
+        },
+        "c3": {
+          "type": "column",
+          "settings": {
+            "title": "Try & style",
+            "text": "<p>Try curated looks with jewellery and accessories in our private lounge.</p>"
+          }
+        },
+        "c4": {
+          "type": "column",
+          "settings": {
+            "title": "Fit & deliver",
+            "text": "<p>We tailor your outfit and deliver it to your door.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "heading": "HOW IT WORKS",
+        "subheading": "",
+        "style": "steps",
+        "columns": 4,
+        "button_label": "",
+        "button_link": "",
+        "bg": "",
+        "padding_top": 56,
+        "padding_bottom": 24
+      }
+    },
+    "form": {
+      "type": "appointment-form",
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Is there a charge for an appointment?",
+            "answer": "<p>No, styling appointments are free. Bridal consultations are fully redeemable against your purchase.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How long is an appointment?",
+            "answer": "<p>Plan for 60–90 minutes. Bridal consultations can run up to 2 hours so you can try several looks.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I bring family?",
+            "answer": "<p>Of course. Our bridal lounge seats up to six guests comfortably.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I shop over video call?",
+            "answer": "<p>Yes. Choose 'Video call' as the store and a stylist will walk you through outfits live on WhatsApp or Zoom.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "heading": "APPOINTMENT FAQS",
+        "open_first": true,
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "steps",
+    "form",
+    "faq"
+  ]
+}

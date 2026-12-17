@@ -1,0 +1,63 @@
+{%- assign s = section.settings -%}
+<section class="section multicol multicol--{{ s.style }}" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;{% if s.bg != blank %} background: {{ s.bg }};{% endif %}">
+  <div class="page-width">
+    {%- if s.heading != blank -%}<h2 class="section-title">{{ s.heading }}</h2>{%- endif -%}
+    {%- if s.subheading != blank -%}<p class="section-sub">{{ s.subheading }}</p>{%- endif -%}
+    <div class="multicol__grid" style="--cols: {{ s.columns }};">
+      {%- for block in section.blocks -%}
+        <div class="multicol__item" {{ block.shopify_attributes }}>
+          {%- case s.style -%}
+            {%- when 'steps' -%}
+              <span class="multicol__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            {%- when 'stats' -%}
+              <span class="multicol__stat">{{ block.settings.stat }}</span>
+            {%- else -%}
+              {%- if block.settings.icon != 'none' -%}<span class="multicol__icon">{% render 'icon', name: block.settings.icon %}</span>{%- endif -%}
+          {%- endcase -%}
+          {%- if block.settings.title != blank -%}<h3 class="multicol__title">{{ block.settings.title }}</h3>{%- endif -%}
+          {%- if block.settings.text != blank -%}<div class="multicol__text">{{ block.settings.text }}</div>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if s.button_label != blank -%}
+      <div style="text-align:center;margin-top:36px"><a class="btn btn--dark" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Columns / steps",
+  "class": "section-multicol",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "HOW IT WORKS" },
+    { "type": "text", "id": "subheading", "label": "Subheading" },
+    { "type": "select", "id": "style", "label": "Style", "default": "icons", "options": [
+      { "value": "icons", "label": "Icons" }, { "value": "steps", "label": "Numbered steps" }, { "value": "stats", "label": "Big numbers" }
+    ]},
+    { "type": "range", "id": "columns", "label": "Columns", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color", "id": "bg", "label": "Background" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon (icons style)", "default": "check-circle", "options": [
+          { "value": "none", "label": "None" }, { "value": "check-circle", "label": "Check" }, { "value": "truck", "label": "Truck" },
+          { "value": "returns", "label": "Returns" }, { "value": "headset", "label": "Support" }, { "value": "scissors", "label": "Tailoring" },
+          { "value": "heart", "label": "Heart" }, { "value": "bag", "label": "Bag" }, { "value": "globe", "label": "Globe" }, { "value": "account", "label": "Person" }
+        ]},
+        { "type": "text", "id": "stat", "label": "Big number (stats style)", "default": "25+" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Title" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Describe this point.</p>" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Columns / steps", "blocks": [ { "type": "column" }, { "type": "column" }, { "type": "column" } ] } ]
+}
+{% endschema %}
