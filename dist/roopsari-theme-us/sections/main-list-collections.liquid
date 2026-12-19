@@ -1,0 +1,41 @@
+<div class="color-{{ section.settings.color_scheme }} color-section">
+<div class="page-width" style="padding-bottom:70px">
+  <header class="page-header"><h1 class="section-title">{{ section.settings.title }}</h1></header>
+  <div class="grid">
+    {%- for collection in collections -%}
+      {%- if collection.handle != 'frontpage' -%}
+        <a class="cat" href="{{ collection.url }}">
+          <span class="cat__media">
+            {%- if collection.featured_image -%}
+              {{ collection.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: collection.title }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </span>
+          <span class="cat__label">{{ collection.title }}</span>
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+</div>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Collections"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

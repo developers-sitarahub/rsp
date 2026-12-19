@@ -1,0 +1,29 @@
+{%- assign s = section.settings -%}
+<section class="color-{{ s.color_scheme }} color-section section seo-text" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px; --collapsed: {{ s.collapsed_height }}px;">
+  <div class="page-width seo-text__inner">
+    {%- if s.heading != blank -%}<h2 class="seo-text__heading">{{ s.heading }}</h2>{%- endif -%}
+    <div class="seo-text__body rte" id="SeoText-{{ section.id }}" data-readmore>{{ s.content }}</div>
+    <button type="button" class="seo-text__toggle" data-readmore-toggle aria-controls="SeoText-{{ section.id }}" aria-expanded="false" hidden>
+      <span data-more>{{ s.more_label }}</span><span data-less hidden>{{ s.less_label }}</span> {% render 'icon', name: 'chevron-down' %}
+    </button>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Text with 'Read more'",
+  "tag": "div",
+  "class": "section-seo-text",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Roop Sari — luxury Indian ethnic wear" },
+    { "type": "richtext", "id": "content", "label": "Text", "default": "<p>Roop Sari brings handcrafted lehengas, sarees, anarkalis and sherwanis to families celebrating across the US and around the world. Every piece is chosen for its fabric, its craft and the occasion it was made for.</p><p>From Banarasi silks woven with real zari to hand-embroidered bridal couture, our collections are sourced directly from artisan clusters, with custom fitting and blouse stitching available on request.</p>" },
+    { "type": "range", "id": "collapsed_height", "label": "Visible height before 'Read more'", "min": 60, "max": 300, "step": 10, "unit": "px", "default": 110 },
+    { "type": "text", "id": "more_label", "label": "'Read more' label", "default": "Read more" },
+    { "type": "text", "id": "less_label", "label": "'Read less' label", "default": "Read less" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+  ],
+  "presets": [ { "name": "Text with 'Read more'" } ]
+}
+{% endschema %}

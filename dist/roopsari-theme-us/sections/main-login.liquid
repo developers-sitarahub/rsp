@@ -1,0 +1,51 @@
+<div class="color-{{ section.settings.color_scheme }} color-section">
+<div class="page-width auth">
+  <div id="login">
+    <h1 class="section-title">{{ 'customer.login.title' | t }}</h1>
+    {%- form 'customer_login', class: 'form' -%}
+      {%- if form.errors -%}<div class="form-errors">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div><label for="LoginEmail">{{ 'customer.login.email' | t }}</label><input id="LoginEmail" type="email" name="customer[email]" autocomplete="email" required></div>
+      {%- if form.password_needed -%}
+        <div><label for="LoginPassword">{{ 'customer.login.password' | t }}</label><input id="LoginPassword" type="password" name="customer[password]" autocomplete="current-password" required></div>
+      {%- endif -%}
+      <button type="submit" class="btn btn--dark btn--block">{{ 'customer.login.sign_in' | t }}</button>
+      <div class="auth__links">
+        <a href="#recover">{{ 'customer.login.forgot' | t }}</a>
+        <a href="{{ routes.account_register_url }}">{{ 'customer.login.create' | t }}</a>
+      </div>
+    {%- endform -%}
+  </div>
+
+  <div id="recover" style="margin-top:60px">
+    <h2 class="section-title" style="font-size:22px">{{ 'customer.login.recover_title' | t }}</h2>
+    {%- form 'recover_customer_password', class: 'form' -%}
+      {%- if form.posted_successfully? -%}<p class="form-success">Check your email for a reset link.</p>{%- endif -%}
+      {%- if form.errors -%}<div class="form-errors">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div><label for="RecoverEmail">{{ 'customer.login.email' | t }}</label><input id="RecoverEmail" type="email" name="email" autocomplete="email" required></div>
+      <button type="submit" class="btn btn--outline btn--block">{{ 'customer.login.recover_submit' | t }}</button>
+    {%- endform -%}
+  </div>
+
+  {%- if shop.checkout.guest_login -%}
+    <div style="margin-top:40px">
+      {%- form 'guest_login' -%}
+        <button type="submit" class="btn btn--outline btn--block">Continue as guest</button>
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+</div>
+</div>
+
+{% schema %}
+{
+  "name": "Login",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

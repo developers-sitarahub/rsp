@@ -1,3 +1,4 @@
+<div class="color-{{ section.settings.color_scheme }} color-section">
 <div class="page-width" style="padding-bottom:70px">
   <header class="page-header"><h1 class="section-title">{{ section.settings.title }}</h1></header>
   <div class="grid">
@@ -17,10 +18,24 @@
     {%- endfor -%}
   </div>
 </div>
+</div>
 
 {% schema %}
 {
   "name": "Collections list",
-  "settings": [ { "type": "text", "id": "title", "label": "Heading", "default": "Collections" } ]
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Collections"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
+  ]
 }
 {% endschema %}

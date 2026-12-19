@@ -377,7 +377,9 @@
       "settings": {
         "heading": "AUTHENTIC WEARS",
         "padding_top": 40,
-        "padding_bottom": 56
+        "padding_bottom": 56,
+        "autoplay": true,
+        "image_duration": 4
       }
     },
     "store": {
@@ -423,16 +425,315 @@
         "speed": 6,
         "zoom": true
       }
+    },
+    "arches": {
+      "type": "category-arches",
+      "blocks": {
+        "c0": {
+          "type": "category",
+          "settings": {
+            "collection": "sarees",
+            "label": "Sarees",
+            "image_asset": "cat-sarees.jpg"
+          }
+        },
+        "c1": {
+          "type": "category",
+          "settings": {
+            "collection": "lehengas",
+            "label": "Bridal Lehengas",
+            "image_asset": "cat-lehengas.jpg"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "collection": "anarkalis",
+            "label": "Anarkalis",
+            "image_asset": "cat-anarkalis.jpg"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "collection": "sherwanis",
+            "label": "Sherwanis",
+            "image_asset": "cat-sherwanis.jpg"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "collection": "kurta-sets",
+            "label": "Kurta Sets",
+            "image_asset": "cat-kurta-sets.jpg"
+          }
+        },
+        "c5": {
+          "type": "category",
+          "settings": {
+            "collection": "indo-western",
+            "label": "Indo Western",
+            "image_asset": "cat-indo-western.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "settings": {
+        "heading": "SHOP BY CATEGORY",
+        "subheading": "Handpicked silhouettes for every celebration",
+        "shape": "oval",
+        "frame_color": "#C9A86A",
+        "link_label": "Shop now",
+        "padding_top": 56,
+        "padding_bottom": 40,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "new_in": {
+      "type": "tabbed-collections",
+      "blocks": {
+        "t_women": {
+          "type": "tab",
+          "settings": {
+            "label": "Women",
+            "collection": "women"
+          }
+        },
+        "t_men": {
+          "type": "tab",
+          "settings": {
+            "label": "Men",
+            "collection": "men"
+          }
+        },
+        "t_bridal": {
+          "type": "tab",
+          "settings": {
+            "label": "Bridal",
+            "collection": "bridal"
+          }
+        },
+        "t_jewel": {
+          "type": "tab",
+          "settings": {
+            "label": "Jewellery",
+            "collection": "jewellery"
+          }
+        }
+      },
+      "block_order": [
+        "t_women",
+        "t_men",
+        "t_bridal",
+        "t_jewel"
+      ],
+      "settings": {
+        "heading": "NEW ARRIVALS",
+        "limit": 10,
+        "columns": 5,
+        "show_button": false,
+        "view_all_label": "View all",
+        "padding_top": 40,
+        "padding_bottom": 56,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "occasions": {
+      "type": "occasion-mosaic",
+      "blocks": {
+        "o1": {
+          "type": "occasion",
+          "settings": {
+            "title": "HALDI",
+            "image_asset": "reel-lehenga-gold.jpg",
+            "button_label": "Haldi looks",
+            "link": "/collections/women"
+          }
+        },
+        "o2": {
+          "type": "occasion",
+          "settings": {
+            "title": "WEDDING",
+            "image_asset": "product-lehenga-crimson.jpg",
+            "button_label": "Wedding looks",
+            "link": "/collections/bridal"
+          }
+        },
+        "o3": {
+          "type": "occasion",
+          "settings": {
+            "title": "MEHNDI",
+            "image_asset": "rs-olive-detail.jpg",
+            "button_label": "Mehndi outfits",
+            "link": "/collections/lehengas"
+          }
+        },
+        "o4": {
+          "type": "occasion",
+          "settings": {
+            "title": "SANGEET",
+            "image_asset": "rs-sapphire-detail.jpg",
+            "button_label": "Sangeet styles",
+            "link": "/collections/anarkalis"
+          }
+        }
+      },
+      "block_order": [
+        "o1",
+        "o2",
+        "o3",
+        "o4"
+      ],
+      "settings": {
+        "eyebrow": "Dressed for every ritual",
+        "heading": "Occasion styles, elegant moments",
+        "text": "<p>From haldi mornings to the wedding night — handpicked looks for every ceremony.</p>",
+        "button_label": "Shop occasions",
+        "button_link": "/collections/women",
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "trending": {
+      "type": "coverflow",
+      "settings": {
+        "heading": "TRENDING STYLES",
+        "collection": "women",
+        "limit": 7,
+        "button_label": "View",
+        "autoplay": true,
+        "speed": 4,
+        "padding_top": 56,
+        "padding_bottom": 40,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "spotlight": {
+      "type": "collection-spotlight",
+      "settings": {
+        "collection": "bridal",
+        "image_asset": "cat-lehengas.jpg",
+        "eyebrow": "Moments made elegant",
+        "heading": "Celebrate in style",
+        "link_label": "Explore bridal",
+        "image_side": "left",
+        "limit": 8,
+        "columns": 4,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "stylist": {
+      "type": "stylist-banner",
+      "settings": {
+        "image_asset": "store-flagship.jpg",
+        "eyebrow": "Shop with a stylist",
+        "heading": "Expert advice, just a <em>video call</em> away.",
+        "text": "Our stylists speak English, Hindi, Gujarati & Marathi.",
+        "button_label": "Book a video call",
+        "button_link": "/pages/book-appointment",
+        "button2_label": "Chat on WhatsApp",
+        "button2_link": "/pages/contact",
+        "align": "center",
+        "height": 420,
+        "overlay": 50,
+        "full_width": false,
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "image_asset": "product-anarkali-blush.jpg",
+            "rating": 5,
+            "title": "Add a customer review",
+            "quote": "Replace this with a real review from one of your customers — their words, their name and their city.",
+            "author": "Customer name",
+            "location": "City"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "image_asset": "reel-ivory-drape.jpg",
+            "rating": 5,
+            "title": "Add a customer review",
+            "quote": "Replace this with a real review from one of your customers — their words, their name and their city.",
+            "author": "Customer name",
+            "location": "City"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "image_asset": "product-sherwani-ivory.jpg",
+            "rating": 5,
+            "title": "Add a customer review",
+            "quote": "Replace this with a real review from one of your customers — their words, their name and their city.",
+            "author": "Customer name",
+            "location": "City"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "settings": {
+        "heading": "WHAT OUR CUSTOMERS SAY",
+        "subheading": "Loved by families across India and abroad",
+        "per_view": 2,
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "about_text": {
+      "type": "seo-text",
+      "settings": {
+        "heading": "Roop Sari — luxury Indian ethnic wear",
+        "content": "<p>Roop Sari brings handcrafted lehengas, sarees, anarkalis and sherwanis to families celebrating across India and around the world. Every piece is chosen for its fabric, its craft and the occasion it was made for.</p><p>From Banarasi silks woven with real zari to hand-embroidered bridal couture, our collections are sourced directly from artisan clusters, with custom fitting and blouse stitching available on request.</p><p>Visit our flagship store for a private styling appointment, or shop with a stylist over a video call from anywhere in the world.</p>",
+        "collapsed_height": 110,
+        "more_label": "Read more",
+        "less_label": "Read less",
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "color_scheme": "scheme-2"
+      }
     }
   },
   "order": [
     "hero",
-    "flying",
     "trust",
+    "arches",
+    "new_in",
     "him_her",
+    "occasions",
+    "trending",
+    "spotlight",
     "under_10k",
-    "under_5k",
+    "stylist",
     "reels",
-    "store"
+    "flying",
+    "under_5k",
+    "reviews",
+    "store",
+    "about_text"
   ]
 }

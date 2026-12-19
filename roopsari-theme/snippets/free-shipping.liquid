@@ -1,0 +1,7 @@
+{%- comment -%} Free shipping progress bar (Theme settings → Cart). Filled in by theme.js. {%- endcomment -%}
+{%- if settings.cart_free_shipping > 0 -%}
+  <div class="ship-bar" data-free-shipping data-total="{{ cart.total_price }}">
+    <p class="ship-bar__text" data-free-shipping-text></p>
+    <div class="ship-bar__track"><span class="ship-bar__fill" data-free-shipping-fill></span></div>
+  </div>
+{%- endif -%}

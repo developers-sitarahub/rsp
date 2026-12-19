@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roop Sari Shopify Theme — Installation &amp; Setup Guide</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm; }
+  :root { --ink: #2B2622; --muted: #6f655c; --line: #e3d9ca; --band: #f6f2eb; --gold: #7f6433; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, "Times New Roman", serif; color: var(--ink); font-size: 10.5pt; line-height: 1.55; margin: 0; }
+  .sans, h2, h3, table, .step, .note, .tag, code, .toc { font-family: "Segoe UI", Arial, sans-serif; }
+  header.cover { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 18px; }
+  .brand { font-size: 9pt; letter-spacing: .3em; color: var(--gold); text-transform: uppercase; font-family: "Segoe UI", Arial, sans-serif; }
+  h1 { font-size: 24pt; font-weight: normal; margin: 6px 0 4px; letter-spacing: .01em; }
+  .sub { color: var(--muted); font-size: 10.5pt; margin: 0; }
+  h2 { font-size: 13pt; margin: 22px 0 8px; padding-top: 6px; border-top: 1px solid var(--line); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; break-after: avoid; }
+  h3 { font-size: 10.5pt; margin: 14px 0 4px; font-weight: 600; break-after: avoid; }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 10px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  b, strong { font-weight: 600; }
+  code { background: var(--band); padding: 1px 5px; border-radius: 3px; font-size: 9pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9pt; break-inside: avoid; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--band); font-weight: 600; }
+  .note { background: var(--band); border-left: 3px solid var(--gold); padding: 8px 12px; margin: 8px 0 12px; font-size: 9.5pt; break-inside: avoid; }
+  .note b { display: block; margin-bottom: 2px; }
+  .path { font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; }
+  .toc { columns: 2; font-size: 9.5pt; margin: 0 0 6px; padding-left: 18px; }
+  .meta { display: flex; gap: 24px; font-size: 9pt; color: var(--muted); margin-top: 8px; font-family: "Segoe UI", Arial, sans-serif; }
+  .keep { break-inside: avoid; }
+  footer { margin-top: 26px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 8.5pt; color: var(--muted); font-family: "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Roop Sari Shopify Theme — Installation &amp; Setup Guide</h1>
+  <p class="sub">How to install the Roop Sari theme in place of your current Shopify theme, connect your products and pages, and go live.</p>
+  <div class="meta"><span>Theme version 1.0.0</span><span>Package file: <b>roopsari-theme-v1.0.0.zip</b></span><span>Time needed: about 1–2 hours</span></div>
+</header>
+
+<ol class="toc">
+  <li>What's in the package</li>
+  <li>Before you start</li>
+  <li>Install the theme</li>
+  <li>Connect your collections</li>
+  <li>Create your pages</li>
+  <li>Set up your menus</li>
+  <li>Size, colour &amp; price filters</li>
+  <li>Theme settings to fill in</li>
+  <li>Go live</li>
+  <li>Everyday use</li>
+  <li>Troubleshooting</li>
+</ol>
+
+<h2>1. What's in the package</h2>
+<table>
+  <tr><th style="width:34%">File</th><th>What it is</th></tr>
+  <tr><td><b>roopsari-theme-v1.0.0.zip</b></td><td>The theme. Upload it to Shopify exactly as it is — <b>do not unzip it</b>.</td></tr>
+  <tr><td><b>INSTALL-GUIDE.pdf</b></td><td>This guide.</td></tr>
+</table>
+<p>The theme includes: a homepage with category arches, tabbed new arrivals, occasion tiles, a trending carousel, a bridal spotlight, video reels, a video-call stylist banner, reviews and a "read more" text block; collection pages with price, size and colour filters that update instantly; a product page with zoom, stock messages, share buttons and store pickup; a slide-out bag with a free-shipping progress bar; WhatsApp and video-call floating buttons; and 12 ready-made page designs (About, FAQ, Size Guide, Store Locator and more). Every section can be edited in Shopify's theme editor.</p>
+
+<h2>2. Before you start</h2>
+<ul>
+  <li><b>Your live site is safe.</b> Uploading adds the theme to your Theme library <i>unpublished</i>. Customers keep seeing your current theme until you press <b>Publish</b>.</li>
+  <li><b>Keep a backup.</b> In <span class="path">Online Store → Themes</span>, on your current theme click <b>⋯ → Duplicate</b>. If you ever need to go back, publish that copy.</li>
+  <li><b>You need</b> Shopify admin access with permission to manage themes, and your products already in Shopify (with sizes set up as a variant option called <b>Size</b>).</li>
+</ul>
+
+<h2>3. Install the theme</h2>
+<ol>
+  <li>In Shopify admin go to <span class="path">Online Store → Themes</span>.</li>
+  <li>Scroll to <b>Theme library</b>, click <b>Add theme → Upload zip file</b>.</li>
+  <li>Choose <b>roopsari-theme-v1.0.0.zip</b> and click <b>Upload</b>. It takes about a minute; "Roop Sari" then appears in your Theme library.</li>
+  <li>Click <b>⋯ → Preview</b> to look around, or <b>Customize</b> to open the theme editor.</li>
+</ol>
+<div class="note"><b>Tip</b>Sections that point to a collection your store doesn't have show <i>all your products</i> instead, so nothing looks broken while you set up. Sections 4–6 below connect them properly.</div>
+
+<h2>4. Connect your collections</h2>
+<p>The homepage and menus are set up for these collections. If your store already has collections with these exact handles (the last part of the collection's web address), they connect automatically. Otherwise either create them, or open the section in the theme editor and pick your own collection.</p>
+<table>
+  <tr><th>Collection</th><th>Handle</th><th>Used by</th></tr>
+  <tr><td>Women · Men</td><td><code>women</code> · <code>men</code></td><td>New Arrivals tabs, Him &amp; Her, menus. Have their own page design.</td></tr>
+  <tr><td>Bridal · Groom</td><td><code>bridal</code> · <code>groom</code></td><td>New Arrivals tabs, Celebrate in Style spotlight, menus. Own page design.</td></tr>
+  <tr><td>Sarees · Jewellery</td><td><code>sarees</code> · <code>jewellery</code></td><td>Category arches, tabs, menus. Own page design.</td></tr>
+  <tr><td>Lehengas · Anarkalis · Kurta Sets · Sherwanis · Indo Western</td><td><code>lehengas</code> · <code>anarkalis</code> · <code>kurta-sets</code> · <code>sherwanis</code> · <code>indo-western</code></td><td>Category arches, Him &amp; Her tiles, menus.</td></tr>
+  <tr><td>Under 10K · Under 5K</td><td><code>under-10k</code> · <code>under-5k</code></td><td>Homepage product grids (tip: make these automated collections with "price is less than 10000 / 5000").</td></tr>
+</table>
+<p><b>Collection page designs:</b> to give Women, Men, Bridal, Groom, Sarees or Jewellery their special banner page, open the collection in <span class="path">Products → Collections</span>, and under <b>Theme template</b> choose the matching template (e.g. <code>women</code>). Others use the standard collection page automatically.</p>
+
+<h2>5. Create your pages</h2>
+<p>In <span class="path">Online Store → Pages</span>, create each page you want (or open an existing one), and on the right under <b>Theme template</b> pick the design below. The page text can be left empty — the design is filled in and edited in the theme editor.</p>
+<table>
+  <tr><th>Page title (suggested)</th><th>Handle</th><th>Theme template</th></tr>
+  <tr><td>About Us</td><td><code>about-us</code></td><td>about</td></tr>
+  <tr><td>Book an Appointment</td><td><code>book-appointment</code></td><td>appointment</td></tr>
+  <tr><td>Custom Fitting</td><td><code>custom-fitting</code></td><td>custom-fitting</td></tr>
+  <tr><td>FAQ</td><td><code>faq</code></td><td>faq</td></tr>
+  <tr><td>Shipping Policy</td><td><code>shipping</code></td><td>shipping</td></tr>
+  <tr><td>Returns &amp; Exchanges</td><td><code>returns</code></td><td>returns</td></tr>
+  <tr><td>Store Locator</td><td><code>store-locator</code></td><td>stores</td></tr>
+  <tr><td>Size Guide</td><td><code>size-guide</code></td><td>size-guide</td></tr>
+  <tr><td>Track Order</td><td><code>track-order</code></td><td>track-order</td></tr>
+  <tr><td>Contact Us</td><td><code>contact</code></td><td>contact</td></tr>
+  <tr><td>Wishlist</td><td><code>wishlist</code></td><td>wishlist</td></tr>
+</table>
+<div class="note"><b>Why the handles matter</b>Buttons on the homepage (for example "Book a video call" → <code>/pages/book-appointment</code>) and the product page's size-guide link use these handles. If you use different ones, update the button links in the theme editor.</div>
+
+<h2>6. Set up your menus</h2>
+<p>In <span class="path">Online Store → Navigation</span>:</p>
+<ul>
+  <li><b>Main menu</b> (<code>main-menu</code>) — the header. Suggested: Women (with Lehengas, Sarees, Anarkalis, Under 10K underneath), Men (Kurta Sets, Sherwanis, Indo Western), Bridal, Groom, Sarees, Jewellery. The page a shopper is on is marked with a gold pill in the menu automatically.</li>
+  <li><b>Footer menus</b> — the footer has three link columns and a legal row. Create menus such as <i>Footer – Shop</i>, <i>Footer – Services</i>, <i>Footer – About</i> and <i>Footer – Legal</i>, then in the theme editor open <b>Footer</b> and choose a menu for each column.</li>
+</ul>
+
+<h2>7. Size, colour &amp; price filters</h2>
+<p>Collection pages show filters for <b>price ranges, size, colour and availability</b>. Shopify controls which filters exist through its free app.</p>
+<h3>7a. Install Search &amp; Discovery</h3>
+<ol>
+  <li>Install <b>Shopify Search &amp; Discovery</b> (by Shopify, free) from the Shopify App Store.</li>
+  <li>Open the app → <b>Filters</b>. Availability and Price are there already.</li>
+  <li>Click <b>Add filter</b> → source <b>Size</b> (product option) → <b>Save</b>.</li>
+</ol>
+<h3>7b. Add the Colour field (once)</h3>
+<ol>
+  <li>Go to <span class="path">Settings → Metafields and metaobjects → Products → Add definition</span>.</li>
+  <li>Name: <b>Colour</b> (it becomes <code>custom.colour</code> — keep it exactly). Type: <b>Choice list (Single line text)</b>.</li>
+  <li>Add the colours you sell, e.g. Blue, Pink, Teal, Red, Maroon, Wine, Green, Yellow, Orange, Purple, Gold, Rose Gold, Silver, Ivory, Beige, White, Black, Multicolour. <b>Save</b>.</li>
+  <li>Give each product its colour: open the product → <b>Product metafields → Colour</b>. For many products at once, select them in <span class="path">Products</span> → <b>Bulk edit</b> → <b>Columns</b> → tick <b>Colour</b>.</li>
+  <li>Back in Search &amp; Discovery → <b>Filters → Add filter</b> → source <b>Colour</b> (product metafield) → <b>Save</b>.</li>
+</ol>
+<h3>7c. Price ranges and swatch colours</h3>
+<p>In the theme editor, open a collection page → <b>Collection grid</b>:</p>
+<ul>
+  <li><b>Price ranges</b> — comma-separated, in rupees: <code>0-5000, 5000-10000, 10000-15000, 15000-25000, 25000-</code> (leave the end empty for "&amp; above"). Ranges above your most expensive product hide themselves.</li>
+  <li><b>Colour filter swatches</b> — one per line, <code>Name: colour</code>, e.g. <code>Mustard: #D4A017</code>. The 18 colours above are already included.</li>
+</ul>
+
+<h2>8. Theme settings to fill in</h2>
+<p>In the theme editor click the <b>⚙ Theme settings</b> icon:</p>
+<table>
+  <tr><th style="width:30%">Setting</th><th>What to do</th></tr>
+  <tr><td>Logo</td><td>Header section → upload your logo (or keep the built-in Roop Sari wordmark).</td></tr>
+  <tr><td>Colours</td><td>Five colour schemes (Ivory, Sand, White, Dark, Maroon). Edit them here; every section lets you pick a scheme.</td></tr>
+  <tr><td>Floating buttons</td><td>Enter your <b>WhatsApp number</b> with country code, digits only (e.g. <code>919876543210</code>) — the WhatsApp button stays hidden until you do. Set the video-call link (default: Book an Appointment page).</td></tr>
+  <tr><td>Social media</td><td>Paste links for Instagram, Facebook, YouTube, Pinterest, WhatsApp and others; empty ones are hidden.</td></tr>
+  <tr><td>Cart</td><td>Free-shipping amount (default ₹5,000) used by the progress bar in the bag, and whether to show an order note.</td></tr>
+  <tr><td>Product cards</td><td>Image shape (default Tall 2:3 — best for portrait fashion photos), hover image, quick add, wishlist heart.</td></tr>
+  <tr><td>Animations</td><td>Scroll reveal, image reveal, speed. Visitors who turn off animations on their device automatically get a calm version.</td></tr>
+  <tr><td>Announcement bar</td><td>Header area → Announcement bar: rotating messages, speed, account/wishlist/contact links.</td></tr>
+</table>
+<p>Also add your store policies in <span class="path">Settings → Policies</span> (Refund, Privacy, Terms of service, Shipping) — the footer links to them.</p>
+
+<h2>9. Go live</h2>
+<ol>
+  <li>Preview on a phone as well as a computer: in the theme editor use the phone icon at the top, or open the preview link on your phone.</li>
+  <li>Check the homepage, a collection (try the filters), a product (add to bag), the bag and checkout button, and a few pages.</li>
+  <li>In <span class="path">Online Store → Themes</span>, on Roop Sari click <b>Publish</b>. Your old theme moves to the Theme library and stays there as a backup.</li>
+</ol>
+<div class="note"><b>Undo at any time</b>To go back, publish your previous theme from the Theme library. Nothing about your products, orders or customers changes when you switch themes.</div>
+
+<h2>10. Everyday use</h2>
+<div class="keep">
+<h3>Adding a product</h3>
+<ul>
+  <li><b>Photos:</b> portrait, 2:3 shape (e.g. 1200 × 1800 px) so nothing is cropped. A second photo is shown on hover.</li>
+  <li><b>Sizes:</b> add them as a variant option named <b>Size</b> — they then appear as size buttons on the product page, in quick add and in the size filter.</li>
+  <li><b>Colour:</b> pick it from the <b>Colour</b> dropdown under Product metafields. The colour filter updates by itself.</li>
+  <li><b>Collections:</b> add the product to its collections (or use tags with automated collections).</li>
+</ul>
+</div>
+<h3>Editing the homepage</h3>
+<p><span class="path">Online Store → Themes → Customize</span>. Click any section to edit its text, images, collection and timing; drag to reorder; <b>Add section</b> for more (category arches, tabbed collections, occasion mosaic, trending carousel, collection spotlight, video-call banner, testimonials, read-more text, reels, slideshow, FAQ and more). Remember to <b>Save</b>.</p>
+<div class="note"><b>Before going live</b>The <b>Customer reviews</b> section ships with sample text — replace it with real reviews or remove it.</div>
+
+<h2>11. Troubleshooting</h2>
+<table>
+  <tr><th style="width:38%">What you see</th><th>Fix</th></tr>
+  <tr><td>A homepage row shows all products instead of a category</td><td>Open that section (or tab) in the theme editor and choose the right collection.</td></tr>
+  <tr><td>A category image opens "All products"</td><td>In <b>Category arches</b>, pick a collection for that arch, or fill in its link.</td></tr>
+  <tr><td>Size or Colour filter missing on collections</td><td>Add it in Search &amp; Discovery → Filters (section 7). Colour also needs products to have a colour.</td></tr>
+  <tr><td>A colour swatch shows as a grey dot</td><td>Add the colour's shade under <b>Colour filter swatches</b> (section 7c).</td></tr>
+  <tr><td>A page shows plain text instead of its design</td><td>Open the page in Online Store → Pages and choose its <b>Theme template</b> (section 5).</td></tr>
+  <tr><td>"Book a video call" or "Size guide" link gives "page not found"</td><td>Create the page with the handle in section 5, or change the link in the theme editor.</td></tr>
+  <tr><td>No WhatsApp button</td><td>Enter the WhatsApp number in Theme settings → Floating buttons.</td></tr>
+  <tr><td>Footer link "Terms of service" not found</td><td>Add the policy in Settings → Policies.</td></tr>
+  <tr><td>"Pairs well with" empty on product pages</td><td>Set complementary products in Search &amp; Discovery → Recommendations.</td></tr>
+  <tr><td>"Pickup available" never shows</td><td>Turn on local pickup for your store location in Settings → Shipping and delivery.</td></tr>
+  <tr><td>Country / language selector not visible</td><td>It appears only when the store sells to more than one market or language (Settings → Markets / Languages).</td></tr>
+</table>
+
+<footer>Roop Sari Shopify theme · version 1.0.0 · Online Store 2.0 theme: all sections, blocks and app blocks are editable in Shopify's theme editor.</footer>
+</body>
+</html>

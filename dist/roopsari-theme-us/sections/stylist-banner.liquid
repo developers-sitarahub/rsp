@@ -1,0 +1,45 @@
+{%- assign s = section.settings -%}
+{%- assign stylist_alt = s.heading | strip_html -%}
+<section class="color-{{ s.color_scheme }} color-section section stylist" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px; --overlay: {{ s.overlay | divided_by: 100.0 }}; --stylist-h: {{ s.height }}px;">
+  <div class="{% if s.full_width %}stylist__wrap--full{% else %}page-width{% endif %}">
+    <div class="stylist__box stylist__box--{{ s.align }}">
+      <div class="stylist__media">{% render 'media-image', image: s.image, asset: s.image_asset, alt: stylist_alt, sizes: '100vw', class: 'stylist__img', width: 1800, height: 900 %}</div>
+      <div class="stylist__content">
+        {%- if s.eyebrow != blank -%}<p class="stylist__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2 class="stylist__heading">{{ s.heading }}</h2>
+        {%- if s.text != blank -%}<p class="stylist__text">{{ s.text }}</p>{%- endif -%}
+        <div class="stylist__actions">
+          {%- if s.button_label != blank -%}<a class="btn btn--light" href="{{ s.button_link | default: '#' }}">{% render 'icon', name: 'video' %}{{ s.button_label }}</a>{%- endif -%}
+          {%- if s.button2_label != blank -%}<a class="btn btn--ghost-light" href="{{ s.button2_link | default: '#' }}" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %}{{ s.button2_label }}</a>{%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Video call banner",
+  "tag": "div",
+  "class": "section-stylist",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "text", "id": "image_asset", "label": "Theme image file (fallback)" },
+    { "type": "text", "id": "eyebrow", "label": "Small text", "default": "Shop with a stylist" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Expert advice, just a <em>video call</em> away." },
+    { "type": "text", "id": "text", "label": "Text", "default": "Our stylists speak English, Hindi, Gujarati & Marathi." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Book a video call" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "button2_label", "label": "Second button label", "default": "Chat on WhatsApp" },
+    { "type": "url", "id": "button2_link", "label": "Second button link", "info": "e.g. https://wa.me/17325550142" },
+    { "type": "select", "id": "align", "label": "Text position", "default": "center", "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" } ] },
+    { "type": "range", "id": "height", "label": "Height", "min": 280, "max": 640, "step": 20, "unit": "px", "default": 420 },
+    { "type": "range", "id": "overlay", "label": "Image darkness", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 45 },
+    { "type": "checkbox", "id": "full_width", "label": "Full width", "default": false },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [ { "name": "Video call banner" } ]
+}
+{% endschema %}

@@ -1,0 +1,114 @@
+{%- assign s = section.settings -%}
+<div class="color-{{ section.settings.color_scheme }} color-section section" style="--pt: 56px; --pb: 70px;">
+  {%- if s.show_title -%}
+    <div class="page-width"><header class="page-header" style="padding-top:0"><h1 class="section-title">{{ page.title | default: s.title }}</h1></header></div>
+  {%- endif -%}
+  <div class="page-width appt__grid">
+    <div class="appt__info">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="iwt__title">{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+      {%- if page.content != blank -%}<div class="rte" style="margin-top:12px">{{ page.content }}</div>{%- endif -%}
+      <ul class="appt__facts">
+        {%- if s.phone != blank -%}<li>{% render 'icon', name: 'headset' %}<span><b>Call / WhatsApp</b><br><a href="tel:{{ s.phone | remove: ' ' }}">{{ s.phone }}</a></span></li>{%- endif -%}
+        {%- if s.email != blank -%}<li>{% render 'icon', name: 'chat' %}<span><b>Email</b><br><a href="mailto:{{ s.email }}">{{ s.email }}</a></span></li>{%- endif -%}
+        {%- if s.address != blank -%}<li>{% render 'icon', name: 'globe' %}<span><b>Flagship store</b><br>{{ s.address }}</span></li>{%- endif -%}
+        {%- if s.hours != blank -%}<li>{% render 'icon', name: 'check-circle' %}<span><b>Hours</b><br>{{ s.hours }}</span></li>{%- endif -%}
+      </ul>
+    </div>
+    <div class="appt__card">
+      {%- form 'contact', class: 'form' -%}
+        {%- if form.posted_successfully? -%}<p class="form-success">{{ 'contact.success' | t }}</p>{%- endif -%}
+        {%- if form.errors -%}<div class="form-errors">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="form__row">
+          <div><label for="ContactName">{{ 'contact.name' | t }}</label><input id="ContactName" type="text" name="contact[name]" value="{{ form.name }}" autocomplete="name"></div>
+          <div><label for="ContactPhone">{{ 'contact.phone' | t }}</label><input id="ContactPhone" type="tel" name="contact[phone]" value="{{ form.phone }}" autocomplete="tel"></div>
+        </div>
+        <div><label for="ContactEmail">{{ 'contact.email' | t }} *</label><input id="ContactEmail" type="email" name="contact[email]" value="{{ form.email }}" required autocomplete="email"></div>
+        <div>
+          <label for="ContactTopic">Topic</label>
+          <select id="ContactTopic" name="contact[Topic]">
+            {%- assign topics = s.topics | split: ',' -%}
+            {%- for t in topics -%}<option>{{ t | strip }}</option>{%- endfor -%}
+          </select>
+        </div>
+        <div><label for="ContactBody">{{ 'contact.message' | t }}</label><textarea id="ContactBody" name="contact[body]" rows="5">{{ form.body }}</textarea></div>
+        <button type="submit" class="btn btn--dark btn--block">{{ 'contact.send' | t }}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show page title",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Fallback title",
+      "default": "Contact us"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "WE'RE HERE TO HELP"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Talk to our stylists"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Questions about sizing, delivery dates or a custom order? Write to us and we'll reply within one business day.</p>"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "+1 (732) 555-0142"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "care@roopsari.com"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Address",
+      "default": "1520 Oak Tree Road, Edison, NJ 08820"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Hours",
+      "default": "Mon – Sun, 11 am – 9 pm ET"
+    },
+    {
+      "type": "text",
+      "id": "topics",
+      "label": "Topics (comma separated)",
+      "default": "Order & delivery, Returns & exchanges, Sizing & custom fitting, Bridal inquiry, Something else"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

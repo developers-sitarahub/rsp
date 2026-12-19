@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-<section class="section iwt iwt--{{ s.layout }}" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;{% if s.bg != blank %} background: {{ s.bg }};{% endif %}">
+<section class="color-{{ section.settings.color_scheme }} color-section section iwt iwt--{{ s.layout }}" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;{% if s.bg != blank %} background: {{ s.bg }};{% endif %}">
   <div class="page-width iwt__grid">
     <div class="iwt__media">
       {%- if s.image != blank -%}
@@ -24,20 +24,96 @@
   "name": "Image with text",
   "class": "section-iwt",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Image" },
-    { "type": "text", "id": "image_asset", "label": "Fallback theme image" },
-    { "type": "select", "id": "layout", "label": "Image position", "default": "left", "options": [
-      { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }
-    ]},
-    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "OUR STORY" },
-    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Woven with heritage" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell your story here.</p>" },
-    { "type": "text", "id": "button_label", "label": "Button label" },
-    { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "color", "id": "bg", "label": "Background" },
-    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Fallback theme image"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Image position",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "OUR STORY"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Woven with heritage"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Tell your story here.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
   ],
-  "presets": [ { "name": "Image with text" } ]
+  "presets": [
+    {
+      "name": "Image with text"
+    }
+  ]
 }
 {% endschema %}

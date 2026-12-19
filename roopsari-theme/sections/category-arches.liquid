@@ -1,0 +1,57 @@
+{%- assign s = section.settings -%}
+<section class="color-{{ s.color_scheme }} color-section section arches arches--{{ s.shape }}" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px; --arch-frame: {{ s.frame_color }}; --count: {{ section.blocks.size }};">
+  <div class="page-width">
+    {%- if s.heading != blank -%}<h2 class="section-title">{{ s.heading }}</h2>{%- endif -%}
+    {%- if s.subheading != blank -%}<p class="section-sub">{{ s.subheading }}</p>{%- endif -%}
+    <div class="arches__row">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- assign label = b.label | default: b.collection.title -%}
+        {%- assign img = b.image | default: b.collection.featured_image -%}
+        <a class="arch" href="{{ b.collection.url | default: b.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+          <span class="arch__frame">
+            {% render 'media-image', image: img, asset: b.image_asset, alt: label, sizes: '(min-width: 990px) 16vw, 42vw', class: 'arch__img' %}
+            <span class="arch__shade"></span>
+            <span class="arch__text">
+              <span class="arch__label">{{ label }}</span>
+              {%- if s.link_label != blank -%}<span class="arch__cta">{{ s.link_label }}</span>{%- endif -%}
+            </span>
+          </span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category arches",
+  "tag": "div",
+  "class": "section-arches",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "SHOP BY CATEGORY" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Handpicked silhouettes for every celebration" },
+    { "type": "select", "id": "shape", "label": "Shape", "default": "oval", "options": [
+      { "value": "oval", "label": "Oval" }, { "value": "arch", "label": "Palace arch" }, { "value": "circle", "label": "Circle" } ] },
+    { "type": "color", "id": "frame_color", "label": "Frame colour", "default": "#C9A86A" },
+    { "type": "text", "id": "link_label", "label": "Link text", "default": "Shop now" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "category", "name": "Category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Label", "info": "Defaults to the collection title." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the collection image." },
+        { "type": "text", "id": "image_asset", "label": "Theme image file (fallback)", "info": "Used when no image is chosen, e.g. cat-lehengas.jpg" },
+        { "type": "url", "id": "link", "label": "Link (when no collection)" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Category arches", "blocks": [ { "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" } ] } ]
+}
+{% endschema %}

@@ -3,7 +3,7 @@
   assign slide_count = section.blocks.size
 -%}
 <section
-  class="slideshow slideshow--{{ s.text_align }} slideshow--{{ s.style }}{% if s.zoom %} slideshow--zoom{% endif %}"
+  class="color-{{ section.settings.color_scheme }} color-section slideshow slideshow--{{ s.text_align }} slideshow--{{ s.style }}{% if s.zoom %} slideshow--zoom{% endif %}"
   style="--slide-h: {{ s.height }}px; --slide-h-mobile: {{ s.height_mobile }}px; --overlay: {{ s.overlay | divided_by: 100.0 }};"
   data-slider
   data-autoplay="{% if s.autoplay and slide_count > 1 %}{{ s.speed | times: 1000 }}{% else %}0{% endif %}"
@@ -64,45 +64,202 @@
   "tag": "div",
   "class": "section-slideshow",
   "settings": [
-    { "type": "text", "id": "label", "label": "Accessible label", "default": "Slideshow" },
-    { "type": "select", "id": "text_align", "label": "Text position", "default": "left", "options": [
-      { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }
-    ]},
-    { "type": "select", "id": "style", "label": "Style", "default": "hero", "options": [
-      { "value": "hero", "label": "Hero (large heading)" }, { "value": "banner", "label": "Banner (medium heading)" }
-    ]},
-    { "type": "select", "id": "button_style", "label": "Button style", "default": "gold", "options": [
-      { "value": "gold", "label": "Gold" }, { "value": "light", "label": "White" }, { "value": "dark", "label": "Dark" }
-    ]},
-    { "type": "range", "id": "height", "label": "Desktop height", "min": 300, "max": 800, "step": 10, "unit": "px", "default": 520 },
-    { "type": "range", "id": "height_mobile", "label": "Mobile height", "min": 260, "max": 700, "step": 10, "unit": "px", "default": 440 },
-    { "type": "range", "id": "overlay", "label": "Image overlay", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 15 },
-    { "type": "checkbox", "id": "show_arrows", "label": "Show arrows", "default": true },
-    { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": true },
-    { "type": "range", "id": "speed", "label": "Change slides every", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 5 },
-    { "type": "checkbox", "id": "zoom", "label": "Slow zoom on the active image", "default": false }
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Accessible label",
+      "default": "Slideshow"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text position",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "default": "hero",
+      "options": [
+        {
+          "value": "hero",
+          "label": "Hero (large heading)"
+        },
+        {
+          "value": "banner",
+          "label": "Banner (medium heading)"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "default": "gold",
+      "options": [
+        {
+          "value": "gold",
+          "label": "Gold"
+        },
+        {
+          "value": "light",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Desktop height",
+      "min": 300,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 520
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "Mobile height",
+      "min": 260,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "default": 440
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "Image overlay",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Change slides every",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "zoom",
+      "label": "Slow zoom on the active image",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
   ],
   "blocks": [
     {
       "type": "slide",
       "name": "Slide",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "image_asset", "label": "Fallback theme image", "info": "Used when no image is selected (file name from theme assets)." },
-        { "type": "select", "id": "focal", "label": "Image focus", "default": "center", "options": [
-          { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }
-        ]},
-        { "type": "textarea", "id": "heading", "label": "Heading", "default": "THE WEDDING\nEDIT 2026" },
-        { "type": "text", "id": "subheading", "label": "Subheading", "default": "Handcrafted Luxury for Celebrations" },
-        { "type": "text", "id": "button_label", "label": "Button label", "default": "EXPLORE COLLECTION" },
-        { "type": "url", "id": "button_link", "label": "Button link" }
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Fallback theme image",
+          "info": "Used when no image is selected (file name from theme assets)."
+        },
+        {
+          "type": "select",
+          "id": "focal",
+          "label": "Image focus",
+          "default": "center",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "Heading",
+          "default": "THE WEDDING\nEDIT 2026"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "Handcrafted Luxury for Celebrations"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "EXPLORE COLLECTION"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
       ]
     }
   ],
   "presets": [
     {
       "name": "Slideshow",
-      "blocks": [ { "type": "slide" }, { "type": "slide" } ]
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        }
+      ]
     }
   ]
 }

@@ -1,3 +1,4 @@
+<div class="color-{{ section.settings.color_scheme }} color-section">
 <div class="page-width auth">
   <div id="login">
     <h1 class="section-title">{{ 'customer.login.title' | t }}</h1>
@@ -33,7 +34,18 @@
     </div>
   {%- endif -%}
 </div>
+</div>
 
 {% schema %}
-{ "name": "Login", "settings": [] }
+{
+  "name": "Login",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
 {% endschema %}

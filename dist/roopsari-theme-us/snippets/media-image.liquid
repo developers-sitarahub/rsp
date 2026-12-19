@@ -1,0 +1,17 @@
+{%- comment -%}
+  Picks an uploaded image, otherwise a bundled theme image, otherwise a placeholder.
+  Params: image, asset, alt, sizes, class, eager, placeholder, width, height
+{%- endcomment -%}
+{%- liquid
+  assign img_loading = 'lazy'
+  if eager
+    assign img_loading = 'eager'
+  endif
+-%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 1800 | image_tag: loading: img_loading, widths: '360, 540, 720, 960, 1200, 1500, 1800', sizes: sizes, alt: alt, class: class }}
+{%- elsif asset != blank -%}
+  <img src="{{ asset | asset_url }}" alt="{{ alt | escape }}" loading="{{ img_loading }}" class="{{ class }}" width="{{ width | default: 900 }}" height="{{ height | default: 1200 }}">
+{%- else -%}
+  {{ placeholder | default: 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+{%- endif -%}

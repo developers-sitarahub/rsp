@@ -1,0 +1,170 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "style": "plain",
+        "eyebrow": "HELP CENTER",
+        "title": "FREQUENTLY ASKED\nQUESTIONS",
+        "text": "Everything about orders, delivery, returns and fittings. Still need help? We're a message away.",
+        "image_asset": "",
+        "image_asset_2": "",
+        "button_label": "",
+        "button_link": "",
+        "show_breadcrumb": true,
+        "bg": "#EFE7DA",
+        "height": 360
+      }
+    },
+    "orders": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Ready-to-ship styles are dispatched within 48 hours and delivered in 3–7 business days across the US. Made-to-order and customized pieces take 3–5 weeks; the timeline is shown on each product page.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "<p>Yes, we ship to over 40 countries with DHL Express. Duties and taxes are calculated at checkout so there are no surprises on delivery.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>You can change or cancel a ready-to-ship order within 12 hours of placing it. Made-to-order pieces enter production immediately and cannot be canceled.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Which payment methods do you accept?",
+            "answer": "<p>All major credit and debit cards (Visa, Mastercard, Amex, Discover), Apple Pay, Google Pay, PayPal and Shop Pay, including Shop Pay Installments on eligible orders.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "heading": "ORDERS & DELIVERY",
+        "open_first": true,
+        "padding_top": 40,
+        "padding_bottom": 24
+      }
+    },
+    "returns": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>Ready-to-ship items can be returned or exchanged within 7 days of delivery if unworn, unwashed and with tags attached. Customized and made-to-order pieces are not returnable.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I start a return?",
+            "answer": "<p>Email care@roopsari.com or WhatsApp us with your order number. We'll arrange a free reverse pickup within 48 hours.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "When will I get my refund?",
+            "answer": "<p>Refunds are issued to the original payment method within 5–7 business days after the item passes our quality check.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {
+        "heading": "RETURNS & EXCHANGES",
+        "open_first": true,
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "fitting": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Is custom fitting really free?",
+            "answer": "<p>Yes. Basic alterations (length, waist, sleeves, chest) are complimentary on all full-price outfits.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I get measured at home?",
+            "answer": "<p>In Edison and Chicago our tailor can visit you for a fee of $49, adjusted against your purchase. Elsewhere, we guide you over a video call.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How long do alterations take?",
+            "answer": "<p>Standard alterations take 5–7 days. Bridal customization takes 3–5 weeks depending on the embroidery.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "What if it still doesn't fit?",
+            "answer": "<p>We'll alter it again at no cost. Your outfit isn't done until it fits perfectly.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "heading": "SIZING & FITTING",
+        "open_first": true,
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "help": {
+      "type": "rich-text",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "align": "center",
+        "eyebrow": "",
+        "heading": "Still have a question?",
+        "text": "<p>Our customer care team is available 24x7 on WhatsApp, phone and email.</p>",
+        "show_page_content": false,
+        "button_label": "CONTACT US",
+        "button_link": "/pages/contact",
+        "padding_top": 40,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "orders",
+    "returns",
+    "fitting",
+    "help"
+  ]
+}

@@ -1,4 +1,4 @@
-<header class="header{% if section.settings.sticky %} header--sticky{% endif %}" data-header>
+<header class="color-{{ section.settings.color_scheme }} header header--logo-{{ section.settings.logo_position }} header--menu-{{ section.settings.menu_style }}{% if section.settings.sticky %} header--sticky{% endif %}" data-header>
   <div class="page-width header__inner">
     <button type="button" class="icon-btn header__burger" data-menu-open aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
 
@@ -8,7 +8,8 @@
       <ul class="nav__list">
         {%- for link in section.settings.menu.links -%}
           <li class="nav__item{% if link.links != blank %} nav__item--has-children{% endif %}">
-            <a href="{{ link.url }}" class="nav__link{% if link.active or link.child_active %} is-active{% endif %}">
+            {%- capture link_on -%}{%- render 'nav-active', link: link, collection: collection -%}{%- endcapture -%}
+            <a href="{{ link.url }}" class="nav__link{% if link_on == 'true' %} is-active{% endif %}"{% if link.active %} aria-current="page"{% endif %}>
               {{ link.title }}
               {%- if link.links != blank %}{% render 'icon', name: 'chevron-down' %}{% endif -%}
             </a>
@@ -16,7 +17,8 @@
               <div class="nav__dropdown">
                 <ul>
                   {%- for child in link.links -%}
-                    <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                    {%- capture child_on -%}{%- render 'nav-active', link: child, collection: collection -%}{%- endcapture -%}
+                    <li><a href="{{ child.url }}"{% if child_on == 'true' %} class="is-active"{% endif %}{% if child.active %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
                   {%- endfor -%}
                 </ul>
               </div>
@@ -27,17 +29,26 @@
     </nav>
 
     <div class="header__tools">
+      {%- if section.settings.show_localization -%}
+        <div class="header__localization">{% render 'localization-form', id: 'HeaderLocalization', show_country: true, show_language: true %}</div>
+      {%- endif -%}
+      {%- if section.settings.show_search -%}
       <form action="{{ routes.search_url }}" method="get" role="search" class="search" data-predictive-search>
         <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ section.settings.search_placeholder }}" aria-label="{{ 'general.search' | t }}" autocomplete="off" class="search__input">
         <input type="hidden" name="options[prefix]" value="last">
         <button type="submit" class="search__btn" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</button>
         <div class="search__results" data-search-results hidden></div>
       </form>
+      {%- endif -%}
+      {%- if section.settings.show_account -%}
       <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="icon-btn header__account" aria-label="{{ 'customer.account.title' | t }}">{% render 'icon', name: 'account' %}</a>
+      {%- endif -%}
+      {%- if section.settings.show_wishlist -%}
       <a href="{{ section.settings.wishlist_url | default: '/pages/wishlist' }}" class="icon-btn header__wish" aria-label="{{ 'wishlist.title' | t }}">
         {% render 'icon', name: 'heart' %}
         <span class="badge badge--wish" data-wishlist-count hidden>0</span>
       </a>
+      {%- endif -%}
       <a href="{{ routes.cart_url }}" class="icon-btn header__cart" data-cart-open aria-label="{{ 'cart.title' | t }}">
         {% render 'icon', name: 'bag' %}
         <span class="badge" data-cart-count>{{ cart.item_count }}</span>
@@ -59,20 +70,25 @@
       <ul class="mobile-menu__list">
         {%- for link in section.settings.menu.links -%}
           <li>
+            {%- capture link_on -%}{%- render 'nav-active', link: link, collection: collection -%}{%- endcapture -%}
             {%- if link.links != blank -%}
-              <details>
+              <details{% if link_on == 'true' %} open class="is-active"{% endif %}>
                 <summary>{{ link.title }}{% render 'icon', name: 'chevron-down' %}</summary>
                 <ul>
                   <li><a href="{{ link.url }}">{{ 'general.view_all' | t }}</a></li>
-                  {%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}
+                  {%- for child in link.links -%}
+                    {%- capture child_on -%}{%- render 'nav-active', link: child, collection: collection -%}{%- endcapture -%}
+                    <li><a href="{{ child.url }}"{% if child_on == 'true' %} class="is-active"{% endif %}{% if child.active %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
+                  {%- endfor -%}
                 </ul>
               </details>
             {%- else -%}
-              <a href="{{ link.url }}">{{ link.title }}</a>
+              <a href="{{ link.url }}"{% if link_on == 'true' %} class="is-active"{% endif %}{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
             {%- endif -%}
           </li>
         {%- endfor -%}
       </ul>
+      <div class="mobile-menu__localization">{% render 'localization-form', id: 'MobileLocalization', show_country: true, show_language: true %}</div>
     </div>
   </div>
 </header>
@@ -82,10 +98,106 @@
   "name": "Header",
   "class": "section-header",
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Suggested: Women, Men (with dropdown), Bridal, Groom, Sarees, Jewellery" },
-    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search luxury ethnic..." },
-    { "type": "url", "id": "wishlist_url", "label": "Wishlist page" },
-    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true }
-  ]
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu",
+      "info": "Suggested: Women, Men (with dropdown), Bridal, Groom, Sarees, Jewellery"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search placeholder",
+      "default": "Search luxury ethnic..."
+    },
+    {
+      "type": "url",
+      "id": "wishlist_url",
+      "label": "Wishlist page"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Sticky header",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "logo_position",
+      "label": "Logo position",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left, menu in the middle"
+        },
+        {
+          "value": "center",
+          "label": "Centre, menu on the left"
+        },
+        {
+          "value": "top",
+          "label": "Centre, menu underneath"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "menu_style",
+      "label": "Desktop menu",
+      "default": "inline",
+      "options": [
+        {
+          "value": "inline",
+          "label": "Show menu links"
+        },
+        {
+          "value": "drawer",
+          "label": "Menu button (opens drawer)"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show wishlist icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_localization",
+      "label": "Show country/region and language selectors",
+      "default": false,
+      "info": "Appears when you sell to more than one country or language."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  }
 }
 {% endschema %}

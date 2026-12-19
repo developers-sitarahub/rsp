@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-<section class="section track" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+<section class="color-{{ section.settings.color_scheme }} color-section section track" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
   <div class="page-width track__grid">
     <div class="appt__card">
       <h2 class="track__title">{{ s.account_heading }}</h2>
@@ -32,16 +32,79 @@
   "name": "Track order",
   "class": "section-track",
   "settings": [
-    { "type": "text", "id": "account_heading", "label": "Account card heading", "default": "Have an account?" },
-    { "type": "text", "id": "account_text", "label": "Account card text", "default": "Sign in to see live status and tracking links for every order." },
-    { "type": "text", "id": "email_tip", "label": "Tip", "default": "Tip: your order confirmation email also has a “View your order” link with live tracking." },
-    { "type": "text", "id": "form_heading", "label": "Form heading", "default": "Checked out as a guest?" },
-    { "type": "text", "id": "form_text", "label": "Form text", "default": "Send us your order number and we'll reply with the latest status and courier link." },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "GET ORDER STATUS" },
-    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thanks! We'll email you your order status shortly." },
-    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+    {
+      "type": "text",
+      "id": "account_heading",
+      "label": "Account card heading",
+      "default": "Have an account?"
+    },
+    {
+      "type": "text",
+      "id": "account_text",
+      "label": "Account card text",
+      "default": "Sign in to see live status and tracking links for every order."
+    },
+    {
+      "type": "text",
+      "id": "email_tip",
+      "label": "Tip",
+      "default": "Tip: your order confirmation email also has a “View your order” link with live tracking."
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Form heading",
+      "default": "Checked out as a guest?"
+    },
+    {
+      "type": "text",
+      "id": "form_text",
+      "label": "Form text",
+      "default": "Send us your order number and we'll reply with the latest status and courier link."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "GET ORDER STATUS"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thanks! We'll email you your order status shortly."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
   ],
-  "presets": [ { "name": "Track order" } ]
+  "presets": [
+    {
+      "name": "Track order"
+    }
+  ]
 }
 {% endschema %}

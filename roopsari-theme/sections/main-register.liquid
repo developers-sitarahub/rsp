@@ -1,3 +1,4 @@
+<div class="color-{{ section.settings.color_scheme }} color-section">
 <div class="page-width auth">
   <h1 class="section-title">{{ 'customer.register.title' | t }}</h1>
   {%- form 'create_customer', class: 'form' -%}
@@ -10,7 +11,18 @@
     <div class="auth__links"><a href="{{ routes.account_login_url }}">{{ 'customer.login.sign_in' | t }}</a></div>
   {%- endform -%}
 </div>
+</div>
 
 {% schema %}
-{ "name": "Register", "settings": [] }
+{
+  "name": "Register",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
 {% endschema %}

@@ -1,0 +1,107 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "style": "split",
+        "eyebrow": "FINISHING TOUCHES",
+        "title": "JEWELRY",
+        "text": "Kundan, polki and temple jewelry to complete every look.",
+        "use_description": false,
+        "image_asset": "jewel-necklace.jpg",
+        "image_asset_2": "jewel-tikka.jpg",
+        "show_breadcrumb": true,
+        "bg": "#EFE7DA"
+      }
+    },
+    "subcats": {
+      "type": "subcategory-links",
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "label": "NECKLACES",
+            "link": "/collections/jewelry",
+            "image_asset": "jewel-necklace.jpg"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "label": "EARRINGS",
+            "link": "/collections/jewelry",
+            "image_asset": "jewel-tikka.jpg"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "label": "BANGLES",
+            "link": "/collections/jewelry",
+            "image_asset": "jewel-bangles.jpg"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "label": "BRIDAL SETS",
+            "link": "/collections/bridal",
+            "image_asset": "reel-lehenga-gold.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "heading": "SHOP BY CATEGORY",
+        "padding_top": 48,
+        "padding_bottom": 16
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "per_page": 24,
+        "enable_filters": true,
+        "show_button": true,
+        "show_header": false
+      }
+    },
+    "trust": {
+      "type": "trust-bar",
+      "blocks": {
+        "q1": {
+          "type": "item",
+          "settings": {
+            "icon": "check-circle",
+            "text": "QUALITY ASSURED"
+          }
+        },
+        "q2": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "EASY RETURNS"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2"
+      ],
+      "settings": {
+        "style": "split"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "subcats",
+    "main",
+    "trust"
+  ]
+}

@@ -3,7 +3,7 @@
   assign count = section.blocks.size
   assign start = count | minus: 1 | divided_by: 2
 -%}
-<section class="section reels" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+<section class="color-{{ section.settings.color_scheme }} color-section section reels" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
   <div class="page-width">
     {%- if s.heading != blank -%}<h2 class="section-title">{{ s.heading }}</h2>{%- endif -%}
     <div class="reels__stage" data-reels data-start="{{ start }}" data-entrance="{% if s.entrance %}{{ s.entrance_duration }}{% else %}0{% endif %}" data-autoplay="{{ s.autoplay }}" data-story="{{ s.image_duration | times: 1000 }}">
@@ -76,32 +76,151 @@
   "name": "Video reels",
   "class": "section-reels",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "AUTHENTIC WEARS" },
-    { "type": "header", "content": "Animation" },
-    { "type": "checkbox", "id": "entrance", "label": "Fan out cards when scrolled into view", "default": true },
-    { "type": "range", "id": "entrance_duration", "label": "Fan-out duration", "min": 300, "max": 1500, "step": 100, "unit": "ms", "default": 800 },
-    { "type": "checkbox", "id": "autoplay", "label": "Auto-play the centre reel when in view", "default": false, "info": "Videos play muted. Reels without a video run a story timer, then move to the next card." },
-    { "type": "range", "id": "image_duration", "label": "Time per image reel", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 5 },
-    { "type": "header", "content": "Spacing" },
-    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "AUTHENTIC WEARS"
+    },
+    {
+      "type": "header",
+      "content": "Animation"
+    },
+    {
+      "type": "checkbox",
+      "id": "entrance",
+      "label": "Fan out cards when scrolled into view",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "entrance_duration",
+      "label": "Fan-out duration",
+      "min": 300,
+      "max": 1500,
+      "step": 100,
+      "unit": "ms",
+      "default": 800
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-play the centre reel when in view",
+      "default": true,
+      "info": "Videos play muted. Reels without a video run a story timer, then move to the next card."
+    },
+    {
+      "type": "range",
+      "id": "image_duration",
+      "label": "Time per image reel",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
   ],
   "blocks": [
     {
       "type": "reel",
       "name": "Reel",
       "settings": [
-        { "type": "video", "id": "video", "label": "Video (upload)" },
-        { "type": "url", "id": "video_url", "label": "Or MP4 video URL" },
-        { "type": "image_picker", "id": "image", "label": "Poster image" },
-        { "type": "text", "id": "image_asset", "label": "Fallback theme image" },
-        { "type": "text", "id": "title", "label": "Title", "default": "Bridal lehenga" },
-        { "type": "product", "id": "product", "label": "Product (Shop the look)" },
-        { "type": "url", "id": "link", "label": "Or link" },
-        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the Look" }
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video (upload)"
+        },
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "Or MP4 video URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Poster image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Fallback theme image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Bridal lehenga"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product (Shop the look)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Or link"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Shop the Look"
+        }
       ]
     }
   ],
-  "presets": [ { "name": "Video reels", "blocks": [ { "type": "reel" }, { "type": "reel" }, { "type": "reel" }, { "type": "reel" }, { "type": "reel" } ] } ]
+  "presets": [
+    {
+      "name": "Video reels",
+      "blocks": [
+        {
+          "type": "reel"
+        },
+        {
+          "type": "reel"
+        },
+        {
+          "type": "reel"
+        },
+        {
+          "type": "reel"
+        },
+        {
+          "type": "reel"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

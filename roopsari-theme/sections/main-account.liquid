@@ -1,3 +1,4 @@
+<div class="color-{{ section.settings.color_scheme }} color-section">
 <div class="page-width">
   <header class="page-header"><h1 class="section-title">{{ 'customer.account.title' | t }}</h1></header>
 </div>
@@ -34,7 +35,18 @@
     <p style="margin-top:10px"><a class="btn btn--dark" href="{{ routes.account_logout_url }}">{{ 'customer.account.logout' | t }}</a></p>
   </div>
 </div>
+</div>
 
 {% schema %}
-{ "name": "Account", "settings": [] }
+{
+  "name": "Account",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
 {% endschema %}

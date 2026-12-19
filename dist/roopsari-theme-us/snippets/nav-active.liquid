@@ -1,0 +1,21 @@
+{%- comment -%}
+  Prints "true" when a menu link points at the page being viewed:
+  the page itself, any page under it in the menu, or a product opened
+  from that collection (/collections/groom/products/...).
+  Usage: {%- capture on -%}{%- render 'nav-active', link: link, collection: collection -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign on = false
+  if link.active or link.child_active
+    assign on = true
+  elsif collection and link.type == 'collection_link' and link.object.handle == collection.handle
+    assign on = true
+  else
+    for child in link.links
+      if child.type == 'collection_link' and collection and child.object.handle == collection.handle
+        assign on = true
+      endif
+    endfor
+  endif
+  echo on
+-%}

@@ -1,0 +1,110 @@
+{%- assign s = section.settings -%}
+<section class="color-{{ section.settings.color_scheme }} color-section section track" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+  <div class="page-width track__grid">
+    <div class="appt__card">
+      <h2 class="track__title">{{ s.account_heading }}</h2>
+      <p class="track__text">{{ s.account_text }}</p>
+      {%- if customer -%}
+        <a class="btn btn--dark btn--block" href="{{ routes.account_url }}">{{ 'customer.account.orders' | t }}</a>
+      {%- else -%}
+        <a class="btn btn--dark btn--block" href="{{ routes.account_login_url }}?checkout_url={{ routes.account_url }}">{{ 'customer.login.sign_in' | t }}</a>
+        <p class="form__note">{{ s.email_tip }}</p>
+      {%- endif -%}
+    </div>
+    <div class="appt__card">
+      <h2 class="track__title">{{ s.form_heading }}</h2>
+      <p class="track__text">{{ s.form_text }}</p>
+      {%- form 'contact', id: 'TrackForm', class: 'form' -%}
+        {%- if form.posted_successfully? -%}<p class="form-success">{{ s.success_message }}</p>{%- endif -%}
+        {%- if form.errors -%}<div class="form-errors">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <input type="hidden" name="contact[Form]" value="Order status request">
+        <div><label for="TrackOrder">Order number *</label><input id="TrackOrder" type="text" name="contact[Order number]" placeholder="#1001" required></div>
+        <div><label for="TrackEmail">{{ 'contact.email' | t }} *</label><input id="TrackEmail" type="email" name="contact[email]" required autocomplete="email"></div>
+        <div><label for="TrackPhone">{{ 'contact.phone' | t }}</label><input id="TrackPhone" type="tel" name="contact[phone]" autocomplete="tel"></div>
+        <button type="submit" class="btn btn--outline btn--block">{{ s.button_label }}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Track order",
+  "class": "section-track",
+  "settings": [
+    {
+      "type": "text",
+      "id": "account_heading",
+      "label": "Account card heading",
+      "default": "Have an account?"
+    },
+    {
+      "type": "text",
+      "id": "account_text",
+      "label": "Account card text",
+      "default": "Sign in to see live status and tracking links for every order."
+    },
+    {
+      "type": "text",
+      "id": "email_tip",
+      "label": "Tip",
+      "default": "Tip: your order confirmation email also has a “View your order” link with live tracking."
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Form heading",
+      "default": "Checked out as a guest?"
+    },
+    {
+      "type": "text",
+      "id": "form_text",
+      "label": "Form text",
+      "default": "Send us your order number and we'll reply with the latest status and courier link."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "GET ORDER STATUS"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thanks! We'll email you your order status shortly."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Track order"
+    }
+  ]
+}
+{% endschema %}

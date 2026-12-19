@@ -12,7 +12,7 @@
     assign is_carousel = true
   endif
 -%}
-<section class="section product-grid{% if is_carousel %} product-grid--carousel{% endif %}" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+<section class="color-{{ section.settings.color_scheme }} color-section section product-grid{% if is_carousel %} product-grid--carousel{% endif %}" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
   <div class="page-width">
     <div class="section-head">
       {%- if s.heading != blank -%}<h2 class="section-title">{{ s.heading }}</h2>{%- endif -%}
@@ -60,38 +60,170 @@
   "name": "Product grid",
   "class": "section-product-grid",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "FLYING OFF THE SHELVES" },
-    { "type": "collection", "id": "collection", "label": "Collection", "info": "When empty, the product blocks below are shown." },
-    { "type": "range", "id": "limit", "label": "Max products", "min": 2, "max": 16, "step": 1, "default": 8 },
-    { "type": "select", "id": "layout", "label": "Layout", "default": "grid", "options": [
-      { "value": "grid", "label": "Grid" }, { "value": "carousel", "label": "Carousel with arrows" }
-    ]},
-    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
-    { "type": "checkbox", "id": "show_button", "label": "Show 'Shop now' button", "default": true },
-    { "type": "checkbox", "id": "show_meta", "label": "Show info line under price", "default": false },
-    { "type": "text", "id": "meta_text", "label": "Info line", "default": "Free shipping · Easy returns" },
-    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "View" },
-    { "type": "url", "id": "view_all_link", "label": "View all link" },
-    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 36 }
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "FLYING OFF THE SHELVES"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "When empty, the product blocks below are shown."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Max products",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "default": "grid",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "carousel",
+          "label": "Carousel with arrows"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button",
+      "label": "Show 'Shop now' button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_meta",
+      "label": "Show info line under price",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "meta_text",
+      "label": "Info line",
+      "default": "Free shipping · Easy returns"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all label",
+      "default": "View"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View all link"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
   ],
   "blocks": [
     {
       "type": "product",
       "name": "Product",
       "settings": [
-        { "type": "product", "id": "product", "label": "Product" },
-        { "type": "paragraph", "content": "Or set up a manual card:" },
-        { "type": "text", "id": "title", "label": "Title", "default": "Lehenga" },
-        { "type": "text", "id": "price", "label": "Price text", "default": "₹15,990" },
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "image_asset", "label": "Fallback theme image" },
-        { "type": "url", "id": "link", "label": "Link" }
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "paragraph",
+          "content": "Or set up a manual card:"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Lehenga"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price text",
+          "default": "₹15,990"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Fallback theme image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
       ]
     }
   ],
   "presets": [
-    { "name": "Product grid", "blocks": [ { "type": "product" }, { "type": "product" }, { "type": "product" }, { "type": "product" } ] }
+    {
+      "name": "Product grid",
+      "blocks": [
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        }
+      ]
+    }
   ]
 }
 {% endschema %}

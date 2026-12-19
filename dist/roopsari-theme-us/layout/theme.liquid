@@ -1,0 +1,120 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    {%- for scheme in settings.color_schemes limit: 1 -%}<meta name="theme-color" content="{{ scheme.settings.background }}">{%- endfor -%}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- endif -%}
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% render 'meta-tags' %}
+
+    {{ content_for_header }}
+
+    {%- liquid
+      assign heading_font = settings.type_header_font
+      assign body_font = settings.type_body_font
+      assign body_font_medium = body_font | font_modify: 'weight', '500'
+      assign body_font_bold = body_font | font_modify: 'weight', 'bold'
+    -%}
+    {% style %}
+      {{ heading_font | font_face: font_display: 'swap' }}
+      {{ body_font | font_face: font_display: 'swap' }}
+      {{ body_font_medium | font_face: font_display: 'swap' }}
+      {{ body_font_bold | font_face: font_display: 'swap' }}
+
+      :root {
+        --font-heading: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+        --font-heading-weight: {{ heading_font.weight }};
+        --font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+        --font-body-weight: {{ body_font.weight }};
+        --heading-scale: {{ settings.type_heading_scale | divided_by: 100.0 }};
+        --body-scale: {{ settings.type_body_scale | divided_by: 100.0 }};
+        --color-footer: {{ settings.color_footer }};
+        --color-footer-text: {{ settings.color_footer_text }};
+
+        {%- case settings.card_image_ratio -%}
+          {%- when 'portrait' -%}--card-ratio: 3 / 4; --card-ratio-alt: 3 / 4;
+          {%- when 'tall' -%}--card-ratio: 2 / 3; --card-ratio-alt: 2 / 3;
+          {%- when 'square' -%}--card-ratio: 1 / 1; --card-ratio-alt: 1 / 1;
+          {%- when 'natural' -%}--card-ratio: auto;
+          {%- else -%}--card-ratio: 228 / 253;
+        {%- endcase %}
+        --page-width: {{ settings.page_width }}px;
+        --radius: {{ settings.card_radius }}px;
+      }
+
+      {% render 'color-schemes' %}
+    {% endstyle %}
+
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      window.theme = {
+        moneyFormat: {{ shop.money_format | json }},
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }},
+          search: {{ routes.search_url | json }},
+          predictiveSearch: {{ routes.predictive_search_url | json }}
+        },
+        strings: {
+          addToCart: {{ 'products.product.add_to_cart' | t | json }},
+          soldOut: {{ 'products.product.sold_out' | t | json }},
+          added: {{ 'products.product.added' | t | json }},
+          emptyCart: {{ 'cart.empty' | t | json }},
+          wishlistEmpty: {{ 'wishlist.empty' | t | json }},
+          inStock: {{ 'products.product.in_stock' | t | json }},
+          lowStock: {{ 'products.product.low_stock' | t: count: '[count]' | json }},
+          outOfStock: {{ 'products.product.out_of_stock' | t | json }},
+          backorder: {{ 'products.product.backorder' | t | json }},
+          freeShippingLeft: {{ 'cart.free_shipping_left' | t: amount: '[amount]' | json }},
+          freeShippingDone: {{ 'cart.free_shipping_done' | t | json }}
+        },
+        cartType: {{ settings.cart_type | json }},
+        freeShipping: {{ settings.cart_free_shipping | times: 100 }}
+      };
+    </script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </head>
+
+  {%- liquid
+    case settings.anim_speed
+      when 'slow'
+        assign anim_mult = 1.4
+      when 'fast'
+        assign anim_mult = 0.65
+      else
+        assign anim_mult = 1
+    endcase
+  -%}
+  <body class="template-{{ template.name | handle }}{% if settings.anim_hover %} anim-hover{% endif %}{% if settings.anim_reveal %} anim-reveal anim-reveal--{{ settings.anim_reveal_style }}{% if settings.anim_stagger %} anim-stagger{% endif %}{% endif %}{% if settings.anim_image_reveal %} anim-media{% endif %}{% if settings.anim_header_hide %} anim-header-hide{% endif %}{% if settings.anim_hero_text %} anim-hero{% endif %}{% if settings.anim_feedback %} anim-feedback{% endif %}" style="--anim-mult: {{ anim_mult }};">
+    <a class="skip-link visually-hidden" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="main" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {% render 'cart-drawer' %}
+
+    {% render 'floating-buttons' %}
+  </body>
+</html>

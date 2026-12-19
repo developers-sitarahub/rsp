@@ -1,0 +1,30 @@
+{%- comment -%} Fetched by the product page "Store pickup" block for the selected variant. {%- endcomment -%}
+{%- assign pick_up_availabilities = product.selected_or_first_available_variant.store_availabilities | where: 'pick_up_enabled', true -%}
+{%- if pick_up_availabilities.size > 0 -%}
+  {%- assign first = pick_up_availabilities.first -%}
+  <div class="pickup__inner">
+    {% render 'icon', name: 'store' %}
+    <div>
+      {%- if first.available -%}
+        <p class="pickup__status">{{ 'products.product.pickup_available' | t: store: first.location.name }}</p>
+        <p class="pickup__time">{{ 'products.product.pickup_time' | t: time: first.pick_up_time }}</p>
+      {%- else -%}
+        <p class="pickup__status">{{ 'products.product.pickup_unavailable' | t: store: first.location.name }}</p>
+      {%- endif -%}
+      {%- if pick_up_availabilities.size > 1 -%}
+        <details class="pickup__more">
+          <summary>{{ 'products.product.pickup_other' | t }}</summary>
+          <ul>
+            {%- for a in pick_up_availabilities offset: 1 -%}
+              <li><b>{{ a.location.name }}</b> — {% if a.available %}{{ 'products.product.pickup_time' | t: time: a.pick_up_time }}{% else %}{{ 'products.product.out_of_stock' | t }}{% endif %}{%- if a.location.address.city != blank %}<br><span>{{ a.location.address.address1 }}, {{ a.location.address.city }}</span>{% endif -%}</li>
+            {%- endfor -%}
+          </ul>
+        </details>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Pickup availability", "settings": [] }
+{% endschema %}

@@ -1,0 +1,26 @@
+<div class="color-{{ section.settings.color_scheme }} color-section">
+<div class="page-width" style="padding-bottom:70px">
+  {%- if section.settings.show_title -%}<header class="page-header"><h1 class="section-title">{{ page.title }}</h1></header>{%- else -%}<div style="height:50px"></div>{%- endif -%}
+  <div class="rte narrow">{{ page.content }}</div>
+</div>
+</div>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show title",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

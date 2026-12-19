@@ -1,0 +1,197 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "style": "overlay",
+        "eyebrow": "SINCE 1998",
+        "title": "OUR STORY",
+        "text": "Three generations of craft, one promise: authentic Indian luxury.",
+        "image_asset": "store-flagship.jpg",
+        "image_asset_2": "",
+        "button_label": "",
+        "button_link": "",
+        "show_breadcrumb": true,
+        "bg": "#EFE7DA",
+        "height": 460
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "image_asset": "under5k-women.jpg",
+        "layout": "left",
+        "eyebrow": "WHERE IT BEGAN",
+        "heading": "Woven with\nheritage",
+        "text": "<p>Roop Sari began as a single saree counter in Varanasi, sourcing Banarasi silks directly from weaver families we have worked with for decades.</p><p>Today we partner with more than 400 artisans across Varanasi, Lucknow, Jaipur and Kutch — bringing hand-embroidered lehengas, sherwanis and sarees to celebrations around the world.</p>",
+        "button_label": "SHOP THE COLLECTION",
+        "button_link": "/collections/all",
+        "bg": "",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "stats": {
+      "type": "multicolumn",
+      "blocks": {
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "Years of craft",
+            "text": "<p></p>",
+            "stat": "25+"
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "Artisan partners",
+            "text": "<p></p>",
+            "stat": "400+"
+          }
+        },
+        "c3": {
+          "type": "column",
+          "settings": {
+            "title": "Countries shipped",
+            "text": "<p></p>",
+            "stat": "40"
+          }
+        },
+        "c4": {
+          "type": "column",
+          "settings": {
+            "title": "Happy families",
+            "text": "<p></p>",
+            "stat": "60k"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "heading": "ROOP SARI IN NUMBERS",
+        "subheading": "",
+        "style": "stats",
+        "columns": 4,
+        "button_label": "",
+        "button_link": "",
+        "bg": "#EFE7DA",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "values": {
+      "type": "multicolumn",
+      "blocks": {
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "Authentic craft",
+            "text": "<p>Every piece is handmade by artisans and comes with a certificate of authenticity.</p>",
+            "icon": "check-circle"
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "Fair to makers",
+            "text": "<p>We pay above-market wages and fund schooling in our weaving clusters.</p>",
+            "icon": "heart"
+          }
+        },
+        "c3": {
+          "type": "column",
+          "settings": {
+            "title": "Made to fit",
+            "text": "<p>Complimentary alterations so your outfit fits like it was made for you.</p>",
+            "icon": "scissors"
+          }
+        },
+        "c4": {
+          "type": "column",
+          "settings": {
+            "title": "Delivered worldwide",
+            "text": "<p>Insured express shipping to more than 40 countries.</p>",
+            "icon": "globe"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "heading": "WHAT WE STAND FOR",
+        "subheading": "",
+        "style": "icons",
+        "columns": 4,
+        "button_label": "",
+        "button_link": "",
+        "bg": "",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "craft": {
+      "type": "image-with-text",
+      "settings": {
+        "image_asset": "reel-groom.jpg",
+        "layout": "right",
+        "eyebrow": "THE ATELIER",
+        "heading": "Crafted by hand,\nfinished with care",
+        "text": "<p>A bridal lehenga can take our karigars over 800 hours — from hand-drawn motifs to zardozi, dabka and gota work. Every outfit is quality-checked three times before it reaches you.</p>",
+        "button_label": "BOOK A STORE VISIT",
+        "button_link": "/pages/book-appointment",
+        "bg": "",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "store": {
+      "type": "slideshow",
+      "blocks": {
+        "b1": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "store-flagship.jpg",
+            "focal": "center",
+            "heading": "VISIT OUR FLAGSHIP STORE",
+            "subheading": "Experience authentic luxury in-person",
+            "button_label": "BOOK AN APPOINTMENT",
+            "button_link": "/pages/book-appointment"
+          }
+        }
+      },
+      "block_order": [
+        "b1"
+      ],
+      "settings": {
+        "label": "Visit our store",
+        "text_align": "center",
+        "style": "banner",
+        "button_style": "light",
+        "height": 420,
+        "height_mobile": 380,
+        "overlay": 25,
+        "show_arrows": false,
+        "autoplay": false,
+        "speed": 6
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "story",
+    "stats",
+    "values",
+    "craft",
+    "store"
+  ]
+}

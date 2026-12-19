@@ -1,7 +1,7 @@
 {%- liquid
   assign s = section.settings
 -%}
-<section class="section him-her" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+<section class="color-{{ section.settings.color_scheme }} color-section section him-her" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
   <div class="page-width"><div class="him-her__wrap" data-rail>
     <button type="button" class="rail__arrow rail__arrow--prev" data-rail-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'chevron-left' %}</button>
     <div class="him-her__cols">
@@ -46,27 +46,111 @@
   "name": "Him & Her categories",
   "class": "section-him-her",
   "settings": [
-    { "type": "text", "id": "left_title", "label": "Left title", "default": "HIM" },
-    { "type": "text", "id": "right_title", "label": "Right title", "default": "HER" },
-    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 44 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 44 }
+    {
+      "type": "text",
+      "id": "left_title",
+      "label": "Left title",
+      "default": "HIM"
+    },
+    {
+      "type": "text",
+      "id": "right_title",
+      "label": "Right title",
+      "default": "HER"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
   ],
   "blocks": [
     {
       "type": "category",
       "name": "Category",
       "settings": [
-        { "type": "select", "id": "side", "label": "Column", "default": "left", "options": [
-          { "value": "left", "label": "Left (Him)" }, { "value": "right", "label": "Right (Her)" }
-        ]},
-        { "type": "text", "id": "label", "label": "Label", "default": "KURTA SETS" },
-        { "type": "collection", "id": "collection", "label": "Collection" },
-        { "type": "url", "id": "link", "label": "Link (if no collection)" },
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "image_asset", "label": "Fallback theme image" }
+        {
+          "type": "select",
+          "id": "side",
+          "label": "Column",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left (Him)"
+            },
+            {
+              "value": "right",
+              "label": "Right (Her)"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "KURTA SETS"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (if no collection)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Fallback theme image"
+        }
       ]
     }
   ],
-  "presets": [ { "name": "Him & Her categories", "blocks": [ { "type": "category" }, { "type": "category", "settings": { "side": "right", "label": "SAREES" } } ] } ]
+  "presets": [
+    {
+      "name": "Him & Her categories",
+      "blocks": [
+        {
+          "type": "category"
+        },
+        {
+          "type": "category",
+          "settings": {
+            "side": "right",
+            "label": "SAREES"
+          }
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

@@ -1,5 +1,9 @@
+<div class="color-{{ section.settings.color_scheme }} color-section">
 <div class="page-width cart-page">
-  <header class="page-header"><h1 class="section-title">{{ 'cart.title' | t }}</h1></header>
+  <header class="page-header"><h1 class="section-title">{% if section.settings.heading != blank %}{{ section.settings.heading }}{% else %}{{ 'cart.title' | t }}{% endif %}</h1>
+    {%- if section.settings.show_continue -%}<p><a class="link-underline" href="{{ section.settings.continue_link | default: routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></p>{%- endif -%}
+  </header>
+  {%- if section.settings.show_free_shipping and cart.item_count > 0 -%}<div class="cart-page__ship">{% render 'free-shipping' %}</div>{%- endif -%}
   {%- if cart.item_count > 0 -%}
     <form action="{{ routes.cart_url }}" method="post" novalidate>
       <table class="cart-table">
@@ -31,13 +35,16 @@
         </tbody>
       </table>
       <div class="cart-summary">
-        <label for="CartNote" class="option__label">{{ 'cart.note' | t }}</label>
-        <textarea id="CartNote" name="note">{{ cart.note }}</textarea>
+        {%- if section.settings.show_note -%}
+          <label for="CartNote" class="option__label">{{ 'cart.note' | t }}</label>
+          <textarea id="CartNote" name="note">{{ cart.note }}</textarea>
+        {%- endif -%}
+        {%- if section.settings.summary_text != blank -%}<div class="cart-summary__text rte">{{ section.settings.summary_text }}</div>{%- endif -%}
         <div class="drawer__subtotal"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
         <p class="drawer__note">{{ 'cart.taxes' | t }}</p>
         <button type="submit" name="update" class="btn btn--outline btn--block">{{ 'cart.update' | t }}</button>
         <button type="submit" name="checkout" class="btn btn--dark btn--block">{{ 'cart.checkout' | t }}</button>
-        {%- if additional_checkout_buttons -%}<div>{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+        {%- if section.settings.show_express and additional_checkout_buttons -%}<div>{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
       </div>
     </form>
   {%- else -%}
@@ -47,7 +54,60 @@
     </div>
   {%- endif -%}
 </div>
+</div>
 
 {% schema %}
-{ "name": "Cart", "settings": [] }
+{
+  "name": "Cart",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Leave empty for the default ('Your bag')."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_continue",
+      "label": "Show 'Continue shopping' link",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "continue_link",
+      "label": "Continue shopping link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_free_shipping",
+      "label": "Show free shipping bar",
+      "default": true,
+      "info": "Set the amount in Theme settings → Cart."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "Show order note",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_express",
+      "label": "Show express checkout buttons (UPI, PayPal…)",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "summary_text",
+      "label": "Text under the total",
+      "default": "<p>Need help with sizing? <a href=\"/pages/book-appointment\">Book a styling appointment</a>.</p>"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
 {% endschema %}

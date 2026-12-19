@@ -1,0 +1,26 @@
+<div class="color-{{ section.settings.color_scheme }} color-section">
+<div class="page-width auth">
+  <h1 class="section-title">{{ 'customer.activate.title' | t }}</h1>
+  {%- form 'activate_customer_password', class: 'form' -%}
+    {%- if form.errors -%}<div class="form-errors">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <div><label for="ActPass">{{ 'customer.login.password' | t }}</label><input id="ActPass" type="password" name="customer[password]" autocomplete="new-password" required></div>
+    <div><label for="ActPass2">Confirm password</label><input id="ActPass2" type="password" name="customer[password_confirmation]" autocomplete="new-password" required></div>
+    <button type="submit" class="btn btn--dark btn--block">{{ 'customer.activate.submit' | t }}</button>
+    <button type="submit" name="decline" class="btn btn--outline btn--block">Decline</button>
+  {%- endform -%}
+</div>
+</div>
+
+{% schema %}
+{
+  "name": "Activate account",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

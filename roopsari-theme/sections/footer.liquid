@@ -39,10 +39,17 @@
       {%- endif -%}
       <h3 class="footer__label">{{ 'footer.follow_us' | t }}</h3>
       <ul class="socials">
-        {%- if settings.social_instagram != blank -%}<li><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon', name: 'instagram' %}</a></li>{%- endif -%}
-        {%- if settings.social_facebook != blank -%}<li><a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', name: 'facebook' %}</a></li>{%- endif -%}
-        {%- if settings.social_youtube != blank -%}<li><a href="{{ settings.social_youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{% render 'icon', name: 'youtube' %}</a></li>{%- endif -%}
-        {%- if settings.social_pinterest != blank -%}<li><a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener" aria-label="Pinterest">{% render 'icon', name: 'pinterest' %}</a></li>{%- endif -%}
+        {%- liquid
+          assign networks = 'instagram:Instagram,facebook:Facebook,youtube:YouTube,pinterest:Pinterest,tiktok:TikTok,twitter:X,whatsapp:WhatsApp,snapchat:Snapchat,linkedin:LinkedIn,threads:Threads' | split: ','
+        -%}
+        {%- for network in networks -%}
+          {%- assign parts = network | split: ':' -%}
+          {%- assign key = 'social_' | append: parts[0] -%}
+          {%- assign url = settings[key] -%}
+          {%- if url != blank -%}
+            <li><a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ parts[1] }}">{% render 'icon', name: parts[0] %}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
       </ul>
       {%- if s.show_newsletter -%}
         {%- form 'customer', class: 'newsletter' -%}
@@ -58,6 +65,7 @@
     </div>
   </div>
   <div class="footer__bottom page-width">
+    {% render 'localization-form', id: 'FooterLocalization', show_country: s.show_country, show_language: s.show_language %}
     <p>
       &copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}. {{ s.copyright }}
       {%- for link in s.legal_menu.links -%}
@@ -72,28 +80,90 @@
   "name": "Footer",
   "class": "section-footer",
   "settings": [
-    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true },
-    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter signup", "default": false },
-    { "type": "text", "id": "copyright", "label": "Copyright text", "default": "All rights reserved." },
-    { "type": "link_list", "id": "legal_menu", "label": "Legal menu" }
+    {
+      "type": "checkbox",
+      "id": "show_payment",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter signup",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Copyright text",
+      "default": "All rights reserved."
+    },
+    {
+      "type": "link_list",
+      "id": "legal_menu",
+      "label": "Legal menu"
+    },
+    {
+      "type": "header",
+      "content": "Country/region and language"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country",
+      "label": "Show country/region selector",
+      "default": true,
+      "info": "Appears when you sell to more than one country (Settings → Markets)."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language",
+      "label": "Show language selector",
+      "default": true,
+      "info": "Appears when you have more than one language (Settings → Languages)."
+    }
   ],
   "blocks": [
     {
       "type": "menu",
       "name": "Menu",
       "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
-        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer"
+        }
       ]
     },
     {
       "type": "text",
       "name": "Text",
       "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "default": "About Us" },
-        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Authentic Indian ethnic wear, handcrafted by master artisans.</p>" }
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "About Us"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Authentic Indian ethnic wear, handcrafted by master artisans.</p>"
+        }
       ]
     }
-  ]
+  ],
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  }
 }
 {% endschema %}

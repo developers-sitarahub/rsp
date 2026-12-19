@@ -1,0 +1,74 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "autoplay": true,
+        "speed": 5,
+        "show_arrows": false,
+        "show_account": true,
+        "show_wishlist": true,
+        "wishlist_url": "/pages/wishlist",
+        "contact_label": "Contact us",
+        "contact_url": "/pages/contact",
+        "show_localization": false,
+        "color_scheme": "scheme-2",
+        "bg": "#F1E9DC",
+        "fg": "#3A332D"
+      },
+      "blocks": {
+        "ann_shipping": {
+          "type": "announcement",
+          "settings": {
+            "text": "FREE shipping on all US orders over $150.",
+            "link_label": "Learn more",
+            "link": "/pages/shipping"
+          }
+        },
+        "ann_appointment": {
+          "type": "announcement",
+          "settings": {
+            "text": "Book a private styling appointment at our flagship store.",
+            "link_label": "Book now",
+            "link": "/pages/book-appointment"
+          }
+        },
+        "ann_fitting": {
+          "type": "announcement",
+          "settings": {
+            "text": "Complimentary custom fitting on all bridal and groom wear.",
+            "link_label": "How it works",
+            "link": "/pages/custom-fitting"
+          }
+        }
+      },
+      "block_order": [
+        "ann_shipping",
+        "ann_appointment",
+        "ann_fitting"
+      ]
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "search_placeholder": "Search luxury ethnic...",
+        "wishlist_url": "/pages/wishlist",
+        "sticky": true,
+        "logo_position": "left",
+        "menu_style": "inline",
+        "show_search": true,
+        "show_account": true,
+        "show_wishlist": true,
+        "show_localization": false,
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

@@ -4,7 +4,7 @@
   assign services = s.services | split: ','
   assign slots = s.time_slots | split: ','
 -%}
-<section class="section appt" id="book" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+<section class="color-{{ section.settings.color_scheme }} color-section section appt" id="book" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
   <div class="page-width appt__grid">
     <div class="appt__info">
       {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
@@ -65,21 +65,109 @@
   "name": "Appointment form",
   "class": "section-appt",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "PERSONAL STYLING" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Book an appointment" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Spend an unhurried hour with our stylists. Try on bridal and festive couture, get measured, and plan your looks for every function.</p>" },
-    { "type": "text", "id": "address", "label": "Address", "default": "Flagship store, 12 Linking Road, Bandra West, Mumbai 400050" },
-    { "type": "text", "id": "hours", "label": "Hours", "default": "Open daily, 11 am – 9 pm" },
-    { "type": "text", "id": "phone", "label": "Phone", "default": "+91 98765 43210" },
-    { "type": "text", "id": "services", "label": "Services (comma separated)", "default": "Bridal consultation, Groom styling, Festive shopping, Custom fitting, Video call shopping" },
-    { "type": "text", "id": "stores", "label": "Stores (comma separated)", "default": "Mumbai – Bandra, Delhi – South Extension, Video call" },
-    { "type": "text", "id": "time_slots", "label": "Time slots (comma separated)", "default": "11:00 am – 1:00 pm, 1:00 pm – 3:00 pm, 3:00 pm – 5:00 pm, 5:00 pm – 7:00 pm, 7:00 pm – 9:00 pm" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "REQUEST APPOINTMENT" },
-    { "type": "text", "id": "note", "label": "Note under button", "default": "We'll call you within 24 hours to confirm your slot." },
-    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thank you! Your request is in. Our team will call you within 24 hours to confirm." },
-    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "PERSONAL STYLING"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Book an appointment"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Spend an unhurried hour with our stylists. Try on bridal and festive couture, get measured, and plan your looks for every function.</p>"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Address",
+      "default": "Flagship store, 12 Linking Road, Bandra West, Mumbai 400050"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Hours",
+      "default": "Open daily, 11 am – 9 pm"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "+91 98765 43210"
+    },
+    {
+      "type": "text",
+      "id": "services",
+      "label": "Services (comma separated)",
+      "default": "Bridal consultation, Groom styling, Festive shopping, Custom fitting, Video call shopping"
+    },
+    {
+      "type": "text",
+      "id": "stores",
+      "label": "Stores (comma separated)",
+      "default": "Mumbai – Bandra, Delhi – South Extension, Video call"
+    },
+    {
+      "type": "text",
+      "id": "time_slots",
+      "label": "Time slots (comma separated)",
+      "default": "11:00 am – 1:00 pm, 1:00 pm – 3:00 pm, 3:00 pm – 5:00 pm, 5:00 pm – 7:00 pm, 7:00 pm – 9:00 pm"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "REQUEST APPOINTMENT"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note under button",
+      "default": "We'll call you within 24 hours to confirm your slot."
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thank you! Your request is in. Our team will call you within 24 hours to confirm."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
   ],
-  "presets": [ { "name": "Appointment form" } ]
+  "presets": [
+    {
+      "name": "Appointment form"
+    }
+  ]
 }
 {% endschema %}

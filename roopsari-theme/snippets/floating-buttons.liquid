@@ -1,0 +1,19 @@
+{%- liquid
+  assign wa_url = settings.chat_link
+  if settings.whatsapp_number != blank
+    assign wa_digits = settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-'
+    assign msg_enc = settings.whatsapp_message | url_encode
+    assign wa_url = 'https://wa.me/' | append: wa_digits | append: '?text=' | append: msg_enc
+  endif
+-%}
+<div class="floaters" data-floaters>
+  {%- if settings.show_back_to_top -%}
+    <button type="button" class="floater floater--top" data-back-to-top aria-label="Back to top">{% render 'icon', name: 'arrow-up' %}</button>
+  {%- endif -%}
+  {%- if settings.video_enabled and settings.video_link != blank -%}
+    <a class="floater floater--video" href="{{ settings.video_link }}">{% render 'icon', name: 'video' %}<span>{{ settings.video_label }}</span></a>
+  {%- endif -%}
+  {%- if settings.chat_enabled and wa_url != blank -%}
+    <a class="floater floater--whatsapp" href="{{ wa_url }}" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %}<span>{{ settings.whatsapp_label }}</span></a>
+  {%- endif -%}
+</div>

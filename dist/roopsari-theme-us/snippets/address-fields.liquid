@@ -1,0 +1,16 @@
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+  <div><label for="AddrFirst-{{ prefix }}">First name</label><input id="AddrFirst-{{ prefix }}" type="text" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name"></div>
+  <div><label for="AddrLast-{{ prefix }}">Last name</label><input id="AddrLast-{{ prefix }}" type="text" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name"></div>
+</div>
+<div><label for="AddrA1-{{ prefix }}">Address</label><input id="AddrA1-{{ prefix }}" type="text" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1"></div>
+<div><label for="AddrA2-{{ prefix }}">Apartment, suite, etc.</label><input id="AddrA2-{{ prefix }}" type="text" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <div><label for="AddrCity-{{ prefix }}">City</label><input id="AddrCity-{{ prefix }}" type="text" name="address[city]" value="{{ form.city }}" autocomplete="address-level2"></div>
+  <div><label for="AddrZip-{{ prefix }}">ZIP code</label><input id="AddrZip-{{ prefix }}" type="text" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code"></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <div><label for="AddrCountry-{{ prefix }}">Country</label><select id="AddrCountry-{{ prefix }}" name="address[country]">{{ all_country_option_tags }}</select></div>
+  <div><label for="AddrProvince-{{ prefix }}">State</label><input id="AddrProvince-{{ prefix }}" type="text" name="address[province]" value="{{ form.province }}" autocomplete="address-level1"></div>
+</div>
+<div><label for="AddrPhone-{{ prefix }}">Phone</label><input id="AddrPhone-{{ prefix }}" type="tel" name="address[phone]" value="{{ form.phone }}" autocomplete="tel"></div>
+<label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0"><input type="checkbox" name="address[default]" value="1" {% if form.set_as_default_checkbox %}checked{% endif %}> Set as default address</label>

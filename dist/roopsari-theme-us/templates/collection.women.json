@@ -1,0 +1,116 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "style": "split",
+        "eyebrow": "FOR HER",
+        "title": "WOMEN",
+        "text": "Lehengas, sarees, anarkalis and festive sets — handcrafted for every celebration.",
+        "use_description": false,
+        "image_asset": "under5k-women.jpg",
+        "image_asset_2": "product-anarkali-blush.jpg",
+        "show_breadcrumb": true,
+        "bg": "#EFE7DA"
+      }
+    },
+    "subcats": {
+      "type": "subcategory-links",
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "label": "LEHENGAS",
+            "link": "/collections/lehengas",
+            "image_asset": "cat-lehengas.jpg"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "label": "SAREES",
+            "link": "/collections/sarees",
+            "image_asset": "cat-sarees.jpg"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "label": "ANARKALIS",
+            "link": "/collections/anarkalis",
+            "image_asset": "cat-anarkalis.jpg"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "label": "BRIDAL",
+            "link": "/collections/bridal",
+            "image_asset": "product-lehenga-red.jpg"
+          }
+        },
+        "c5": {
+          "type": "category",
+          "settings": {
+            "label": "UNDER $200",
+            "link": "/collections/under-200",
+            "image_asset": "product-lehenga-champagne.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "settings": {
+        "heading": "SHOP BY CATEGORY",
+        "padding_top": 48,
+        "padding_bottom": 16
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "per_page": 24,
+        "enable_filters": true,
+        "show_button": true,
+        "show_header": false
+      }
+    },
+    "trust": {
+      "type": "trust-bar",
+      "blocks": {
+        "q1": {
+          "type": "item",
+          "settings": {
+            "icon": "check-circle",
+            "text": "QUALITY ASSURED"
+          }
+        },
+        "q2": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "EASY RETURNS"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2"
+      ],
+      "settings": {
+        "style": "split"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "subcats",
+    "main",
+    "trust"
+  ]
+}

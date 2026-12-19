@@ -1,0 +1,128 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_tax_note": true
+          }
+        },
+        "variants": {
+          "type": "variant_picker",
+          "settings": {
+            "size_guide_label": "Size guide",
+            "size_guide_page": "size-guide"
+          }
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_dynamic_checkout": true,
+            "show_wishlist": true
+          }
+        },
+        "perks": {
+          "type": "perks",
+          "settings": {
+            "perk_1": "Quality assured",
+            "perk_2": "Easy returns",
+            "perk_3": "Custom fitting"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "heading": "Description",
+            "open": true
+          }
+        },
+        "ship": {
+          "type": "collapsible",
+          "settings": {
+            "title": "Shipping & returns",
+            "content": "<p>Free shipping across the US on orders over $150. Easy 7-day returns on unworn items with tags.</p>"
+          }
+        },
+        "care": {
+          "type": "collapsible",
+          "settings": {
+            "title": "Care instructions",
+            "content": "<p>Dry clean only. Store in a muslin cloth away from direct sunlight.</p>"
+          }
+        },
+        "stock": {
+          "type": "inventory",
+          "settings": {
+            "threshold": 5,
+            "show_in_stock": true
+          }
+        },
+        "pickup": {
+          "type": "pickup",
+          "settings": {}
+        },
+        "pairs": {
+          "type": "complementary",
+          "settings": {
+            "heading": "Complete the look",
+            "limit": 3
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "variants",
+        "stock",
+        "buy",
+        "pickup",
+        "perks",
+        "pairs",
+        "description",
+        "ship",
+        "care",
+        "share"
+      ],
+      "settings": {
+        "media_layout": "thumbs_left",
+        "enable_zoom": true,
+        "video_loop": true,
+        "sticky_info": true
+      }
+    },
+    "related": {
+      "type": "product-grid",
+      "settings": {
+        "heading": "YOU MAY ALSO LIKE",
+        "layout": "carousel",
+        "columns": 4,
+        "show_button": true,
+        "view_all_label": "",
+        "padding_top": 40,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

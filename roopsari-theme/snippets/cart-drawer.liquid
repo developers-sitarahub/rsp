@@ -5,6 +5,7 @@
       <h2 class="drawer__title">{{ 'cart.title' | t }} <span data-cart-count-text>({{ cart.item_count }})</span></h2>
       <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
     </div>
+    {% render 'free-shipping' %}
     <div class="drawer__body" data-cart-items>
       {%- if cart.item_count == 0 -%}
         <p class="drawer__empty">{{ 'cart.empty' | t }}</p>
@@ -32,6 +33,12 @@
     <div class="drawer__foot">
       <div class="drawer__subtotal"><span>{{ 'cart.subtotal' | t }}</span><span data-cart-subtotal>{{ cart.total_price | money }}</span></div>
       <p class="drawer__note">{{ 'cart.taxes' | t }}</p>
+      {%- if settings.cart_show_note -%}
+        <details class="drawer__order-note">
+          <summary>{{ 'cart.note' | t }}</summary>
+          <textarea data-cart-note aria-label="{{ 'cart.note' | t }}">{{ cart.note }}</textarea>
+        </details>
+      {%- endif -%}
       <form action="{{ routes.cart_url }}" method="post">
         <button type="submit" name="checkout" class="btn btn--dark btn--block">{{ 'cart.checkout' | t }}</button>
       </form>

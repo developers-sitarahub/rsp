@@ -1,0 +1,21 @@
+{%- comment -%}
+  Outputs CSS variables for every colour scheme (Theme settings → Colours).
+  The first scheme is also the site default (:root).
+{%- endcomment -%}
+{%- for scheme in settings.color_schemes -%}
+  {%- assign c = scheme.settings -%}
+  {% if forloop.first %}:root,{% endif %}
+  .color-{{ scheme.id }} {
+    --color-bg: {{ c.background }};
+    --color-surface: {{ c.surface }};
+    --color-band: {{ c.band }};
+    --color-text: {{ c.text }};
+    --color-muted: {{ c.muted }};
+    --color-border: {{ c.border }};
+    --color-accent: {{ c.accent }};
+    --color-accent-soft: {{ c.accent_soft }};
+    --color-dark: {{ c.button }};
+    --color-button-label: {{ c.button_label }};
+    --color-bg-gradient: {% if c.background_gradient != blank %}{{ c.background_gradient }}{% else %}none{% endif %};
+  }
+{%- endfor -%}

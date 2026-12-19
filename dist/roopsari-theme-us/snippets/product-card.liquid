@@ -1,0 +1,100 @@
+{%- comment -%}
+  Product card.
+  Params:
+    product       - product object (optional)
+    title, price, url, image, image_asset, meta - used when product is blank (demo/manual cards)
+    show_button   - boolean, show the "Shop now" outline button
+    show_meta     - boolean, show the small line under price
+    meta_text     - text for the meta line
+    lazy          - boolean
+{%- endcomment -%}
+{%- liquid
+  if product != blank
+    assign card_title = product.title
+    assign card_url = product.url | within: collection
+    assign card_image = product.featured_media.preview_image
+    assign card_handle = product.handle
+    capture card_price
+      if product.compare_at_price > product.price
+        assign compare_money = product.compare_at_price | money_without_trailing_zeros
+        echo '<s class="card__compare">' | append: compare_money | append: '</s> '
+      endif
+      if product.price_varies
+        echo 'products.product.from' | t | append: ' '
+      endif
+      echo product.price | money_without_trailing_zeros
+    endcapture
+  else
+    assign card_title = title
+    assign card_url = url | default: routes.all_products_collection_url
+    assign card_image = image
+    assign card_handle = ''
+    assign card_price = price
+  endif
+  assign loading = 'lazy'
+  unless lazy
+    assign loading = 'eager'
+  endunless
+-%}
+<div class="card">
+  <div class="card__media{% if settings.card_image_ratio == 'natural' %} card__media--natural{% endif %}">
+    {%- if product != blank and settings.card_show_badges -%}
+      {%- if product.available == false -%}
+        <span class="card__badge card__badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif product.compare_at_price > product.price -%}
+        <span class="card__badge">{{ 'products.product.sale' | t }}</span>
+      {%- endif -%}
+    {%- endif -%}
+    <a href="{{ card_url }}" class="card__img-link" tabindex="-1" aria-hidden="true">
+      {%- if card_image != blank -%}
+        {{ card_image | image_url: width: 900 | image_tag: loading: loading, widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 25vw, 50vw', alt: card_title, class: 'card__img' }}
+        {%- if settings.card_hover_image and product != blank and product.media[1] != blank -%}
+          {{ product.media[1].preview_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 25vw, 50vw', alt: '', class: 'card__img card__img--hover' }}
+        {%- endif -%}
+      {%- elsif image_asset != blank -%}
+        <img class="card__img" src="{{ image_asset | asset_url }}" alt="{{ card_title | escape }}" loading="{{ loading }}" width="440" height="500">
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'card__img placeholder-svg' }}
+      {%- endif -%}
+    </a>
+    {%- if card_handle != blank and settings.card_show_wishlist -%}
+      <button type="button" class="card__wish" data-wishlist-toggle="{{ card_handle }}" aria-label="{{ 'wishlist.add' | t }}">
+        {% render 'icon', name: 'heart' %}
+      </button>
+    {%- endif -%}
+    {%- if product != blank and product.available and settings.card_quick_add != 'none' -%}
+      <div class="card__quick">
+        {%- if product.has_only_default_variant -%}
+          {%- form 'product', product, class: 'card__quick-form', data-product-form: '' -%}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <button type="submit" class="card__quick-btn">{{ 'products.product.quick_add' | t }}</button>
+            <p class="visually-hidden" data-form-error role="alert"></p>
+          {%- endform -%}
+        {%- elsif settings.card_quick_add == 'sizes' and product.options.size == 1 and product.variants.size <= 10 -%}
+          {%- form 'product', product, class: 'card__quick-form card__sizes', data-product-form: '' -%}
+            <span class="card__sizes-label">{{ 'products.product.quick_add' | t }}</span>
+            <div class="card__sizes-row">
+              {%- for variant in product.variants -%}
+                <button type="submit" name="id" value="{{ variant.id }}" class="card__size"{% unless variant.available %} disabled{% endunless %} aria-label="{{ 'products.product.add_to_cart' | t }}: {{ product.title | escape }} – {{ variant.title | escape }}">{{ variant.title }}</button>
+              {%- endfor -%}
+            </div>
+            <p class="visually-hidden" data-form-error role="alert"></p>
+          {%- endform -%}
+        {%- else -%}
+          <a href="{{ card_url }}" class="card__quick-btn">{{ 'products.product.choose_options' | t }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+  <div class="card__info">
+    {%- if settings.card_show_vendor and product != blank -%}<div class="card__vendor">{{ product.vendor }}</div>{%- endif -%}
+    <a href="{{ card_url }}" class="card__title">{{ card_title }}</a>
+    <div class="card__price">{{ card_price }}</div>
+    {%- if show_meta and meta_text != blank -%}
+      <div class="card__meta">{{ meta_text }}</div>
+    {%- endif -%}
+  </div>
+  {%- if show_button -%}
+    <a href="{{ card_url }}" class="btn btn--outline btn--block card__btn">{{ 'products.product.shop_now' | t }}</a>
+  {%- endif -%}
+</div>

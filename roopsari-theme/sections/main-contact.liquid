@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-<div class="section" style="--pt: 56px; --pb: 70px;">
+<div class="color-{{ section.settings.color_scheme }} color-section section" style="--pt: 56px; --pb: 70px;">
   {%- if s.show_title -%}
     <div class="page-width"><header class="page-header" style="padding-top:0"><h1 class="section-title">{{ page.title | default: s.title }}</h1></header></div>
   {%- endif -%}
@@ -43,16 +43,72 @@
 {
   "name": "Contact form",
   "settings": [
-    { "type": "checkbox", "id": "show_title", "label": "Show page title", "default": true },
-    { "type": "text", "id": "title", "label": "Fallback title", "default": "Contact us" },
-    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "WE'RE HERE TO HELP" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Talk to our stylists" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Questions about sizing, delivery dates or a custom order? Write to us and we'll reply within one working day.</p>" },
-    { "type": "text", "id": "phone", "label": "Phone", "default": "+91 98765 43210" },
-    { "type": "text", "id": "email", "label": "Email", "default": "care@roopsari.com" },
-    { "type": "text", "id": "address", "label": "Address", "default": "12 Linking Road, Bandra West, Mumbai 400050" },
-    { "type": "text", "id": "hours", "label": "Hours", "default": "Mon – Sun, 11 am – 9 pm IST" },
-    { "type": "text", "id": "topics", "label": "Topics (comma separated)", "default": "Order & delivery, Returns & exchanges, Sizing & custom fitting, Bridal enquiry, Something else" }
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show page title",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Fallback title",
+      "default": "Contact us"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "WE'RE HERE TO HELP"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Talk to our stylists"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Questions about sizing, delivery dates or a custom order? Write to us and we'll reply within one working day.</p>"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "+91 98765 43210"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "care@roopsari.com"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Address",
+      "default": "12 Linking Road, Bandra West, Mumbai 400050"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Hours",
+      "default": "Mon – Sun, 11 am – 9 pm IST"
+    },
+    {
+      "type": "text",
+      "id": "topics",
+      "label": "Topics (comma separated)",
+      "default": "Order & delivery, Returns & exchanges, Sizing & custom fitting, Bridal enquiry, Something else"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
   ]
 }
 {% endschema %}

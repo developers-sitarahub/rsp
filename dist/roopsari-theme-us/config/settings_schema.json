@@ -1,0 +1,569 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Roop Sari",
+    "theme_version": "1.0.0",
+    "theme_author": "Roop Sari",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image",
+        "info": "Leave empty to use the text logo below."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo image width",
+        "min": 80,
+        "max": 300,
+        "step": 10,
+        "unit": "px",
+        "default": 160
+      },
+      {
+        "type": "text",
+        "id": "logo_text_left",
+        "label": "Text logo – left word",
+        "default": "ROOP"
+      },
+      {
+        "type": "text",
+        "id": "logo_text_right",
+        "label": "Text logo – right word",
+        "default": "SARI"
+      },
+      {
+        "type": "text",
+        "id": "logo_tagline",
+        "label": "Text logo – tagline",
+        "default": "ETHNIC SOURCING"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "color",
+            "id": "background",
+            "label": "Background",
+            "default": "#F6F2EB"
+          },
+          {
+            "type": "color_background",
+            "id": "background_gradient",
+            "label": "Background gradient",
+            "info": "Replaces the solid background color when set."
+          },
+          {
+            "type": "color",
+            "id": "surface",
+            "label": "Cards, header and drawers",
+            "default": "#FBF9F5"
+          },
+          {
+            "type": "color",
+            "id": "band",
+            "label": "Tinted areas",
+            "default": "#EDE5D7"
+          },
+          {
+            "type": "color",
+            "id": "text",
+            "label": "Text",
+            "default": "#2B2622"
+          },
+          {
+            "type": "color",
+            "id": "muted",
+            "label": "Secondary text",
+            "default": "#7A716A"
+          },
+          {
+            "type": "color",
+            "id": "border",
+            "label": "Borders",
+            "default": "#E2D9CB"
+          },
+          {
+            "type": "color",
+            "id": "accent",
+            "label": "Accent (links, highlights)",
+            "default": "#B38E5D"
+          },
+          {
+            "type": "color",
+            "id": "accent_soft",
+            "label": "Soft accent (gold buttons)",
+            "default": "#DCC59D"
+          },
+          {
+            "type": "color",
+            "id": "button",
+            "label": "Button",
+            "default": "#2B2622"
+          },
+          {
+            "type": "color",
+            "id": "button_label",
+            "label": "Button text",
+            "default": "#FFFFFF"
+          }
+        ],
+        "role": {
+          "background": {
+            "solid": "background",
+            "gradient": "background_gradient"
+          },
+          "text": "text",
+          "links": "accent",
+          "icons": "text",
+          "primary_button": "button",
+          "on_primary_button": "button_label",
+          "primary_button_border": "button",
+          "secondary_button": "background",
+          "on_secondary_button": "text",
+          "secondary_button_border": "text"
+        }
+      },
+      {
+        "type": "header",
+        "content": "Footer"
+      },
+      {
+        "type": "color",
+        "id": "color_footer",
+        "label": "Footer background",
+        "default": "#7A7268"
+      },
+      {
+        "type": "color",
+        "id": "color_footer_text",
+        "label": "Footer text",
+        "default": "#F6F2EB"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "label": "Headings",
+        "default": "playfair_display_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Body",
+        "default": "jost_n4"
+      },
+      {
+        "type": "range",
+        "id": "type_heading_scale",
+        "label": "Heading size",
+        "min": 80,
+        "max": 140,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "type_body_scale",
+        "label": "Body text size",
+        "min": 85,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Page width",
+        "min": 960,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "default": 1200
+      },
+      {
+        "type": "range",
+        "id": "card_radius",
+        "label": "Image corner radius",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "default": 8
+      }
+    ]
+  },
+  {
+    "name": "Animations",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Motion across the whole store. Visitors who turn on 'reduce motion' on their device get gentle fades only."
+      },
+      {
+        "type": "select",
+        "id": "anim_speed",
+        "label": "Animation speed",
+        "default": "normal",
+        "options": [
+          {
+            "value": "slow",
+            "label": "Slow"
+          },
+          {
+            "value": "normal",
+            "label": "Normal"
+          },
+          {
+            "value": "fast",
+            "label": "Fast"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Scrolling"
+      },
+      {
+        "type": "checkbox",
+        "id": "anim_reveal",
+        "label": "Reveal content while scrolling",
+        "default": true,
+        "info": "Headings, product cards and tiles fade in once as they come into view."
+      },
+      {
+        "type": "select",
+        "id": "anim_reveal_style",
+        "label": "Reveal style",
+        "default": "fade-up",
+        "options": [
+          {
+            "value": "fade-up",
+            "label": "Fade up"
+          },
+          {
+            "value": "fade",
+            "label": "Fade"
+          },
+          {
+            "value": "zoom",
+            "label": "Soft zoom"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "anim_stagger",
+        "label": "Stagger cards one after another",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "anim_image_reveal",
+        "label": "Unveil large images",
+        "default": true,
+        "info": "Banner and tile pictures open like a curtain with a slow settle."
+      },
+      {
+        "type": "checkbox",
+        "id": "anim_header_hide",
+        "label": "Hide header when scrolling down",
+        "default": true,
+        "info": "It slides back as soon as the visitor scrolls up."
+      },
+      {
+        "type": "header",
+        "content": "Interaction"
+      },
+      {
+        "type": "checkbox",
+        "id": "anim_hero_text",
+        "label": "Animate slideshow text",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "anim_hover",
+        "label": "Hover effects on images",
+        "default": true,
+        "info": "Gentle zoom, and a second product photo on product cards. Only on devices with a mouse."
+      },
+      {
+        "type": "checkbox",
+        "id": "anim_feedback",
+        "label": "Feedback on bag and wishlist",
+        "default": true,
+        "info": "The bag count and heart give a small pop when something is added."
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_image_ratio",
+        "label": "Image shape",
+        "default": "classic",
+        "options": [
+          {
+            "value": "classic",
+            "label": "Classic (Roop Sari)"
+          },
+          {
+            "value": "portrait",
+            "label": "Portrait 3:4"
+          },
+          {
+            "value": "tall",
+            "label": "Tall 2:3"
+          },
+          {
+            "value": "square",
+            "label": "Square"
+          },
+          {
+            "value": "natural",
+            "label": "Original image shape"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "card_hover_image",
+        "label": "Show second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_vendor",
+        "label": "Show vendor",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_badges",
+        "label": "Show Sale / Sold out badges",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_wishlist",
+        "label": "Show wishlist heart",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "card_quick_add",
+        "label": "Quick add",
+        "default": "sizes",
+        "options": [
+          {
+            "value": "none",
+            "label": "Off"
+          },
+          {
+            "value": "button",
+            "label": "Add button"
+          },
+          {
+            "value": "sizes",
+            "label": "Size buttons (adds the chosen size)"
+          }
+        ],
+        "info": "Products with more than one option (e.g. size and color) show a 'Choose options' link instead."
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "default": "drawer",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Drawer"
+          },
+          {
+            "value": "page",
+            "label": "Page"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_note",
+        "label": "Show order note in cart drawer",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "cart_free_shipping",
+        "label": "Free shipping threshold ($) for the bar in the cart",
+        "default": 150,
+        "info": "Set to 0 to hide the progress bar. Use the same amount as your free-shipping rate."
+      }
+    ]
+  },
+  {
+    "name": "Floating buttons",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Buttons that stay in the bottom-right corner on every page."
+      },
+      {
+        "type": "checkbox",
+        "id": "chat_enabled",
+        "label": "Show WhatsApp chat",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp number",
+        "placeholder": "17325550142",
+        "info": "Country code + number, digits only."
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_message",
+        "label": "Pre-filled message",
+        "default": "Hi Roop Sari, I'd like help choosing an outfit."
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_label",
+        "label": "WhatsApp label",
+        "default": "WhatsApp chat"
+      },
+      {
+        "type": "url",
+        "id": "chat_link",
+        "label": "Or a custom chat link",
+        "info": "Used when no WhatsApp number is set."
+      },
+      {
+        "type": "checkbox",
+        "id": "video_enabled",
+        "label": "Show live shopping button",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "video_label",
+        "label": "Live shopping label",
+        "default": "Live shopping"
+      },
+      {
+        "type": "url",
+        "id": "video_link",
+        "label": "Live shopping link",
+        "info": "e.g. your appointment page or a video-call booking link."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_back_to_top",
+        "label": "Show 'back to top' button",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram",
+        "default": "https://instagram.com"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook",
+        "default": "https://facebook.com"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube",
+        "default": "https://youtube.com"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest",
+        "label": "Pinterest",
+        "default": "https://pinterest.com"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok",
+        "placeholder": "https://tiktok.com/@roopsari"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter",
+        "label": "X (Twitter)",
+        "placeholder": "https://x.com/roopsari"
+      },
+      {
+        "type": "text",
+        "id": "social_whatsapp",
+        "label": "WhatsApp",
+        "placeholder": "https://wa.me/17325550142"
+      },
+      {
+        "type": "text",
+        "id": "social_snapchat",
+        "label": "Snapchat",
+        "placeholder": "https://snapchat.com/add/roopsari"
+      },
+      {
+        "type": "text",
+        "id": "social_linkedin",
+        "label": "LinkedIn",
+        "placeholder": "https://linkedin.com/company/roopsari"
+      },
+      {
+        "type": "text",
+        "id": "social_threads",
+        "label": "Threads",
+        "placeholder": "https://threads.net/@roopsari"
+      }
+    ]
+  }
+]

@@ -16,7 +16,11 @@
     "page_not_found_text": "The page you were looking for does not exist.",
     "password_page": "Opening soon",
     "enter_password": "Enter store password",
-    "enter": "Enter"
+    "enter": "Enter",
+    "share": "Share",
+    "copy_link": "Copy link",
+    "link_copied": "Link copied",
+    "zoom": "Open image"
   },
   "accessibility": {
     "skip_to_content": "Skip to content"
@@ -33,7 +37,18 @@
       "sale": "Sale",
       "tax_included": "Inclusive of all taxes",
       "size_chart": "Size guide",
-      "share": "Share"
+      "share": "Share",
+      "in_stock": "In stock",
+      "low_stock": "Only {{ count }} left",
+      "out_of_stock": "Out of stock",
+      "backorder": "Available on backorder",
+      "pickup_available": "Pickup available at {{ store }}",
+      "pickup_unavailable": "Pickup currently unavailable at {{ store }}",
+      "pickup_time": "Usually ready in {{ time }}",
+      "pickup_other": "Check availability at other stores",
+      "quick_add": "Quick add",
+      "choose_options": "Choose options",
+      "pairs_with": "Pairs well with"
     }
   },
   "collections": {
@@ -42,7 +57,12 @@
     "empty": "No products found",
     "filter": "Filter",
     "apply": "Apply",
-    "clear": "Clear all"
+    "clear": "Clear all",
+    "price_min": "Minimum price",
+    "price_max": "Maximum price",
+    "remove": "Remove filter",
+    "price_under": "Under {{ price }}",
+    "price_over": "{{ price }} & above"
   },
   "cart": {
     "title": "Your bag",
@@ -53,7 +73,10 @@
     "checkout": "Checkout",
     "view": "View bag",
     "note": "Order note",
-    "update": "Update"
+    "update": "Update",
+    "free_shipping_left": "You're [amount] away from free shipping",
+    "free_shipping_done": "You've unlocked free shipping",
+    "continue": "Continue shopping"
   },
   "wishlist": {
     "title": "Wishlist",
@@ -132,5 +155,16 @@
     "title": "Your gift card",
     "code": "Code",
     "balance": "Balance"
+  },
+  "localization": {
+    "country": "Country/region",
+    "language": "Language",
+    "update": "Update"
+  },
+  "blogs": {
+    "by": "By {{ author }}",
+    "read_more": "Read more",
+    "comments": "{{ count }} comments",
+    "back": "Back to {{ title }}"
   }
 }

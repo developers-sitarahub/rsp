@@ -1,0 +1,85 @@
+{%- assign s = section.settings -%}
+<section class="color-{{ section.settings.color_scheme }} color-section section newsletter-section" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;{% if s.bg != blank %} background: {{ s.bg }};{% endif %}">
+  <div class="page-width newsletter-section__inner">
+    {%- if s.heading != blank -%}<h2 class="section-title">{{ s.heading }}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<div class="newsletter-section__text">{{ s.text }}</div>{%- endif -%}
+    {%- form 'customer', class: 'newsletter newsletter--section' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="newsletter__ok">{{ 'footer.newsletter_success' | t }}</p>
+      {%- else -%}
+        <div class="newsletter-section__row">
+          <label class="visually-hidden" for="nl-{{ section.id }}">{{ 'footer.newsletter_placeholder' | t }}</label>
+          <input id="nl-{{ section.id }}" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'footer.newsletter_placeholder' | t }}">
+          <button type="submit" class="btn btn--dark">{{ s.button_label }}</button>
+        </div>
+        {%- if form.errors -%}<p class="form-error">{{ form.errors | default_errors }}</p>{%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "div",
+  "class": "section-newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "JOIN THE ROOP SARI CIRCLE"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>New collections, private sales and styling notes — straight to your inbox.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Subscribe"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Custom background",
+      "info": "Leave empty to use the color scheme."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

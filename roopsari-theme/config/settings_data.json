@@ -6,15 +6,6 @@
       "logo_text_left": "ROOP",
       "logo_text_right": "SARI",
       "logo_tagline": "ETHNIC SOURCING",
-      "color_background": "#F6F2EB",
-      "color_surface": "#FBF9F5",
-      "color_band": "#EDE5D7",
-      "color_text": "#2B2622",
-      "color_muted": "#7A716A",
-      "color_border": "#E2D9CB",
-      "color_accent": "#B38E5D",
-      "color_accent_soft": "#DCC59D",
-      "color_dark": "#2B2622",
       "color_footer": "#7A7268",
       "color_footer_text": "#F6F2EB",
       "type_header_font": "playfair_display_n4",
@@ -35,7 +26,101 @@
       "anim_image_reveal": true,
       "anim_header_hide": true,
       "anim_hero_text": true,
-      "anim_feedback": true
+      "anim_feedback": true,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#F6F2EB",
+            "background_gradient": "",
+            "surface": "#FBF9F5",
+            "band": "#EDE5D7",
+            "text": "#2B2622",
+            "muted": "#7A716A",
+            "border": "#E2D9CB",
+            "accent": "#B38E5D",
+            "accent_soft": "#DCC59D",
+            "button": "#2B2622",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#EDE5D7",
+            "background_gradient": "",
+            "surface": "#F6F2EB",
+            "band": "#E3D8C5",
+            "text": "#2B2622",
+            "muted": "#6F665E",
+            "border": "#D8CCB8",
+            "accent": "#9C7646",
+            "accent_soft": "#DCC59D",
+            "button": "#2B2622",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#FFFFFF",
+            "background_gradient": "",
+            "surface": "#FBF9F5",
+            "band": "#F6F2EB",
+            "text": "#2B2622",
+            "muted": "#7A716A",
+            "border": "#E9E2D6",
+            "accent": "#B38E5D",
+            "accent_soft": "#DCC59D",
+            "button": "#2B2622",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#2B2622",
+            "background_gradient": "",
+            "surface": "#38312C",
+            "band": "#3F3732",
+            "text": "#F6F2EB",
+            "muted": "#C9BFB2",
+            "border": "#4E453E",
+            "accent": "#DCC59D",
+            "accent_soft": "#DCC59D",
+            "button": "#DCC59D",
+            "button_label": "#2B2622"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#6E1E2A",
+            "background_gradient": "",
+            "surface": "#7C2633",
+            "band": "#5E1823",
+            "text": "#FBF3E6",
+            "muted": "#E6CFC0",
+            "border": "#8E3A46",
+            "accent": "#E2C08A",
+            "accent_soft": "#E2C08A",
+            "button": "#E2C08A",
+            "button_label": "#3A1016"
+          }
+        }
+      },
+      "type_heading_scale": 100,
+      "type_body_scale": 100,
+      "card_image_ratio": "tall",
+      "card_hover_image": true,
+      "card_show_vendor": false,
+      "card_show_badges": true,
+      "card_show_wishlist": true,
+      "card_quick_add": "sizes",
+      "cart_show_note": false,
+      "cart_free_shipping": 5000,
+      "whatsapp_number": "",
+      "whatsapp_message": "Hi Roop Sari, I'd like help choosing an outfit.",
+      "whatsapp_label": "WhatsApp chat",
+      "video_enabled": true,
+      "video_label": "Live shopping",
+      "video_link": "/pages/book-appointment",
+      "show_back_to_top": true
     }
   }
 }

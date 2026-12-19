@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-<section class="section stores" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+<section class="color-{{ section.settings.color_scheme }} color-section section stores" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
   <div class="page-width">
     {%- if s.heading != blank -%}<h2 class="section-title">{{ s.heading }}</h2>{%- endif -%}
     <div class="stores__grid">
@@ -43,27 +43,106 @@
   "name": "Store locator",
   "class": "section-stores",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "OUR STORES" },
-    { "type": "url", "id": "appointment_link", "label": "Appointment page" },
-    { "type": "checkbox", "id": "show_map", "label": "Show map of first store", "default": true },
-    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "OUR STORES"
+    },
+    {
+      "type": "url",
+      "id": "appointment_link",
+      "label": "Appointment page"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_map",
+      "label": "Show map of first store",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
   ],
   "blocks": [
     {
       "type": "store",
       "name": "Store",
       "settings": [
-        { "type": "text", "id": "name", "label": "Name", "default": "Mumbai Flagship" },
-        { "type": "text", "id": "badge", "label": "Badge" },
-        { "type": "textarea", "id": "address", "label": "Address", "default": "12 Linking Road, Bandra West\nMumbai 400050" },
-        { "type": "text", "id": "hours", "label": "Hours", "default": "11 am – 9 pm, all days" },
-        { "type": "text", "id": "phone", "label": "Phone", "default": "+91 98765 43210" },
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "image_asset", "label": "Fallback theme image" }
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Mumbai Flagship"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge"
+        },
+        {
+          "type": "textarea",
+          "id": "address",
+          "label": "Address",
+          "default": "12 Linking Road, Bandra West\nMumbai 400050"
+        },
+        {
+          "type": "text",
+          "id": "hours",
+          "label": "Hours",
+          "default": "11 am – 9 pm, all days"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "Phone",
+          "default": "+91 98765 43210"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Fallback theme image"
+        }
       ]
     }
   ],
-  "presets": [ { "name": "Store locator", "blocks": [ { "type": "store" } ] } ]
+  "presets": [
+    {
+      "name": "Store locator",
+      "blocks": [
+        {
+          "type": "store"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

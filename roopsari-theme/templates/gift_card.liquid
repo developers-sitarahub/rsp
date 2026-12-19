@@ -7,13 +7,14 @@
     <title>{{ 'gift_card.title' | t }} &ndash; {{ shop.name }}</title>
     {{ content_for_header }}
     <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    {%- for scheme in settings.color_schemes limit: 1 -%}{%- assign gc = scheme.settings -%}{%- endfor -%}
     <style>
-      body { margin: 0; font-family: Georgia, serif; background: {{ settings.color_background }}; color: {{ settings.color_text }}; text-align: center; }
-      .gc { max-width: 480px; margin: 60px auto; padding: 40px 30px; background: #fff; border: 1px solid {{ settings.color_border }}; }
+      body { margin: 0; font-family: Georgia, serif; background: {{ gc.background }}; color: {{ gc.text }}; text-align: center; }
+      .gc { max-width: 480px; margin: 60px auto; padding: 40px 30px; background: #fff; border: 1px solid {{ gc.border }}; }
       .gc h1 { font-weight: 400; letter-spacing: .06em; text-transform: uppercase; }
-      .gc__amount { font-size: 34px; margin: 18px 0; color: {{ settings.color_accent }}; }
-      .gc__code { font-family: monospace; font-size: 20px; padding: 12px; border: 1px dashed {{ settings.color_border }}; margin: 18px 0; letter-spacing: .1em; }
-      .gc a, .gc button { display: inline-block; margin-top: 16px; padding: 12px 24px; background: {{ settings.color_dark }}; color: #fff; text-decoration: none; border: 0; font: inherit; cursor: pointer; }
+      .gc__amount { font-size: 34px; margin: 18px 0; color: {{ gc.accent }}; }
+      .gc__code { font-family: monospace; font-size: 20px; padding: 12px; border: 1px dashed {{ gc.border }}; margin: 18px 0; letter-spacing: .1em; }
+      .gc a, .gc button { display: inline-block; margin-top: 16px; padding: 12px 24px; background: {{ gc.button }}; color: #fff; text-decoration: none; border: 0; font: inherit; cursor: pointer; }
       #QrCode { display: flex; justify-content: center; margin-top: 18px; }
     </style>
   </head>

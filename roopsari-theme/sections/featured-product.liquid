@@ -1,0 +1,127 @@
+{%- liquid
+  assign s = section.settings
+  assign p = s.product
+  assign v = p.selected_or_first_available_variant
+-%}
+<section class="color-{{ section.settings.color_scheme }} color-section section featured-product" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+  <div class="page-width">
+    {%- if s.heading != blank -%}<h2 class="section-title">{{ s.heading }}</h2>{%- endif -%}
+    <div class="featured-product__grid">
+      <a class="featured-product__media" href="{{ p.url | default: '#' }}">
+        {%- if p.featured_media -%}
+          {%- assign fp_alt = p.featured_media.alt | default: p.title -%}
+          {{ p.featured_media | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '500, 800, 1200', sizes: '(min-width: 990px) 50vw, 100vw', alt: fp_alt }}
+        {%- else -%}
+          {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </a>
+      <div class="featured-product__info">
+        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h3 class="product__title">{{ p.title | default: 'Your product name' }}</h3>
+        <div class="product__price">
+          {%- if p != blank -%}
+            <span>{{ v.price | money }}</span>
+            {%- if v.compare_at_price > v.price -%}<s>{{ v.compare_at_price | money }}</s>{%- endif -%}
+          {%- else -%}
+            <span>{{ 1999900 | money }}</span>
+          {%- endif -%}
+        </div>
+        {%- if s.show_description and p.description != blank -%}
+          <div class="rte featured-product__desc">{{ p.description | strip_html | truncatewords: 40 }}</div>
+        {%- endif -%}
+        {%- if p != blank -%}
+          {%- form 'product', p, class: 'featured-product__form', data-product-form: '' -%}
+            {%- unless p.has_only_default_variant -%}
+              <label class="visually-hidden" for="fp-{{ section.id }}">{{ p.options | join: ' / ' }}</label>
+              <select id="fp-{{ section.id }}" name="id" class="featured-product__select">
+                {%- for variant in p.variants -%}
+                  <option value="{{ variant.id }}" {% if variant == v %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }}{% unless variant.available %} — {{ 'products.product.sold_out' | t }}{% endunless %}</option>
+                {%- endfor -%}
+              </select>
+            {%- else -%}
+              <input type="hidden" name="id" value="{{ v.id }}">
+            {%- endunless -%}
+            <input type="hidden" name="quantity" value="1">
+            <div class="featured-product__actions">
+              <button type="submit" class="btn btn--dark" {% unless p.available %}disabled{% endunless %}>
+                {%- if p.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+              </button>
+              <a class="btn btn--outline" href="{{ p.url }}">{{ s.details_label }}</a>
+            </div>
+            <p class="form-error" data-form-error role="alert"></p>
+          {%- endform -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured product",
+  "tag": "div",
+  "class": "section-featured-product",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "THE EDIT"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small text above title",
+      "default": "Editor's pick"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show description",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "details_label",
+      "label": "Details button label",
+      "default": "View details"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured product"
+    }
+  ]
+}
+{% endschema %}

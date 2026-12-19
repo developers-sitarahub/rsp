@@ -1,0 +1,188 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "style": "plain",
+        "eyebrow": "FIT & SIZING",
+        "title": "SIZE GUIDE",
+        "text": "Find your perfect fit. Between sizes? Choose the larger one — we'll alter it for free.",
+        "image_asset": "",
+        "image_asset_2": "",
+        "button_label": "",
+        "button_link": "",
+        "show_breadcrumb": true,
+        "bg": "#EFE7DA",
+        "height": 360
+      }
+    },
+    "women": {
+      "type": "size-chart",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "values": "XS, 0–2, 32, 26, 35, 13.5"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "values": "S, 4–6, 34, 28, 37, 14"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "values": "M, 8–10, 36, 30, 39, 14.5"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "values": "L, 12, 38, 32, 41, 15"
+          }
+        },
+        "r5": {
+          "type": "row",
+          "settings": {
+            "values": "XL, 14, 40, 34, 43, 15.5"
+          }
+        },
+        "r6": {
+          "type": "row",
+          "settings": {
+            "values": "XXL, 16, 42, 36, 45, 16"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6"
+      ],
+      "settings": {
+        "heading": "WOMEN — LEHENGAS, ANARKALIS & BLOUSES",
+        "note": "All measurements are body measurements in inches.",
+        "columns": "Size, US size, Bust, Waist, Hip, Shoulder",
+        "padding_top": 40,
+        "padding_bottom": 24
+      }
+    },
+    "men": {
+      "type": "size-chart",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "values": "36, 36, 32, 17, 40"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "values": "38, 38, 34, 17.5, 41"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "values": "40, 40, 36, 18, 42"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "values": "42, 42, 38, 18.5, 43"
+          }
+        },
+        "r5": {
+          "type": "row",
+          "settings": {
+            "values": "44, 44, 40, 19, 44"
+          }
+        },
+        "r6": {
+          "type": "row",
+          "settings": {
+            "values": "46, 46, 42, 19.5, 45"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6"
+      ],
+      "settings": {
+        "heading": "MEN — SHERWANIS & KURTAS",
+        "note": "All measurements are body measurements in inches.",
+        "columns": "Size (US suit), Chest, Waist, Shoulder, Kurta length",
+        "padding_top": 56,
+        "padding_bottom": 24
+      }
+    },
+    "how": {
+      "type": "multicolumn",
+      "blocks": {
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "Bust / Chest",
+            "text": "<p>Measure around the fullest part, keeping the tape level under your arms.</p>"
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "Waist",
+            "text": "<p>Measure around your natural waistline, the narrowest part of your torso.</p>"
+          }
+        },
+        "c3": {
+          "type": "column",
+          "settings": {
+            "title": "Hip",
+            "text": "<p>Measure around the fullest part of your hips, feet together.</p>"
+          }
+        },
+        "c4": {
+          "type": "column",
+          "settings": {
+            "title": "Shoulder",
+            "text": "<p>Measure from one shoulder tip to the other across your back.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "heading": "HOW TO MEASURE",
+        "subheading": "",
+        "style": "steps",
+        "columns": 4,
+        "button_label": "BOOK A FITTING",
+        "button_link": "/pages/custom-fitting",
+        "bg": "",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "women",
+    "men",
+    "how"
+  ]
+}

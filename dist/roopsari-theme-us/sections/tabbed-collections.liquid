@@ -1,0 +1,66 @@
+{%- assign s = section.settings -%}
+<section class="color-{{ s.color_scheme }} color-section section tabbed" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;" data-tabs>
+  <div class="page-width">
+    {%- if s.heading != blank -%}<h2 class="section-title">{{ s.heading }}</h2>{%- endif -%}
+    <div class="tabs" role="tablist" aria-label="{{ s.heading | escape }}">
+      {%- for block in section.blocks -%}
+        <button type="button" role="tab" class="tab{% if forloop.first %} is-active{% endif %}" id="Tab-{{ block.id }}" aria-controls="Panel-{{ block.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" data-tab {{ block.shopify_attributes }}>
+          {{ block.settings.label | default: block.settings.collection.title | default: 'All' }}
+        </button>
+      {%- endfor -%}
+      <span class="tabs__ink" data-tabs-ink aria-hidden="true"></span>
+    </div>
+    {%- for block in section.blocks -%}
+      {%- assign col = block.settings.collection | default: collections['all'] -%}
+      <div class="tab-panel{% if forloop.first %} is-active{% endif %}" role="tabpanel" id="Panel-{{ block.id }}" aria-labelledby="Tab-{{ block.id }}" {% unless forloop.first %}hidden{% endunless %}>
+        <div class="rail rail--carousel" data-rail style="--cols: {{ s.columns }}; --cols-mobile: 2;">
+          <button type="button" class="rail__arrow rail__arrow--prev" data-rail-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'chevron-left' %}</button>
+          <div class="rail__track" data-rail-track>
+            {%- if col != blank and col.products_count > 0 -%}
+              {%- for product in col.products limit: s.limit -%}
+                <div class="rail__item">{% render 'product-card', product: product, show_button: s.show_button, lazy: true %}</div>
+              {%- endfor -%}
+            {%- else -%}
+              {%- for i in (1..4) -%}
+                <div class="rail__item">{% render 'product-card', title: 'Choose a collection', price: '', lazy: true %}</div>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+          <button type="button" class="rail__arrow rail__arrow--next" data-rail-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'chevron-right' %}</button>
+        </div>
+        {%- if s.view_all_label != blank and col != blank -%}
+          <p class="tabbed__more"><a class="btn btn--outline" href="{{ col.url }}">{{ s.view_all_label }}</a></p>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Tabbed collections",
+  "tag": "div",
+  "class": "section-tabbed",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "NEW ARRIVALS" },
+    { "type": "range", "id": "limit", "label": "Products per tab", "min": 4, "max": 16, "step": 1, "default": 10 },
+    { "type": "range", "id": "columns", "label": "Products in view (desktop)", "min": 3, "max": 6, "step": 1, "default": 5 },
+    { "type": "checkbox", "id": "show_button", "label": "Show 'Shop now' button on cards", "default": false },
+    { "type": "text", "id": "view_all_label", "label": "View all button", "default": "View all" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "tab", "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Tab label", "info": "Defaults to the collection title." },
+        { "type": "collection", "id": "collection", "label": "Collection" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Tabbed collections", "blocks": [ { "type": "tab" }, { "type": "tab" }, { "type": "tab" } ] } ]
+}
+{% endschema %}

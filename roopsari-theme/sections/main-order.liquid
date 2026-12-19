@@ -1,3 +1,4 @@
+<div class="color-{{ section.settings.color_scheme }} color-section">
 <div class="page-width">
   <header class="page-header">
     <h1 class="section-title">{{ 'customer.order.title' | t: name: order.name }}</h1>
@@ -32,7 +33,18 @@
     <p style="margin-top:20px"><a class="btn btn--outline" href="{{ routes.account_url }}">&larr; {{ 'customer.account.title' | t }}</a></p>
   </div>
 </div>
+</div>
 
 {% schema %}
-{ "name": "Order", "settings": [] }
+{
+  "name": "Order",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
 {% endschema %}

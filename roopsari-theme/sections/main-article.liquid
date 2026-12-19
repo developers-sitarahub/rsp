@@ -1,17 +1,67 @@
-<article class="page-width" style="padding-bottom:70px">
+{%- assign s = section.settings -%}
+<div class="color-{{ s.color_scheme }} color-section">
+<article class="page-width article article--{{ s.width }}" style="padding-bottom:70px">
   <header class="page-header">
     <h1 class="section-title">{{ article.title }}</h1>
-    <p>{{ article.published_at | date: format: 'date' }}</p>
+    {%- if s.show_date or s.show_author -%}
+      <p class="article__meta">
+        {%- if s.show_date -%}{{ article.published_at | time_tag: format: 'date' }}{%- endif -%}
+        {%- if s.show_date and s.show_author %} · {% endif -%}
+        {%- if s.show_author -%}{{ 'blogs.by' | t: author: article.author }}{%- endif -%}
+      </p>
+    {%- endif -%}
   </header>
-  {%- if article.image -%}
-    <div class="narrow" style="margin-bottom:30px;border-radius:var(--radius);overflow:hidden">
-      {{ article.image | image_url: width: 1400 | image_tag: alt: article.title, widths: '700, 1000, 1400' }}
+  {%- if s.show_image and article.image -%}
+    <div class="article__image">
+      {{ article.image | image_url: width: 1800 | image_tag: alt: article.title, widths: '700, 1000, 1400, 1800', sizes: '(min-width: 990px) 900px, 100vw' }}
     </div>
   {%- endif -%}
-  <div class="rte narrow">{{ article.content }}</div>
-  <p class="narrow" style="margin-top:40px"><a class="btn btn--outline" href="{{ blog.url }}">&larr; {{ blog.title }}</a></p>
+  <div class="rte article__body">{{ article.content }}</div>
+  {%- if s.show_tags and article.tags.size > 0 -%}
+    <ul class="article__tags">{%- for tag in article.tags -%}<li><a href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag }}</a></li>{%- endfor -%}</ul>
+  {%- endif -%}
+  {%- if s.show_share -%}
+    {%- assign share_url = shop.url | append: article.url | url_encode -%}
+    {%- assign share_title = article.title | url_encode -%}
+    <div class="share article__share">
+      <span class="share__label">{{ 'general.share' | t }}</span>
+      <a class="share__link" href="https://wa.me/?text={{ share_title }}%20{{ share_url }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% render 'icon', name: 'whatsapp' %}</a>
+      <a class="share__link" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', name: 'facebook' %}</a>
+      <a class="share__link" href="https://pinterest.com/pin/create/button/?url={{ share_url }}&description={{ share_title }}" target="_blank" rel="noopener" aria-label="Pinterest">{% render 'icon', name: 'pinterest' %}</a>
+      <a class="share__link" href="https://x.com/intent/tweet?url={{ share_url }}&text={{ share_title }}" target="_blank" rel="noopener" aria-label="X">{% render 'icon', name: 'twitter' %}</a>
+    </div>
+  {%- endif -%}
+  {%- if s.show_comments and blog.comments_enabled? -%}
+    <section class="article__comments">
+      <h2 class="article__comments-title">{{ 'blogs.comments' | t: count: article.comments_count }}</h2>
+      {%- for comment in article.comments -%}
+        <div class="article__comment"><div class="rte">{{ comment.content }}</div><p class="article__meta">{{ comment.author }} · {{ comment.created_at | time_tag: format: 'date' }}</p></div>
+      {%- endfor -%}
+      {%- form 'new_comment', article, class: 'article__comment-form' -%}
+        {%- if form.posted_successfully? -%}<p class="form-success">Thanks — your comment {% if blog.moderated? %}will appear once approved{% else %}was posted{% endif %}.</p>{%- endif -%}
+        {%- if form.errors -%}<p class="form-error">{{ form.errors | default_errors }}</p>{%- endif -%}
+        <div class="form-row"><input type="text" name="comment[author]" placeholder="Name" required value="{{ form.author }}" aria-label="Name"><input type="email" name="comment[email]" placeholder="Email" required value="{{ form.email }}" aria-label="Email"></div>
+        <textarea name="comment[body]" rows="5" placeholder="Comment" required aria-label="Comment">{{ form.body }}</textarea>
+        <button type="submit" class="btn btn--dark">Post comment</button>
+      {%- endform -%}
+    </section>
+  {%- endif -%}
+  <p class="article__back"><a class="btn btn--outline" href="{{ blog.url }}">&larr; {{ 'blogs.back' | t: title: blog.title }}</a></p>
 </article>
+</div>
 
 {% schema %}
-{ "name": "Article", "settings": [] }
+{
+  "name": "Blog post",
+  "settings": [
+    { "type": "select", "id": "width", "label": "Text width", "default": "narrow", "options": [ { "value": "narrow", "label": "Narrow" }, { "value": "wide", "label": "Wide" } ] },
+    { "type": "checkbox", "id": "show_image", "label": "Show featured image", "default": true },
+    { "type": "checkbox", "id": "show_date", "label": "Show date", "default": true },
+    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": false },
+    { "type": "checkbox", "id": "show_tags", "label": "Show tags", "default": true },
+    { "type": "checkbox", "id": "show_share", "label": "Show share buttons", "default": true },
+    { "type": "checkbox", "id": "show_comments", "label": "Show comments", "default": true, "info": "Only when comments are enabled for the blog." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" }
+  ]
+}
 {% endschema %}

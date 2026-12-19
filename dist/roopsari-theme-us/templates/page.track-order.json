@@ -1,0 +1,66 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "style": "plain",
+        "eyebrow": "ORDER STATUS",
+        "title": "TRACK YOUR ORDER",
+        "text": "See where your order is, or ask us for an update.",
+        "image_asset": "",
+        "image_asset_2": "",
+        "button_label": "",
+        "button_link": "",
+        "show_breadcrumb": true,
+        "bg": "#EFE7DA",
+        "height": 360
+      }
+    },
+    "track": {
+      "type": "track-order",
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Ready-to-ship styles are dispatched within 48 hours and delivered in 3–7 business days across the US. Made-to-order and customized pieces take 3–5 weeks; the timeline is shown on each product page.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "<p>Yes, we ship to over 40 countries with DHL Express. Duties and taxes are calculated at checkout so there are no surprises on delivery.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>You can change or cancel a ready-to-ship order within 12 hours of placing it. Made-to-order pieces enter production immediately and cannot be canceled.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {
+        "heading": "DELIVERY FAQS",
+        "open_first": true,
+        "padding_top": 24,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "track",
+    "faq"
+  ]
+}

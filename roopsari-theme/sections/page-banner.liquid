@@ -19,7 +19,7 @@
     assign banner_image = collection.image
   endif
 -%}
-<section class="banner banner--{{ s.style }}" style="--banner-bg: {{ s.bg }}; --banner-h: {{ s.height }}px;">
+<section class="color-{{ section.settings.color_scheme }} color-section banner banner--{{ s.style }}" style="{% if s.bg != blank %}--banner-bg: {{ s.bg }}; {% endif %}--banner-h: {{ s.height }}px;">
   {%- if s.style == 'overlay' -%}
     <div class="banner__media">
       {%- if banner_image != blank -%}
@@ -66,25 +66,112 @@
   "name": "Page banner",
   "class": "section-banner",
   "settings": [
-    { "type": "select", "id": "style", "label": "Style", "default": "split", "options": [
-      { "value": "split", "label": "Text + images" },
-      { "value": "overlay", "label": "Full-width image" },
-      { "value": "plain", "label": "Text only" }
-    ]},
-    { "type": "text", "id": "eyebrow", "label": "Small heading" },
-    { "type": "textarea", "id": "title", "label": "Title", "info": "Leave empty to use the page or collection title." },
-    { "type": "text", "id": "text", "label": "Text" },
-    { "type": "checkbox", "id": "use_description", "label": "Use collection description when text is empty", "default": true },
-    { "type": "image_picker", "id": "image", "label": "Image", "info": "On collections, the collection image is used when empty." },
-    { "type": "text", "id": "image_asset", "label": "Fallback theme image" },
-    { "type": "image_picker", "id": "image_2", "label": "Second image (split style)" },
-    { "type": "text", "id": "image_asset_2", "label": "Second fallback theme image" },
-    { "type": "text", "id": "button_label", "label": "Button label" },
-    { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
-    { "type": "color", "id": "bg", "label": "Background (split / text styles)", "default": "#EFE7DA" },
-    { "type": "range", "id": "height", "label": "Height (full-width style)", "min": 240, "max": 640, "step": 10, "unit": "px", "default": 380 }
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "default": "split",
+      "options": [
+        {
+          "value": "split",
+          "label": "Text + images"
+        },
+        {
+          "value": "overlay",
+          "label": "Full-width image"
+        },
+        {
+          "value": "plain",
+          "label": "Text only"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Title",
+      "info": "Leave empty to use the page or collection title."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_description",
+      "label": "Use collection description when text is empty",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "On collections, the collection image is used when empty."
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Fallback theme image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Second image (split style)"
+    },
+    {
+      "type": "text",
+      "id": "image_asset_2",
+      "label": "Second fallback theme image"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Custom background (split / text styles)",
+      "info": "Leave empty to use the colour scheme’s tinted colour."
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Height (full-width style)",
+      "min": 240,
+      "max": 640,
+      "step": 10,
+      "unit": "px",
+      "default": 380
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
   ],
-  "presets": [ { "name": "Page banner" } ]
+  "presets": [
+    {
+      "name": "Page banner"
+    }
+  ]
 }
 {% endschema %}

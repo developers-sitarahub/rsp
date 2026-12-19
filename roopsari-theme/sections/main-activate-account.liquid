@@ -1,3 +1,4 @@
+<div class="color-{{ section.settings.color_scheme }} color-section">
 <div class="page-width auth">
   <h1 class="section-title">{{ 'customer.activate.title' | t }}</h1>
   {%- form 'activate_customer_password', class: 'form' -%}
@@ -8,7 +9,18 @@
     <button type="submit" name="decline" class="btn btn--outline btn--block">Decline</button>
   {%- endform -%}
 </div>
+</div>
 
 {% schema %}
-{ "name": "Activate account", "settings": [] }
+{
+  "name": "Activate account",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
 {% endschema %}

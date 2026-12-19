@@ -55,58 +55,95 @@
     "name": "Colors",
     "settings": [
       {
-        "type": "color",
-        "id": "color_background",
-        "label": "Page background",
-        "default": "#F6F2EB"
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "color",
+            "id": "background",
+            "label": "Background",
+            "default": "#F6F2EB"
+          },
+          {
+            "type": "color_background",
+            "id": "background_gradient",
+            "label": "Background gradient",
+            "info": "Replaces the solid background colour when set."
+          },
+          {
+            "type": "color",
+            "id": "surface",
+            "label": "Cards, header and drawers",
+            "default": "#FBF9F5"
+          },
+          {
+            "type": "color",
+            "id": "band",
+            "label": "Tinted areas",
+            "default": "#EDE5D7"
+          },
+          {
+            "type": "color",
+            "id": "text",
+            "label": "Text",
+            "default": "#2B2622"
+          },
+          {
+            "type": "color",
+            "id": "muted",
+            "label": "Secondary text",
+            "default": "#7A716A"
+          },
+          {
+            "type": "color",
+            "id": "border",
+            "label": "Borders",
+            "default": "#E2D9CB"
+          },
+          {
+            "type": "color",
+            "id": "accent",
+            "label": "Accent (links, highlights)",
+            "default": "#B38E5D"
+          },
+          {
+            "type": "color",
+            "id": "accent_soft",
+            "label": "Soft accent (gold buttons)",
+            "default": "#DCC59D"
+          },
+          {
+            "type": "color",
+            "id": "button",
+            "label": "Button",
+            "default": "#2B2622"
+          },
+          {
+            "type": "color",
+            "id": "button_label",
+            "label": "Button text",
+            "default": "#FFFFFF"
+          }
+        ],
+        "role": {
+          "background": {
+            "solid": "background",
+            "gradient": "background_gradient"
+          },
+          "text": "text",
+          "links": "accent",
+          "icons": "text",
+          "primary_button": "button",
+          "on_primary_button": "button_label",
+          "primary_button_border": "button",
+          "secondary_button": "background",
+          "on_secondary_button": "text",
+          "secondary_button_border": "text"
+        }
       },
       {
-        "type": "color",
-        "id": "color_surface",
-        "label": "Header background",
-        "default": "#FBF9F5"
-      },
-      {
-        "type": "color",
-        "id": "color_band",
-        "label": "Band background",
-        "default": "#EDE5D7"
-      },
-      {
-        "type": "color",
-        "id": "color_text",
-        "label": "Text",
-        "default": "#2B2622"
-      },
-      {
-        "type": "color",
-        "id": "color_muted",
-        "label": "Muted text",
-        "default": "#7A716A"
-      },
-      {
-        "type": "color",
-        "id": "color_border",
-        "label": "Borders",
-        "default": "#E2D9CB"
-      },
-      {
-        "type": "color",
-        "id": "color_accent",
-        "label": "Accent (gold)",
-        "default": "#B38E5D"
-      },
-      {
-        "type": "color",
-        "id": "color_accent_soft",
-        "label": "Accent button",
-        "default": "#DCC59D"
-      },
-      {
-        "type": "color",
-        "id": "color_dark",
-        "label": "Dark button",
-        "default": "#2B2622"
+        "type": "header",
+        "content": "Footer"
       },
       {
         "type": "color",
@@ -136,6 +173,26 @@
         "id": "type_body_font",
         "label": "Body",
         "default": "jost_n4"
+      },
+      {
+        "type": "range",
+        "id": "type_heading_scale",
+        "label": "Heading size",
+        "min": 80,
+        "max": 140,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "type_body_scale",
+        "label": "Body text size",
+        "min": 85,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "default": 100
       }
     ]
   },
@@ -269,6 +326,84 @@
     ]
   },
   {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_image_ratio",
+        "label": "Image shape",
+        "default": "classic",
+        "options": [
+          {
+            "value": "classic",
+            "label": "Classic (Roop Sari)"
+          },
+          {
+            "value": "portrait",
+            "label": "Portrait 3:4"
+          },
+          {
+            "value": "tall",
+            "label": "Tall 2:3"
+          },
+          {
+            "value": "square",
+            "label": "Square"
+          },
+          {
+            "value": "natural",
+            "label": "Original image shape"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "card_hover_image",
+        "label": "Show second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_vendor",
+        "label": "Show vendor",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_badges",
+        "label": "Show Sale / Sold out badges",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_wishlist",
+        "label": "Show wishlist heart",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "card_quick_add",
+        "label": "Quick add",
+        "default": "sizes",
+        "options": [
+          {
+            "value": "none",
+            "label": "Off"
+          },
+          {
+            "value": "button",
+            "label": "Add button"
+          },
+          {
+            "value": "sizes",
+            "label": "Size buttons (adds the chosen size)"
+          }
+        ],
+        "info": "Products with more than one option (e.g. size and colour) show a 'Choose options' link instead."
+      }
+    ]
+  },
+  {
     "name": "Cart",
     "settings": [
       {
@@ -286,23 +421,83 @@
             "label": "Page"
           }
         ]
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_note",
+        "label": "Show order note in cart drawer",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "cart_free_shipping",
+        "label": "Free shipping threshold (₹) for the bar in the cart",
+        "default": 5000,
+        "info": "Set to 0 to hide the progress bar. Use the same amount as your free-shipping rate."
       }
     ]
   },
   {
-    "name": "Chat button",
+    "name": "Floating buttons",
     "settings": [
+      {
+        "type": "paragraph",
+        "content": "Buttons that stay in the bottom-right corner on every page."
+      },
       {
         "type": "checkbox",
         "id": "chat_enabled",
-        "label": "Show floating chat button",
+        "label": "Show WhatsApp chat",
         "default": true
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp number",
+        "placeholder": "919999999999",
+        "info": "Country code + number, digits only."
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_message",
+        "label": "Pre-filled message",
+        "default": "Hi Roop Sari, I'd like help choosing an outfit."
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_label",
+        "label": "WhatsApp label",
+        "default": "WhatsApp chat"
       },
       {
         "type": "url",
         "id": "chat_link",
-        "label": "Chat link",
-        "info": "e.g. https://wa.me/919999999999"
+        "label": "Or a custom chat link",
+        "info": "Used when no WhatsApp number is set."
+      },
+      {
+        "type": "checkbox",
+        "id": "video_enabled",
+        "label": "Show live shopping button",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "video_label",
+        "label": "Live shopping label",
+        "default": "Live shopping"
+      },
+      {
+        "type": "url",
+        "id": "video_link",
+        "label": "Live shopping link",
+        "info": "e.g. your appointment page or a video-call booking link."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_back_to_top",
+        "label": "Show 'back to top' button",
+        "default": true
       }
     ]
   },
@@ -332,6 +527,42 @@
         "id": "social_pinterest",
         "label": "Pinterest",
         "default": "https://pinterest.com"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok",
+        "placeholder": "https://tiktok.com/@roopsari"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter",
+        "label": "X (Twitter)",
+        "placeholder": "https://x.com/roopsari"
+      },
+      {
+        "type": "text",
+        "id": "social_whatsapp",
+        "label": "WhatsApp",
+        "placeholder": "https://wa.me/919999999999"
+      },
+      {
+        "type": "text",
+        "id": "social_snapchat",
+        "label": "Snapchat",
+        "placeholder": "https://snapchat.com/add/roopsari"
+      },
+      {
+        "type": "text",
+        "id": "social_linkedin",
+        "label": "LinkedIn",
+        "placeholder": "https://linkedin.com/company/roopsari"
+      },
+      {
+        "type": "text",
+        "id": "social_threads",
+        "label": "Threads",
+        "placeholder": "https://threads.net/@roopsari"
       }
     ]
   }

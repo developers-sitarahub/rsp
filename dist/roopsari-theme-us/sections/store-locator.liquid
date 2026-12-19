@@ -1,0 +1,148 @@
+{%- assign s = section.settings -%}
+<section class="color-{{ section.settings.color_scheme }} color-section section stores" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+  <div class="page-width">
+    {%- if s.heading != blank -%}<h2 class="section-title">{{ s.heading }}</h2>{%- endif -%}
+    <div class="stores__grid">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <article class="store" {{ block.shopify_attributes }}>
+          <div class="store__media">
+            {%- if b.image != blank -%}
+              {{ b.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '500, 800, 1000', sizes: '(min-width: 990px) 33vw, 100vw', alt: b.name }}
+            {%- elsif b.image_asset != blank -%}
+              <img src="{{ b.image_asset | asset_url }}" alt="{{ b.name | escape }}" loading="lazy" width="800" height="500">
+            {%- endif -%}
+            {%- if b.badge != blank -%}<span class="store__badge">{{ b.badge }}</span>{%- endif -%}
+          </div>
+          <div class="store__body">
+            <h3 class="store__name">{{ b.name }}</h3>
+            <p class="store__addr">{{ b.address | newline_to_br }}</p>
+            <ul class="store__meta">
+              {%- if b.hours != blank -%}<li><b>Hours</b> {{ b.hours }}</li>{%- endif -%}
+              {%- if b.phone != blank -%}<li><b>Phone</b> <a href="tel:{{ b.phone | remove: ' ' }}">{{ b.phone }}</a></li>{%- endif -%}
+            </ul>
+            <div class="store__actions">
+              <a class="btn btn--outline" href="https://www.google.com/maps/search/?api=1&query={{ b.address | strip_newlines | url_encode }}" target="_blank" rel="noopener">Get directions</a>
+              {%- if s.appointment_link != blank -%}<a class="btn btn--dark" href="{{ s.appointment_link }}">Book visit</a>{%- endif -%}
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if s.show_map and section.blocks.size > 0 -%}
+      <div class="stores__map">
+        <iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q={{ section.blocks[0].settings.address | strip_newlines | url_encode }}&output=embed"></iframe>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Store locator",
+  "class": "section-stores",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "OUR STORES"
+    },
+    {
+      "type": "url",
+      "id": "appointment_link",
+      "label": "Appointment page"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_map",
+      "label": "Show map of first store",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "store",
+      "name": "Store",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Edison Flagship"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge"
+        },
+        {
+          "type": "textarea",
+          "id": "address",
+          "label": "Address",
+          "default": "1520 Oak Tree Road\nEdison, NJ 08820"
+        },
+        {
+          "type": "text",
+          "id": "hours",
+          "label": "Hours",
+          "default": "11 am – 9 pm, all days"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "Phone",
+          "default": "+1 (732) 555-0142"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Fallback theme image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Store locator",
+      "blocks": [
+        {
+          "type": "store"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

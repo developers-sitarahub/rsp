@@ -1,0 +1,54 @@
+{%- assign s = section.settings -%}
+{%- assign col = s.collection | default: collections['all'] -%}
+<section class="color-{{ s.color_scheme }} color-section section spotlight spotlight--{{ s.image_side }}" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+  <div class="spotlight__grid">
+    <a class="spotlight__feature" href="{{ col.url | default: s.link | default: '#' }}">
+      <span class="spotlight__media">{% render 'media-image', image: s.image, asset: s.image_asset, alt: s.heading, sizes: '(min-width: 990px) 30vw, 100vw', class: 'spotlight__img' %}</span>
+      <span class="spotlight__shade"></span>
+      <span class="spotlight__text">
+        {%- if s.eyebrow != blank -%}<span class="spotlight__eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+        <span class="spotlight__heading">{{ s.heading }}</span>
+        {%- if s.link_label != blank -%}<span class="spotlight__link">{{ s.link_label }} {% render 'icon', name: 'arrow-right' %}</span>{%- endif -%}
+      </span>
+    </a>
+    <div class="spotlight__products">
+      <div class="rail rail--carousel" data-rail style="--cols: {{ s.columns }}; --cols-mobile: 2;">
+        <button type="button" class="rail__arrow rail__arrow--prev" data-rail-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'chevron-left' %}</button>
+        <div class="rail__track" data-rail-track>
+          {%- if col != blank and col.products_count > 0 -%}
+            {%- for product in col.products limit: s.limit -%}
+              <div class="rail__item">{% render 'product-card', product: product, lazy: true %}</div>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..4) -%}<div class="rail__item">{% render 'product-card', title: 'Choose a collection', price: '', lazy: true %}</div>{%- endfor -%}
+          {%- endif -%}
+        </div>
+        <button type="button" class="rail__arrow rail__arrow--next" data-rail-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'chevron-right' %}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection spotlight",
+  "tag": "div",
+  "class": "section-spotlight",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "image_picker", "id": "image", "label": "Feature image" },
+    { "type": "text", "id": "image_asset", "label": "Theme image file (fallback)" },
+    { "type": "text", "id": "eyebrow", "label": "Small text", "default": "Moments made elegant" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Celebrate in style" },
+    { "type": "text", "id": "link_label", "label": "Link text", "default": "Explore the edit" },
+    { "type": "url", "id": "link", "label": "Link (when no collection)" },
+    { "type": "select", "id": "image_side", "label": "Image position", "default": "left", "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ] },
+    { "type": "range", "id": "limit", "label": "Products", "min": 3, "max": 12, "step": 1, "default": 8 },
+    { "type": "range", "id": "columns", "label": "Products in view (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-2" }
+  ],
+  "presets": [ { "name": "Collection spotlight" } ]
+}
+{% endschema %}

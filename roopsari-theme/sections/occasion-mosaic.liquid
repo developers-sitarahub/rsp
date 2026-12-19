@@ -1,0 +1,54 @@
+{%- assign s = section.settings -%}
+<section class="color-{{ s.color_scheme }} color-section section occasions" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px;">
+  <div class="page-width">
+    <div class="occasions__grid">
+      <div class="occasions__intro">
+        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2 class="occasions__title">{{ s.heading }}</h2>
+        {%- if s.text != blank -%}<div class="occasions__text">{{ s.text }}</div>{%- endif -%}
+        {%- if s.button_label != blank -%}<a class="btn btn--dark" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a>{%- endif -%}
+      </div>
+      {%- for block in section.blocks limit: 4 -%}
+        {%- assign b = block.settings -%}
+        <a class="occasion occasion--{{ forloop.index }}" href="{{ b.link | default: '#' }}" {{ block.shopify_attributes }}>
+          {% render 'media-image', image: b.image, asset: b.image_asset, alt: b.title, sizes: '(min-width: 990px) 33vw, 100vw', class: 'occasion__img' %}
+          <span class="occasion__shade"></span>
+          <span class="occasion__title">{{ b.title }}</span>
+          {%- if b.button_label != blank -%}<span class="occasion__btn">{{ b.button_label }}</span>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Occasion mosaic",
+  "tag": "div",
+  "class": "section-occasions",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small text above heading", "default": "Dressed for every ritual" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Occasion styles, elegant moments" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>From haldi mornings to the wedding night — handpicked looks for every ceremony.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop occasions" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "occasion", "name": "Occasion",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "HALDI" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_asset", "label": "Theme image file (fallback)" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Haldi looks" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Occasion mosaic", "blocks": [ { "type": "occasion" }, { "type": "occasion" }, { "type": "occasion" }, { "type": "occasion" } ] } ]
+}
+{% endschema %}

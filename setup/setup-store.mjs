@@ -9,7 +9,8 @@
  *   $env:SHOPIFY_CLIENT_ID="..."                # from the app's Overview page
  *   node setup/setup-store.mjs                 # asks for the client secret (hidden), then
  *                                              # creates pages, collections, menus
- *   node setup/setup-store.mjs --demo-products # also adds 10 sample products with photos
+ *   node setup/setup-store.mjs --demo-products # also adds the sample products with photos
+ *   node setup/setup-store.mjs --colours       # only sets each product's Colour (used by the colour filter)
  * (An existing Admin API token also works: set SHOPIFY_ADMIN_TOKEN instead of the client ID.)
  *
  * App scopes needed: write_content, write_products, write_online_store_navigation,
@@ -32,6 +33,7 @@ let TOKEN = process.env.SHOPIFY_ADMIN_TOKEN;
 const CLIENT_ID = process.env.SHOPIFY_CLIENT_ID;
 const API = '2026-10';
 const WITH_PRODUCTS = process.argv.includes('--demo-products');
+const ONLY_COLOURS = process.argv.includes('--colours');
 const ASSETS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'roopsari-theme', 'assets');
 
 if (!STORE || (!TOKEN && !CLIENT_ID)) {
@@ -163,24 +165,24 @@ const MENUS = [
 ];
 
 const DEMO_PRODUCTS = [
-  {"title": "Sapphire Elegance Lehenga Set", "price": "24990", "compare": "28990", "tags": ["women", "lehengas", "bridal"], "type": "Lehenga", "images": ["https://cdn.shopify.com/s/files/1/1758/3379/files/56.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/57.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/58.png"], "sizes": ["S", "M", "L", "XL"], "description": "<p>A stunning navy-blue lehenga set featuring a gold-embroidered sleeveless blouse with intricate detailing, paired with a flared skirt adorned with traditional gold motifs and delicate patterns. Complete with a matching dupatta featuring an elegant embroidered border, perfect for weddings, festive occasions, and evening celebrations.</p>"},
-  {"title": "Golden Olive Glam Set", "price": "16990", "tags": ["women", "lehengas"], "type": "Lehenga", "images": ["https://cdn.shopify.com/s/files/1/1758/3379/files/53.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/54.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/55.png"], "sizes": ["S", "M", "L", "XL"], "description": "<p>A luxurious olive-green shimmer palazzo pant set featuring a richly embellished multi-colour blouse with intricate embroidery, paired with a flowy metallic-finish skirt and a matching draped dupatta. Perfect for weddings, festive celebrations, and elegant evening occasions.</p>"},
-  {"title": "Navy Floral Lehenga Saree", "price": "16990", "tags": ["women", "sarees"], "type": "Saree", "images": ["https://cdn.shopify.com/s/files/1/1758/3379/files/86.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/87.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/88.png"], "sizes": ["S", "M", "L", "XL"], "description": "<p>A stunning navy-blue skirt set featuring a floral embroidered crop top with a statement choker neckline and delicate cut-out detailing, paired with a flowy pleated skirt and a sheer matching dupatta. Perfect for cocktail parties, sangeet nights, and wedding celebrations.</p>"},
-  {"title": "Blush Pink Satin Corset Gown", "price": "14990", "tags": ["women", "anarkalis", "bridal"], "type": "Gown", "images": ["https://cdn.shopify.com/s/files/1/1758/3379/files/33.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/32.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/34.png"], "sizes": ["XS", "S", "M", "L"], "description": "<p><span>A stunning blush-pink gown featuring a delicate lace corset bodice with thin straps, paired with a lustrous satin skirt adorned with elegant draping and cascading ruffle details. Perfect for cocktail parties, receptions, and special occasions.</span></p>"},
-  {"title": "Floral Print Lehenga Choli", "price": "9490", "tags": ["women", "lehengas"], "type": "Lehenga", "images": ["product-lehenga-red.jpg"], "sizes": ["S", "M", "L", "XL"]},
-  {"title": "Teal Pre-Draped Saree", "price": "8990", "tags": ["women", "sarees"], "type": "Saree", "images": ["cat-sarees.jpg"]},
-  {"title": "Pink Embroidered Saree Blouse", "price": "3990", "tags": ["women", "sarees"], "type": "Blouse", "images": ["product-saree-red.jpg"], "sizes": ["34", "36", "38", "40"]},
-  {"title": "Teal Embroidered Sharara Suit", "price": "11990", "tags": ["women", "anarkalis"], "type": "Sharara Suit", "images": ["cat-anarkalis.jpg"], "sizes": ["S", "M", "L", "XL"]},
-  {"title": "Printed Kaftan Co-ord Set", "price": "4490", "tags": ["women"], "type": "Co-ord Set", "images": ["under5k-women.jpg"], "sizes": ["S", "M", "L"]},
-  {"title": "Girls' Floral Lehenga Set", "price": "4990", "tags": ["women", "lehengas"], "type": "Kids Lehenga", "images": ["rs-girls-lehenga.jpg"], "sizes": ["4-5Y", "6-7Y", "8-9Y", "10-11Y"]},
-  {"title": "Sky Blue Embroidered Sherwani", "price": "19990", "tags": ["men", "sherwanis", "groom"], "type": "Sherwani", "images": ["product-sherwani-ivory.jpg"], "sizes": ["38", "40", "42", "44"]},
-  {"title": "Navy Velvet Sherwani", "price": "21990", "tags": ["men", "sherwanis", "groom"], "type": "Sherwani", "images": ["cat-sherwanis.jpg"], "sizes": ["38", "40", "42", "44"]},
-  {"title": "Wine Indo-Western Jacket Set", "price": "12990", "tags": ["men", "indo-western", "groom"], "type": "Indo Western", "images": ["cat-indo-western.jpg"], "sizes": ["38", "40", "42", "44"]},
-  {"title": "Blush Printed Kurta Set", "price": "4490", "tags": ["men", "kurta-sets"], "type": "Kurta Set", "images": ["cat-kurta-sets.jpg"], "sizes": ["38", "40", "42", "44"]},
-  {"title": "Pink Stone Bridal Necklace Set", "price": "6990", "tags": ["jewellery", "bridal"], "type": "Jewellery", "images": ["jewel-necklace.jpg"]},
-  {"title": "Silver Stone Necklace Set", "price": "5490", "tags": ["jewellery"], "type": "Jewellery", "images": ["rs-necklace-silver.jpg"]},
-  {"title": "Crystal Leaf Drop Earrings", "price": "2490", "tags": ["jewellery"], "type": "Jewellery", "images": ["jewel-tikka.jpg"]},
-  {"title": "Rose Gold Stone Bangles", "price": "2990", "tags": ["jewellery"], "type": "Jewellery", "images": ["jewel-bangles.jpg"]},
+  {"title": "Sapphire Elegance Lehenga Set", "colour": "Blue", "price": "24990", "compare": "28990", "tags": ["women", "lehengas", "bridal"], "type": "Lehenga", "images": ["https://cdn.shopify.com/s/files/1/1758/3379/files/56.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/57.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/58.png"], "sizes": ["S", "M", "L", "XL"], "description": "<p>A stunning navy-blue lehenga set featuring a gold-embroidered sleeveless blouse with intricate detailing, paired with a flared skirt adorned with traditional gold motifs and delicate patterns. Complete with a matching dupatta featuring an elegant embroidered border, perfect for weddings, festive occasions, and evening celebrations.</p>"},
+  {"title": "Golden Olive Glam Set", "colour": "Green", "price": "16990", "tags": ["women", "lehengas"], "type": "Lehenga", "images": ["https://cdn.shopify.com/s/files/1/1758/3379/files/53.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/54.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/55.png"], "sizes": ["S", "M", "L", "XL"], "description": "<p>A luxurious olive-green shimmer palazzo pant set featuring a richly embellished multi-colour blouse with intricate embroidery, paired with a flowy metallic-finish skirt and a matching draped dupatta. Perfect for weddings, festive celebrations, and elegant evening occasions.</p>"},
+  {"title": "Navy Floral Lehenga Saree", "colour": "Blue", "price": "16990", "tags": ["women", "sarees"], "type": "Saree", "images": ["https://cdn.shopify.com/s/files/1/1758/3379/files/86.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/87.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/88.png"], "sizes": ["S", "M", "L", "XL"], "description": "<p>A stunning navy-blue skirt set featuring a floral embroidered crop top with a statement choker neckline and delicate cut-out detailing, paired with a flowy pleated skirt and a sheer matching dupatta. Perfect for cocktail parties, sangeet nights, and wedding celebrations.</p>"},
+  {"title": "Blush Pink Satin Corset Gown", "colour": "Pink", "price": "14990", "tags": ["women", "anarkalis", "bridal"], "type": "Gown", "images": ["https://cdn.shopify.com/s/files/1/1758/3379/files/33.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/32.png", "https://cdn.shopify.com/s/files/1/1758/3379/files/34.png"], "sizes": ["XS", "S", "M", "L"], "description": "<p><span>A stunning blush-pink gown featuring a delicate lace corset bodice with thin straps, paired with a lustrous satin skirt adorned with elegant draping and cascading ruffle details. Perfect for cocktail parties, receptions, and special occasions.</span></p>"},
+  {"title": "Floral Print Lehenga Choli", "colour": "Red", "price": "9490", "tags": ["women", "lehengas"], "type": "Lehenga", "images": ["product-lehenga-red.jpg"], "sizes": ["S", "M", "L", "XL"]},
+  {"title": "Teal Pre-Draped Saree", "colour": "Teal", "price": "8990", "tags": ["women", "sarees"], "type": "Saree", "images": ["cat-sarees.jpg"]},
+  {"title": "Pink Embroidered Saree Blouse", "colour": "Pink", "price": "3990", "tags": ["women", "sarees"], "type": "Blouse", "images": ["product-saree-red.jpg"], "sizes": ["34", "36", "38", "40"]},
+  {"title": "Teal Embroidered Sharara Suit", "colour": "Teal", "price": "11990", "tags": ["women", "anarkalis"], "type": "Sharara Suit", "images": ["cat-anarkalis.jpg"], "sizes": ["S", "M", "L", "XL"]},
+  {"title": "Printed Kaftan Co-ord Set", "colour": "Multicolour", "price": "4490", "tags": ["women"], "type": "Co-ord Set", "images": ["under5k-women.jpg"], "sizes": ["S", "M", "L"]},
+  {"title": "Girls' Floral Lehenga Set", "colour": "Multicolour", "price": "4990", "tags": ["women", "lehengas"], "type": "Kids Lehenga", "images": ["rs-girls-lehenga.jpg"], "sizes": ["4-5Y", "6-7Y", "8-9Y", "10-11Y"]},
+  {"title": "Sky Blue Embroidered Sherwani", "colour": "Blue", "price": "19990", "tags": ["men", "sherwanis", "groom"], "type": "Sherwani", "images": ["product-sherwani-ivory.jpg"], "sizes": ["38", "40", "42", "44"]},
+  {"title": "Navy Velvet Sherwani", "colour": "Blue", "price": "21990", "tags": ["men", "sherwanis", "groom"], "type": "Sherwani", "images": ["cat-sherwanis.jpg"], "sizes": ["38", "40", "42", "44"]},
+  {"title": "Wine Indo-Western Jacket Set", "colour": "Wine", "price": "12990", "tags": ["men", "indo-western", "groom"], "type": "Indo Western", "images": ["cat-indo-western.jpg"], "sizes": ["38", "40", "42", "44"]},
+  {"title": "Blush Printed Kurta Set", "colour": "Pink", "price": "4490", "tags": ["men", "kurta-sets"], "type": "Kurta Set", "images": ["cat-kurta-sets.jpg"], "sizes": ["38", "40", "42", "44"]},
+  {"title": "Pink Stone Bridal Necklace Set", "colour": "Pink", "price": "6990", "tags": ["jewellery", "bridal"], "type": "Jewellery", "images": ["jewel-necklace.jpg"]},
+  {"title": "Silver Stone Necklace Set", "colour": "Silver", "price": "5490", "tags": ["jewellery"], "type": "Jewellery", "images": ["rs-necklace-silver.jpg"]},
+  {"title": "Crystal Leaf Drop Earrings", "colour": "Silver", "price": "2490", "tags": ["jewellery"], "type": "Jewellery", "images": ["jewel-tikka.jpg"]},
+  {"title": "Rose Gold Stone Bangles", "colour": "Rose Gold", "price": "2990", "tags": ["jewellery"], "type": "Jewellery", "images": ["jewel-bangles.jpg"]},
 ];
 
 // Earlier sample products whose names no longer match the new photos: set to Draft (not deleted)
@@ -338,11 +340,46 @@ async function createDemoProduct(p, publicationId) {
   console.log(`  + product ${handle}`);
 }
 
+/* Colour: a product metafield (custom.colour) that the Search & Discovery colour filter reads */
+async function setColours() {
+  const values = [...new Set(DEMO_PRODUCTS.map((p) => p.colour).filter(Boolean))];
+  const existing = await gql(`{ metafieldDefinitions(first: 1, ownerType: PRODUCT, namespace: "custom", key: "colour") { nodes { id } } }`);
+  if (!existing.metafieldDefinitions.nodes.length) {
+    const d = await gql(`mutation($definition: MetafieldDefinitionInput!) {
+      metafieldDefinitionCreate(definition: $definition) { createdDefinition { id } userErrors { field message } } }`, {
+      definition: {
+        name: 'Colour', namespace: 'custom', key: 'colour', ownerType: 'PRODUCT', type: 'single_line_text_field',
+        description: 'Main colour, shown in the collection colour filter', pin: true,
+      },
+    });
+    userErrors(d.metafieldDefinitionCreate, 'colour definition');
+    console.log('  + metafield definition custom.colour');
+  } else console.log('  = metafield definition custom.colour (exists)');
+  for (const p of DEMO_PRODUCTS) {
+    if (!p.colour) continue;
+    const handle = p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    const f = await gql(`query($q: String!) { products(first: 1, query: $q) { nodes { id handle } } }`, { q: `handle:${handle}` });
+    const prod = f.products.nodes.find((n) => n.handle === handle);
+    if (!prod) { console.log(`  ! product ${handle} not found`); continue; }
+    const d = await gql(`mutation($m: [MetafieldsSetInput!]!) { metafieldsSet(metafields: $m) { userErrors { field message } } }`,
+      { m: [{ ownerId: prod.id, namespace: 'custom', key: 'colour', type: 'single_line_text_field', value: p.colour }] });
+    userErrors(d.metafieldsSet, `colour ${handle}`);
+    console.log(`  + ${handle}: ${p.colour}`);
+  }
+  console.log(`  Colours used: ${values.join(', ')}`);
+}
+
 /* ---------------------------------------------------------------- run */
 
 (async () => {
   await getToken();
   console.log(`Setting up ${STORE}\n`);
+  if (ONLY_COLOURS) {
+    console.log('Product colours');
+    await setColours();
+    console.log('\nDone.');
+    return;
+  }
   const publicationId = await onlineStorePublicationId();
   const ids = { pages: {}, collections: {} };
 
@@ -359,6 +396,8 @@ async function createDemoProduct(p, publicationId) {
     console.log('\nDemo products');
     await draftOldDemo();
     for (const p of DEMO_PRODUCTS) await createDemoProduct(p, publicationId);
+    console.log('\nProduct colours');
+    await setColours();
   }
   console.log('\nDone. Open Online Store → Themes → Customize to review each page.');
 })().catch((e) => { console.error('\nSetup failed:', e.message); process.exit(1); });

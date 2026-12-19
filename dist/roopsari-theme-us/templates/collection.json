@@ -1,0 +1,58 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "style": "split",
+        "eyebrow": "THE COLLECTION",
+        "title": "",
+        "text": "",
+        "use_description": true,
+        "image_asset": "product-lehenga-red.jpg",
+        "image_asset_2": "product-sherwani-ivory.jpg",
+        "show_breadcrumb": true,
+        "bg": "#EFE7DA"
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "per_page": 24,
+        "enable_filters": true,
+        "show_button": true,
+        "show_header": false
+      }
+    },
+    "trust": {
+      "type": "trust-bar",
+      "blocks": {
+        "q1": {
+          "type": "item",
+          "settings": {
+            "icon": "check-circle",
+            "text": "QUALITY ASSURED"
+          }
+        },
+        "q2": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "EASY RETURNS"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2"
+      ],
+      "settings": {
+        "style": "split"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "main",
+    "trust"
+  ]
+}
